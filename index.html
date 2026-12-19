@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WizardZain: get my findings by email</title>
+<meta name="description" content="Free and paid ($7/month) email lists from WizardZain: dividends, ETFs and money habits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rust:#b5502b;--ink:#1d1a17;--muted:#6b635b;--bg:#f6f1ea;--card:#fff;--line:#e6ddd2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+header{background:var(--rust);color:#fff;padding:56px 20px 120px;text-align:center}
+header h1{font:700 clamp(32px,6vw,52px)/1.05 Outfit,sans-serif;margin:0 0 14px}
+header p{max-width:560px;margin:0 auto;font-size:17px;opacity:.92}
+main{max-width:960px;margin:-84px auto 0;padding:0 16px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(60,30,10,.08)}
+.card.paid{border:2px solid var(--rust)}
+.tier{font:600 14px Inter,sans-serif;color:var(--rust);margin:0}
+h2{font:700 30px/1.1 Outfit,sans-serif;margin:6px 0 4px}
+h2 small{font-size:16px;color:var(--muted);font-weight:600}
+ul{padding:0;margin:16px 0 22px;list-style:none;flex:1}
+li{padding:6px 0 6px 28px;position:relative}
+li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--rust);border-bottom:2.5px solid var(--rust);transform:rotate(-45deg)}
+iframe{width:100%;height:150px;border:0;border-radius:10px;background:#fff}
+form{display:flex;flex-direction:column;gap:10px}
+input{font:16px Inter,sans-serif;padding:13px 14px;border:1px solid #cfc4b7;border-radius:10px;width:100%}
+input:focus,button:focus-visible{outline:3px solid #e8a283;outline-offset:1px}
+button{font:600 16px Inter,sans-serif;padding:14px;border:0;border-radius:10px;background:var(--rust);color:#fff;cursor:pointer;min-height:48px}
+button:hover{background:#9c4322}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 40px;max-width:640px;margin:0 auto}
+footer a{color:var(--rust)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Get my findings in your inbox</h1>
+  <p>I started investing at 16 with my allowance. Now I own about 50,000 shares of SCHD. I email what I learn about dividends, ETFs and money habits.</p>
+</header>
+
+<main>
+  <section class="card">
+    <p class="tier">Free</p>
+    <h2>$0</h2>
+    <ul>
+      <li>My regular findings by email</li>
+      <li>The math behind my videos</li>
+      <li>Unsubscribe anytime</li>
+    </ul>
+    <!-- Substack's official free sign-up box -->
+    <iframe src="https://wizardzain.substack.com/embed" title="Free email sign-up" scrolling="no"></iframe>
+  </section>
+
+  <section class="card paid">
+    <p class="tier">Paid</p>
+    <h2>$7 <small>/ month</small></h2>
+    <ul>
+      <li>Everything in Free</li>
+      <li>Paid-only findings and deep dives</li>
+      <li>What I'm buying and why</li>
+      <li>Cancel anytime</li>
+    </ul>
+    <form id="paid">
+      <input id="paid-email" type="email" required placeholder="Your email" autocomplete="email" aria-label="Email for paid subscription">
+      <button type="submit">Join for $7/month</button>
+    </form>
+    <p class="note">You'll finish checkout securely on Substack.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Education and personal experience only. Not financial advice.</p>
+  <p>Find the 60-second versions on Instagram <a href="https://instagram.com/wizardzain">@WizardZain</a></p>
+</footer>
+
+<script>
+{
+  const SUBSCRIBE = "https://wizardzain.substack.com/subscribe";
+  document.getElementById("paid").addEventListener("submit", e => {
+    e.preventDefault();
+    const email = document.getElementById("paid-email").value.trim();
+    location.href = SUBSCRIBE + "?email=" + encodeURIComponent(email);
+  });
+}
+</script>
+</body>
+</html>
