@@ -3,84 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WizardZain: get my findings by email</title>
-<meta name="description" content="Free and paid ($7/month) email lists from WizardZain: dividends, ETFs and money habits.">
+<title>WizardZain: the road to $10M</title>
+<meta name="description" content="Join WizardZain's journey from a $6M portfolio at 28 to $10M. Free findings by email, or $7/month for weekly portfolio moves.">
+<meta property="og:title" content="WizardZain: the road to $10M">
+<meta property="og:description" content="$6M by 28. Follow the weekly moves on the road to $10M. Free, or $7/month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--rust:#b5502b;--ink:#1d1a17;--muted:#6b635b;--bg:#f6f1ea;--card:#fff;--line:#e6ddd2}
+:root{--ink:#15110e;--ink2:#221b16;--rust:#c45a2f;--rust2:#e07a4c;--sand:#f5efe6;--paper:#fffdf9;--muted:#8d8279;--line:#2f2620}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-header{background:var(--rust);color:#fff;padding:56px 20px 120px;text-align:center}
-header h1{font:700 clamp(32px,6vw,52px)/1.05 Outfit,sans-serif;margin:0 0 14px}
-header p{max-width:560px;margin:0 auto;font-size:17px;opacity:.92}
-main{max-width:960px;margin:-84px auto 0;padding:0 16px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(60,30,10,.08)}
-.card.paid{border:2px solid var(--rust)}
-.tier{font:600 14px Inter,sans-serif;color:var(--rust);margin:0}
-h2{font:700 30px/1.1 Outfit,sans-serif;margin:6px 0 4px}
-h2 small{font-size:16px;color:var(--muted);font-weight:600}
-ul{padding:0;margin:16px 0 22px;list-style:none;flex:1}
-li{padding:6px 0 6px 28px;position:relative}
-li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--rust);border-bottom:2.5px solid var(--rust);transform:rotate(-45deg)}
-iframe{width:100%;height:150px;border:0;border-radius:10px;background:#fff}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#f3ece4;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rust2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{padding:56px 0 40px;background:radial-gradient(1200px 500px at 80% -10%,rgba(196,90,47,.35),transparent 60%)}
+.brand{font:700 18px Outfit,sans-serif;letter-spacing:.2px;color:#fff;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:8px;background:var(--rust);display:grid;place-items:center;font:800 14px Outfit;font-style:normal}
+.hero h1{font:800 clamp(38px,7vw,72px)/1.02 Outfit,sans-serif;margin:40px 0 18px;color:#fff;max-width:820px}
+.hero h1 span{color:var(--rust2)}
+.lede{font-size:clamp(17px,2.2vw,20px);color:#d7ccc1;max-width:640px;margin:0}
+
+/* progress */
+.road{margin:40px 0 0;background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.road-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.road-top b{font:700 15px Outfit,sans-serif;color:#fff}
+.road-top small{color:var(--muted);font-size:14px}
+.bar{height:16px;border-radius:99px;background:#33291f;margin:16px 0 10px;overflow:hidden}
+.bar div{height:100%;width:60%;border-radius:99px;background:linear-gradient(90deg,var(--rust),var(--rust2));animation:grow 1.6s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{width:0}}
+@media (max-width:720px){.paid{order:-1}.plans{padding-top:36px}}
+.marks{display:flex;justify-content:space-between;font:600 14px Outfit,sans-serif;color:var(--muted);position:relative}
+.marks .now{color:var(--rust2);position:absolute;left:60%;transform:translateX(-50%);white-space:nowrap}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;padding:40px 0 64px;align-items:stretch}
+.card{border-radius:22px;padding:32px 28px;display:flex;flex-direction:column}
+.free{background:var(--ink2);border:1px solid var(--line)}
+.paid{background:var(--paper);color:var(--ink);position:relative;box-shadow:0 30px 80px rgba(196,90,47,.35)}
+.tag{position:absolute;top:-14px;left:28px;background:var(--rust);color:#fff;font:700 13px Outfit,sans-serif;padding:6px 14px;border-radius:99px}
+.tier{font:600 14px Inter;margin:0;color:var(--muted)}
+.paid .tier{color:var(--rust)}
+.price{font:800 54px/1 Outfit,sans-serif;margin:10px 0 6px}
+.price small{font:600 18px Inter;color:var(--muted)}
+.pitch{margin:0 0 18px;font-size:16px}
+.paid .pitch{color:#4a3f37}
+.free .pitch{color:#cfc4b9}
+ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+li{padding:8px 0 8px 32px;position:relative;border-top:1px solid rgba(128,110,95,.18)}
+li:first-child{border-top:0}
+li::before{content:"";position:absolute;left:2px;top:12px;width:20px;height:20px;border-radius:50%;background:rgba(196,90,47,.16)}
+li::after{content:"";position:absolute;left:8px;top:17px;width:8px;height:5px;border-left:2px solid var(--rust2);border-bottom:2px solid var(--rust2);transform:rotate(-45deg)}
+.paid li::after{border-color:var(--rust)}
+li b{font-weight:600}
+.peek{background:none;border:1px dashed currentColor;color:inherit;opacity:.85;font:600 15px Inter;padding:12px;border-radius:12px;cursor:pointer;margin-bottom:14px;min-height:46px;width:100%}
+.peek:hover{opacity:1;border-style:solid}
+.free .peek{color:#e6dbd0}
+.paid .peek{color:var(--rust)}
+iframe{width:100%;height:150px;border:0;border-radius:12px;background:#fff}
 form{display:flex;flex-direction:column;gap:10px}
-input{font:16px Inter,sans-serif;padding:13px 14px;border:1px solid #cfc4b7;border-radius:10px;width:100%}
-input:focus,button:focus-visible{outline:3px solid #e8a283;outline-offset:1px}
-button{font:600 16px Inter,sans-serif;padding:14px;border:0;border-radius:10px;background:var(--rust);color:#fff;cursor:pointer;min-height:48px}
-button:hover{background:#9c4322}
-.note{font-size:13px;color:var(--muted);margin:10px 0 0}
-footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 40px;max-width:640px;margin:0 auto}
-footer a{color:var(--rust)}
+input{font:16px Inter;padding:14px 16px;border:1.5px solid #d9cdbf;border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+.go{font:700 17px Outfit,sans-serif;padding:16px;border:0;border-radius:12px;background:var(--rust);color:#fff;cursor:pointer;min-height:54px;transition:transform .15s,background .15s}
+.go:hover{background:#a9471f;transform:translateY(-1px)}
+input:focus,button:focus-visible{outline:3px solid var(--rust2);outline-offset:2px}
+.fine{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
+.lock{display:flex;gap:10px;align-items:flex-start;background:#fbeee5;border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:14px;color:#6b3a22}
+.lock svg{flex:none;margin-top:2px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+
+/* modal */
+dialog{border:0;padding:0;border-radius:18px;width:min(640px,calc(100% - 24px));max-height:calc(100% - 40px);background:#e9e4de;color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(10,8,6,.72);backdrop-filter:blur(4px)}
+.mbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#d9d2ca;font:600 13px Inter;color:#5d534b;position:sticky;top:0;z-index:1}
+.x{border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.mail{background:#fff;margin:14px;border-radius:12px;overflow:hidden}
+.mhead{padding:16px 20px;border-bottom:1px solid #eee;font-size:14px;color:#666}
+.mhead b{color:var(--ink)}
+.mbody{padding:24px 22px 28px;font:16px/1.65 Georgia,serif;color:#222}
+.mbody h3{font:800 26px/1.15 Outfit,sans-serif;margin:0 0 6px;color:var(--ink)}
+.mbody .sub{color:#777;margin:0 0 18px;font-family:Inter;font-size:15px}
+.mbody h4{font:700 17px Outfit,sans-serif;margin:22px 0 6px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0;font-family:Inter}
+.stats div{background:#faf5ef;border-radius:10px;padding:12px}
+.stats b{display:block;font:800 20px Outfit;color:var(--ink)}
+.stats small{color:#7a6e64;font-size:12px}
+.up{color:#2f8a4e}.down{color:#c0392b}
+table{width:100%;border-collapse:collapse;font:14px Inter;margin:10px 0}
+td,th{padding:8px 6px;border-bottom:1px solid #eee;text-align:left}
+th{color:#888;font-weight:500;font-size:12px}
+td:last-child,th:last-child{text-align:right}
+.mcta{display:block;text-align:center;background:var(--rust);color:#fff;text-decoration:none;font:700 15px Outfit;padding:14px;border-radius:10px;margin-top:20px}
+.sample{font:12px Inter;color:#8a7f76;text-align:center;margin:0 14px 16px}
+.paywall{position:relative;margin-top:8px}
+.paywall p{filter:blur(4px);user-select:none}
+@media (max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.stats b{font-size:16px}.mbody{padding:20px 16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Get my findings in your inbox</h1>
-  <p>I started investing at 16 with my allowance. Now I own about 50,000 shares of SCHD. I email what I learn about dividends, ETFs and money habits.</p>
-</header>
 
-<main>
-  <section class="card">
+<section class="hero">
+  <div class="wrap">
+    <div class="brand"><i>WZ</i>WizardZain</div>
+    <h1>$6M by 28.<br>Next stop: <span>$10M.</span></h1>
+    <p class="lede">Get the findings that helped me build my portfolio, and watch every move I make on the way to $10M. Join the journey.</p>
+
+    <div class="road" aria-label="Progress from $6M to $10M">
+      <div class="road-top"><b>The road to $10M</b><small>Started at 16 with allowance money</small></div>
+      <div class="bar"><div id="fill"></div></div>
+      <div class="marks"><span>$0</span><span class="now">$6M today</span><span>$10M</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap plans" id="join">
+  <section class="card free">
     <p class="tier">Free</p>
-    <h2>$0</h2>
+    <div class="price">$0</div>
+    <p class="pitch">My findings and the math behind my videos, in your inbox.</p>
     <ul>
-      <li>My regular findings by email</li>
-      <li>The math behind my videos</li>
+      <li>Regular findings on dividends, ETFs and money habits</li>
+      <li>The full math behind my videos</li>
       <li>Unsubscribe anytime</li>
     </ul>
-    <!-- Substack's official free sign-up box -->
+    <button class="peek" data-open="m-free" type="button">See what the free email looks like</button>
     <iframe src="https://wizardzain.substack.com/embed" title="Free email sign-up" scrolling="no"></iframe>
   </section>
 
   <section class="card paid">
-    <p class="tier">Paid</p>
-    <h2>$7 <small>/ month</small></h2>
+    <span class="tag">Join the journey</span>
+    <p class="tier">Insider</p>
+    <div class="price">$7 <small>/ month</small></div>
+    <p class="pitch">Get my latest findings, the ones that helped me build a $6M portfolio by 28, plus my portfolio moves every week on the road to $10M.</p>
     <ul>
+      <li><b>Weekly portfolio update:</b> what I bought, sold and why</li>
+      <li><b>My latest findings</b> before they hit my videos</li>
       <li>Everything in Free</li>
-      <li>Paid-only findings and deep dives</li>
-      <li>What I'm buying and why</li>
       <li>Cancel anytime</li>
     </ul>
+    <div class="lock">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span><b>Lock in $7/month.</b> Join now and you're protected from future price increases.</span>
+    </div>
+    <button class="peek" data-open="m-paid" type="button">See what the paid email looks like</button>
     <form id="paid">
       <input id="paid-email" type="email" required placeholder="Your email" autocomplete="email" aria-label="Email for paid subscription">
-      <button type="submit">Join for $7/month</button>
+      <button class="go" type="submit">Join for $7/month</button>
     </form>
-    <p class="note">You'll finish checkout securely on Substack.</p>
+    <p class="fine">Secure checkout on Substack · Cancel anytime</p>
   </section>
 </main>
 
-<footer>
+<footer class="wrap">
   <p>Education and personal experience only. Not financial advice.</p>
-  <p>Find the 60-second versions on Instagram <a href="https://instagram.com/wizardzain">@WizardZain</a></p>
+  <p>60-second versions on Instagram <a href="https://instagram.com/wizardzain">@WizardZain</a></p>
 </footer>
+
+<!-- FREE EMAIL PREVIEW -->
+<dialog id="m-free" aria-label="Free email preview">
+  <div class="mbar"><span>Preview · Free email</span><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="mail">
+    <div class="mhead"><b>WizardZain</b> &lt;wizardzain@substack.com&gt;<br>Subject: <b>How much you need for $1,000/month in dividends</b></div>
+    <div class="mbody">
+      <h3>How much you need for $1,000/month in dividends</h3>
+      <p class="sub">The math, done for you.</p>
+      <p>Hey, it's Zain.</p>
+      <p>The question I get most: <em>how much do I need to earn $1,000 a month without selling a single share?</em> Let's do the math.</p>
+      <h4>Step 1: turn it into a yearly number</h4>
+      <p>$1,000 a month is $12,000 a year.</p>
+      <h4>Step 2: divide by the yield</h4>
+      <p>Yield is what a fund pays per year as a % of its price. At around 3.5%, $12,000 ÷ 0.035 ≈ <b>$343,000</b>.</p>
+      <h4>Step 3: let DRIP do the heavy lifting</h4>
+      <p>You don't need it all at once. Reinvested dividends buy more shares, which pay bigger dividends…</p>
+      <p>Reply and tell me your monthly target. I read every one.</p>
+      <p>— Zain</p>
+      <a class="mcta" href="#join" data-close>Get emails like this, free</a>
+    </div>
+  </div>
+  <p class="sample">Example of a free email. Not financial advice.</p>
+</dialog>
+
+<!-- PAID EMAIL PREVIEW -->
+<dialog id="m-paid" aria-label="Paid email preview">
+  <div class="mbar"><span>Preview · Insider email ($7/month)</span><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="mail">
+    <div class="mhead"><b>WizardZain</b> &lt;wizardzain@substack.com&gt;<br>Subject: <b>🔒 Week 12 on the road to $10M</b></div>
+    <div class="mbody">
+      <h3>Week 12 on the road to $10M</h3>
+      <p class="sub">Every move I made this week, and why.</p>
+      <div class="stats">
+        <div><b>$6.21M</b><small>Portfolio</small></div>
+        <div><b class="up">+1.4%</b><small>This week</small></div>
+        <div><b>62%</b><small>To $10M</small></div>
+      </div>
+      <h4>What I bought</h4>
+      <table>
+        <tr><th>Ticker</th><th>Action</th><th>Why</th></tr>
+        <tr><td>SCHD</td><td>Bought 120</td><td>DRIP + cash</td></tr>
+        <tr><td>VOO</td><td>Bought 15</td><td>Dip day</td></tr>
+        <tr><td>NVDA</td><td class="down">Trimmed</td><td>Took profit</td></tr>
+      </table>
+      <h4>This week's finding</h4>
+      <p>The one setting I changed that will add an extra few hundred shares a year without putting in another dollar…</p>
+      <div class="paywall">
+        <p>Here is exactly how it works and the numbers behind it, step by step, so you can copy it in your own brokerage account this weekend.</p>
+      </div>
+      <a class="mcta" href="#join" data-close>Unlock for $7/month</a>
+    </div>
+  </div>
+  <p class="sample">Example layout. Numbers and trades shown are illustrative. Not financial advice.</p>
+</dialog>
 
 <script>
 {
   const SUBSCRIBE = "https://wizardzain.substack.com/subscribe";
-  document.getElementById("paid").addEventListener("submit", e => {
+  const $ = s => document.querySelector(s);
+
+  // modals
+  document.querySelectorAll("[data-open]").forEach(b =>
+    b.addEventListener("click", () => document.getElementById(b.dataset.open).showModal()));
+  document.querySelectorAll("dialog").forEach(d => {
+    d.querySelector(".x").addEventListener("click", () => d.close());
+    d.querySelectorAll("[data-close]").forEach(a => a.addEventListener("click", () => d.close()));
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  });
+
+  // paid: hand off to Substack checkout
+  $("#paid").addEventListener("submit", e => {
     e.preventDefault();
-    const email = document.getElementById("paid-email").value.trim();
+    const email = $("#paid-email").value.trim();
     location.href = SUBSCRIBE + "?email=" + encodeURIComponent(email);
   });
 }
