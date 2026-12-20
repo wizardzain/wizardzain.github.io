@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#fffbff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a110f" media="(prefers-color-scheme: dark)">
 <title>WizardZain: the road to $10M</title>
-<meta name="description" content="Join WizardZain's journey from a $6M portfolio at 28 to $10M. Free findings by email, or $7/month for weekly portfolio moves.">
+<meta name="description" content="Come along on WizardZain's road to $10M. Free findings by email, or $7/month for a weekly email with every portfolio move.">
 <meta property="og:title" content="WizardZain: the road to $10M">
-<meta property="og:description" content="$6M by 28. Follow the weekly moves on the road to $10M. Free, or $7/month.">
+<meta property="og:description" content="Come along for the journey. Free, or $7/month for weekly portfolio moves.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,600;8..144,800&display=swap" rel="stylesheet">
 <style>
@@ -16,15 +16,17 @@
 :root{
   color-scheme:light dark;
   --primary:light-dark(#9a4523,#ffb59a);
+  --primary-hi:light-dark(#d9764a,#ffd5c4);
   --on-primary:light-dark(#fff,#5a1b00);
   --primary-c:light-dark(#ffdbcf,#7a2e0f);
   --on-primary-c:light-dark(#380d00,#ffdbcf);
   --surface:light-dark(#fffbff,#1a110f);
   --surface-1:light-dark(#fcf1ed,#231a17);
-  --surface-2:light-dark(#f7e9e4,#2b211e);
+  --surface-2:light-dark(#f3e4de,#2f2522);
   --on-surface:light-dark(#201a18,#f1dfda);
   --on-var:light-dark(#53433f,#d8c2bb);
   --outline:light-dark(#d8c2bb,#53433f);
+  --gold:light-dark(#c98a2b,#ffd27a);
   --sk:light-dark(#efe3de,#2f2522);
   --sk2:light-dark(#f8efeb,#3a2e2b);
   --e1:0 1px 2px rgba(0,0,0,.18),0 1px 3px 1px rgba(0,0,0,.08);
@@ -40,42 +42,59 @@ body{margin:0;background:var(--surface);color:var(--on-surface);font:16px/1.5 Ro
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 
-/* app bar */
-.bar-top{height:56px;display:flex;align-items:center;gap:10px;font:500 16px Roboto}
-.logo{width:32px;height:32px;border-radius:10px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font:800 13px "Roboto Flex",Roboto}
+/* name with sparkles */
+.top{height:56px;display:flex;align-items:center}
+.name{position:relative;font:700 19px "Roboto Flex",Roboto;letter-spacing:.2px;padding:6px 14px 6px 0;
+  background:linear-gradient(100deg,var(--on-surface) 0 40%,var(--primary-hi) 50%,var(--on-surface) 60% 100%) 0 0/260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
+.name svg{position:absolute;color:var(--gold);opacity:0;transform:scale(.2);animation:twinkle 4.5s ease-in-out infinite}
+.s1{top:-2px;right:-4px;width:14px}
+.s2{bottom:2px;left:-10px;width:10px;animation-delay:1.5s!important}
+.s3{top:4px;left:46%;width:8px;animation-delay:3s!important}
+@keyframes twinkle{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}74%{opacity:1;transform:scale(1) rotate(45deg)}86%{opacity:0;transform:scale(.5) rotate(90deg)}}
+@keyframes sheen{0%,55%{background-position:100% 0}85%,100%{background-position:0 0}}
 
 /* hero */
-.hero h1{font:800 clamp(32px,9vw,56px)/1.05 "Roboto Flex",Roboto,sans-serif;letter-spacing:-.5px;margin:4px 0 14px}
+.hero{position:relative;padding-bottom:28px}
+.hero h1{font:800 clamp(34px,9.5vw,58px)/1.05 "Roboto Flex",Roboto,sans-serif;letter-spacing:-.5px;margin:2px 0 6px}
 .hero h1 span{color:var(--primary)}
-.hero h1{margin-bottom:6px}
-.tag{margin:0 0 14px;font:500 18px Roboto;color:var(--on-var)}
-.progress{display:flex;align-items:center;gap:12px;font:500 13px Roboto;color:var(--on-var)}
-.track{flex:1;height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
-.track i{display:block;height:100%;width:60%;border-radius:99px;background:var(--primary);transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease) .2s}
-.loaded .track i{transform:scaleX(1)}
-.progress b{color:var(--primary);font-weight:700}
+.tag{margin:0 0 18px;font:500 17px Roboto;color:var(--on-var)}
 
-/* cards fill the rest of the screen */
-main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:20px;padding-bottom:12px}
+/* progress */
+.progress{display:flex;align-items:center;gap:12px}
+.track{position:relative;flex:1;height:12px;border-radius:99px;background:var(--surface-2);box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.fill{position:absolute;inset:0 auto 0 0;width:62%;border-radius:99px;overflow:hidden;
+  background:linear-gradient(90deg,var(--primary),var(--primary-hi));transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease) .25s}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%) 0 0/250% 100%;animation:glide 2.8s linear infinite}
+.dot{position:absolute;top:50%;left:62%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--surface);border:3px solid var(--primary-hi);box-shadow:0 0 0 0 rgba(217,118,74,.5);opacity:0;transition:opacity .3s 1.5s;animation:pulse 2.4s ease-out 1.8s infinite}
+.loaded .fill{transform:scaleX(1)}
+.loaded .dot{opacity:1}
+.goal{display:flex;align-items:center;gap:6px;font:800 17px "Roboto Flex",Roboto;color:var(--primary)}
+@keyframes glide{from{background-position:100% 0}to{background-position:-60% 0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,118,74,.45)}80%,100%{box-shadow:0 0 0 10px rgba(217,118,74,0)}}
+
+/* cards */
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:12px}
 .card{position:relative;overflow:hidden;border-radius:28px;padding:20px;display:flex;flex-direction:column}
 .paid{background:var(--primary-c);color:var(--on-primary-c);order:2}
 .free{background:var(--surface-1);order:1;border:1px solid var(--outline)}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:8px;font:500 13px Roboto;background:var(--surface);color:var(--on-surface)}
 .paid .chip{background:var(--primary);color:var(--on-primary)}
-.price{font:800 40px/1 "Roboto Flex",Roboto}
+.price{font:800 38px/1 "Roboto Flex",Roboto}
 .price small{font:500 15px Roboto;opacity:.75}
-.pitch{margin:14px 0 0;font-size:15px;opacity:.9}
-ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px}
+ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.35}
 li{display:flex;gap:10px;align-items:flex-start}
-li svg{flex:none;margin-top:2px}
-.lock{display:flex;gap:8px;align-items:center;font:500 13px Roboto;margin:14px 0 0;opacity:.85}
-.spacer{flex:1;min-height:16px}
+li i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary)}
+.free li i{background:var(--on-surface);color:var(--surface)}
+li i svg{width:13px;height:13px}
+li b{font-weight:600}
+.spacer{flex:1;min-height:14px}
 .btn{position:relative;overflow:hidden;height:48px;border-radius:99px;font:500 15px Roboto;letter-spacing:.1px;width:100%;transition:box-shadow .2s var(--ease)}
 .filled{background:var(--primary);color:var(--on-primary)}
 .filled:hover{box-shadow:var(--e1)}
 .tonal{background:var(--on-surface);color:var(--surface)}
-.text{height:40px;margin-top:6px;color:var(--primary);font-weight:500}
+.text{height:38px;margin-top:4px;color:var(--primary);font-weight:500}
 .paid .text{color:var(--on-primary-c)}
 footer{padding:4px 16px 12px;text-align:center;font-size:12px;color:var(--on-var)}
 footer a{color:inherit}
@@ -89,8 +108,7 @@ footer a{color:inherit}
 .sk span{display:block;border-radius:8px;background:linear-gradient(90deg,var(--sk) 0 30%,var(--sk2) 50%,var(--sk) 70%) 0 0/300% 100%;animation:shim 1.3s linear infinite}
 .sk .grow{flex:1;background:none;animation:none}
 .loaded .sk{opacity:0;pointer-events:none}
-.hero{position:relative}
-.hero .sk{padding:4px 0 0;background:var(--surface)}
+.hero .sk{padding:2px 0 0;background:var(--surface);bottom:28px}
 @keyframes shim{from{background-position:100% 0}to{background-position:-50% 0}}
 @keyframes skoff{to{opacity:0;visibility:hidden}}
 .js .card>:not(.sk){opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
@@ -99,54 +117,41 @@ footer a{color:inherit}
 
 /* phones: stack, paid first, fill the screen */
 @media (max-width:640px){
-  main{display:flex;flex-direction:column;padding-top:16px}
-  .card{flex:1 0 auto}
+  main{display:flex;flex-direction:column}
+  .card{flex:1 0 auto;padding:18px 18px 10px}
   .paid{order:1}.free{order:2}
-  .card{padding:18px 18px 12px}
   .sk{padding:18px}
 }
-@media (max-width:640px) and (max-height:860px){
-  .bar-top{height:48px}
-  .hero h1{font-size:34px;margin-bottom:12px}
-  .pitch{margin-top:10px;font-size:14.5px}
-  ul{margin-top:10px;gap:6px;font-size:14px}
-  .lock{margin-top:10px}
-  .text{height:36px;margin-top:4px}
+@media (max-width:640px) and (max-height:780px){
+  .top{height:46px}
+  .hero{padding-bottom:22px}
+  .hero h1{font-size:32px}
+  .tag{font-size:15.5px;margin-bottom:14px}
+  ul{margin-top:12px;gap:6px;font-size:14.5px}
+  .price{font-size:34px}
+  .text{height:34px;margin-top:2px}
   .spacer{min-height:10px}
 }
-@media (max-width:640px) and (max-height:860px){
-  .tag{font-size:16px;margin-bottom:12px}
-}
-@media (max-width:640px) and (max-height:800px){
-  ul li+li{display:none}
-}
-@media (max-width:640px) and (max-height:760px){
-  ul{display:none}
-}
-@media (max-width:640px) and (max-height:700px){
-  .tag{font-size:15px;margin-bottom:10px}
-  .hero h1{font-size:29px;margin-bottom:10px}
-  .bar-top{height:44px}
-  main{padding-top:12px;gap:10px;padding-bottom:8px}
-  .card{padding:14px 16px 8px}
-  .text{height:34px}
-  footer{padding-bottom:8px}
-  ul{display:none}
-  .price{font-size:34px}
-  .pitch{margin-top:8px;font-size:14px}
-  .lock{margin-top:8px}
-}
-@media (max-width:640px) and (max-height:620px){
-  .bar-top{height:40px}
-  .hero h1{font-size:27px;margin-bottom:4px}
-  .tag{font-size:14px;margin-bottom:8px}
-  main{padding-top:10px;gap:8px}
-  .pitch{font-size:13.5px;margin-top:6px}
-  .lock{margin-top:6px}
+@media (max-width:640px) and (max-height:680px){
+  .top{height:40px}
+  .hero{padding-bottom:18px}
+  .hero h1{font-size:28px;margin-bottom:2px}
+  .tag{font-size:14.5px;margin-bottom:12px}
+  main{gap:10px;padding-bottom:6px}
+  .card{padding:14px 16px 6px}
+  .head{margin:0}
+  .chip{height:26px}
+  .price{font-size:30px}
+  ul{margin-top:10px;gap:5px;font-size:14px}
+  li i{width:18px;height:18px}
+  .btn{height:44px}
+  .text{height:32px}
+  .spacer{min-height:8px}
+  footer{padding:2px 16px 6px}
 }
 @media (min-width:641px){
   body{justify-content:center}
-  main{flex:none;min-height:420px}
+  main{flex:none;min-height:400px}
   .card{padding:28px}
 }
 
@@ -175,7 +180,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .db iframe{width:100%;height:150px;border:0;border-radius:12px;background:#fff}
 
 /* email preview */
-.mail{background:light-dark(#fff,#fff);color:#202124;margin:8px 16px 8px;border-radius:16px;overflow:hidden;box-shadow:var(--e1)}
+.mail{background:#fff;color:#202124;margin:8px 16px 8px;border-radius:16px;overflow:hidden;box-shadow:var(--e1)}
 .mhead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;font-size:13px;color:#5f6368}
 .av{width:36px;height:36px;border-radius:50%;background:#9a4523;color:#fff;display:grid;place-items:center;font:800 12px "Roboto Flex",Roboto;flex:none}
 .mhead b{color:#202124;font-weight:500}
@@ -196,44 +201,60 @@ td:last-child,th:last-child{text-align:right}
 .blur{filter:blur(4px);user-select:none}
 .mail .btn{margin-top:14px;font-family:Roboto}
 .sample{font-size:12px;color:var(--on-var);text-align:center;margin:8px 16px 20px}
-@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.track i{transform:none}.fade{opacity:1;transform:none}.sk{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.fill{transform:none}.dot{opacity:1}.name svg{display:none}.sk{display:none}.js .card>:not(.sk){opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></symbol>
+</svg>
+
 <header class="wrap">
-  <div class="bar-top"><span class="logo">WZ</span>WizardZain</div>
+  <div class="top">
+    <span class="name">WizardZain
+      <svg class="s1" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="s2" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="s3" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    </span>
+  </div>
   <section class="hero">
     <h1>Road to <span>$10M</span></h1>
     <p class="tag">Come along for the journey.</p>
-    <div class="progress" aria-label="Progress: $6M of $10M"><span>$0</span><div class="track"><i></i></div><b>$6M</b><span>$10M</span></div>
-    <div class="sk" aria-hidden="true"><span style="height:38px;width:75%"></span><span style="height:18px;width:60%"></span><span style="height:8px;width:100%;margin-top:6px"></span></div>
+    <div class="progress" role="img" aria-label="Progress bar, more than halfway to $10M">
+      <div class="track"><div class="fill"></div><span class="dot"></span></div>
+      <span class="goal">$10M</span>
+    </div>
+    <div class="sk" aria-hidden="true"><span style="height:38px;width:72%"></span><span style="height:18px;width:58%"></span><span style="height:12px;width:100%;margin-top:6px"></span></div>
   </section>
 </header>
 
 <main class="wrap">
-  <section class="card paid fade">
+  <section class="card paid">
     <div class="head"><span class="chip">Insider</span><span class="price">$7<small>/mo</small></span></div>
-    <p class="pitch">The findings that built my $6M portfolio, plus my portfolio moves every week on the road to $10M.</p>
     <ul>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Weekly portfolio update: what I bought, sold and why</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>My latest findings before they hit my videos</li>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>Weekly email</b> with every portfolio move and why</span></li>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>My latest findings</b>, before my videos</span></li>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>$7 locked in</b>, safe from future price increases</span></li>
     </ul>
-    <p class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9z"/></svg>Lock in $7. Protected from future price increases.</p>
     <div class="spacer"></div>
     <button class="btn filled" data-open="j-paid" type="button">Join the journey</button>
-    <button class="btn text" data-open="m-paid" type="button">Preview the paid email</button>
-    <div class="sk" aria-hidden="true"><span style="height:28px;width:30%"></span><span style="height:14px;width:90%;margin-top:8px"></span><span style="height:14px;width:75%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span><span style="height:14px;width:45%;align-self:center"></span></div>
+    <button class="btn text" data-open="m-paid" type="button">Preview the weekly email</button>
+    <div class="sk" aria-hidden="true"><span style="height:28px;width:30%"></span><span style="height:14px;width:88%;margin-top:8px"></span><span style="height:14px;width:70%"></span><span style="height:14px;width:80%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span><span style="height:14px;width:45%;align-self:center"></span></div>
   </section>
 
-  <section class="card free fade">
+  <section class="card free">
     <div class="head"><span class="chip">Free</span><span class="price">$0</span></div>
-    <p class="pitch">My findings and the math behind my videos, by email. Unsubscribe anytime.</p>
+    <ul>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>Free email</b> with my findings</span></li>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>The math</b> behind my videos</span></li>
+    </ul>
     <div class="spacer"></div>
     <button class="btn tonal" data-open="j-free" type="button">Get free emails</button>
     <button class="btn text" data-open="m-free" type="button">Preview the free email</button>
-    <div class="sk" aria-hidden="true"><span style="height:28px;width:24%"></span><span style="height:14px;width:85%;margin-top:8px"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span><span style="height:14px;width:45%;align-self:center"></span></div>
+    <div class="sk" aria-hidden="true"><span style="height:28px;width:24%"></span><span style="height:14px;width:70%;margin-top:8px"></span><span style="height:14px;width:60%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span><span style="height:14px;width:45%;align-self:center"></span></div>
   </section>
 </main>
 
@@ -244,7 +265,7 @@ td:last-child,th:last-child{text-align:right}
   <div class="handle"></div>
   <div class="dh"><h2 id="t1">Join the journey</h2><button class="x" type="button" aria-label="Close">×</button></div>
   <form class="db" id="paid">
-    <p>Weekly portfolio moves and my latest findings for $7/month. Your price is locked in.</p>
+    <p>A weekly email with every portfolio move, plus my latest findings, for $7/month. Your price is locked in.</p>
     <div class="field"><input id="paid-email" type="email" required placeholder=" " autocomplete="email"><label for="paid-email">Email</label></div>
     <button class="btn filled" type="submit">Continue to checkout</button>
     <span class="note">Secure checkout on Substack · Cancel anytime</span>
@@ -288,16 +309,16 @@ td:last-child,th:last-child{text-align:right}
 <!-- PREVIEW: PAID -->
 <dialog id="m-paid" aria-labelledby="t4">
   <div class="handle"></div>
-  <div class="dh"><h2 id="t4">Insider email preview</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="dh"><h2 id="t4">Weekly email preview</h2><button class="x" type="button" aria-label="Close">×</button></div>
   <div class="mail">
     <div class="mhead"><span class="av">WZ</span><div><b>WizardZain</b><br>🔒 Week 12 on the road to $10M</div></div>
     <div class="mbody">
       <h3>Week 12 on the road to $10M</h3>
       <p class="sub">Every move I made this week, and why.</p>
       <div class="stats">
-        <div><b>$6.21M</b><small>Portfolio</small></div>
         <div><b class="up">+1.4%</b><small>This week</small></div>
-        <div><b>62%</b><small>To $10M</small></div>
+        <div><b>3</b><small>Moves made</small></div>
+        <div><b>1</b><small>New finding</small></div>
       </div>
       <h4>What I bought</h4>
       <table>
