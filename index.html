@@ -47,6 +47,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* hero */
 .hero h1{font:800 clamp(32px,9vw,56px)/1.05 "Roboto Flex",Roboto,sans-serif;letter-spacing:-.5px;margin:4px 0 14px}
 .hero h1 span{color:var(--primary)}
+.hero h1{margin-bottom:6px}
+.tag{margin:0 0 14px;font:500 18px Roboto;color:var(--on-var)}
 .progress{display:flex;align-items:center;gap:12px;font:500 13px Roboto;color:var(--on-var)}
 .track{flex:1;height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
 .track i{display:block;height:100%;width:60%;border-radius:99px;background:var(--primary);transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease) .2s}
@@ -112,7 +114,17 @@ footer a{color:inherit}
   .text{height:36px;margin-top:4px}
   .spacer{min-height:10px}
 }
+@media (max-width:640px) and (max-height:860px){
+  .tag{font-size:16px;margin-bottom:12px}
+}
+@media (max-width:640px) and (max-height:800px){
+  ul li+li{display:none}
+}
+@media (max-width:640px) and (max-height:760px){
+  ul{display:none}
+}
 @media (max-width:640px) and (max-height:700px){
+  .tag{font-size:15px;margin-bottom:10px}
   .hero h1{font-size:29px;margin-bottom:10px}
   .bar-top{height:44px}
   main{padding-top:12px;gap:10px;padding-bottom:8px}
@@ -123,6 +135,14 @@ footer a{color:inherit}
   .price{font-size:34px}
   .pitch{margin-top:8px;font-size:14px}
   .lock{margin-top:8px}
+}
+@media (max-width:640px) and (max-height:620px){
+  .bar-top{height:40px}
+  .hero h1{font-size:27px;margin-bottom:4px}
+  .tag{font-size:14px;margin-bottom:8px}
+  main{padding-top:10px;gap:8px}
+  .pitch{font-size:13.5px;margin-top:6px}
+  .lock{margin-top:6px}
 }
 @media (min-width:641px){
   body{justify-content:center}
@@ -185,9 +205,10 @@ td:last-child,th:last-child{text-align:right}
 <header class="wrap">
   <div class="bar-top"><span class="logo">WZ</span>WizardZain</div>
   <section class="hero">
-    <h1>$6M by 28.<br>Next stop: <span>$10M.</span></h1>
+    <h1>Road to <span>$10M</span></h1>
+    <p class="tag">Come along for the journey.</p>
     <div class="progress" aria-label="Progress: $6M of $10M"><span>$0</span><div class="track"><i></i></div><b>$6M</b><span>$10M</span></div>
-    <div class="sk" aria-hidden="true"><span style="height:34px;width:70%"></span><span style="height:34px;width:85%"></span><span style="height:8px;width:100%;margin-top:6px"></span></div>
+    <div class="sk" aria-hidden="true"><span style="height:38px;width:75%"></span><span style="height:18px;width:60%"></span><span style="height:8px;width:100%;margin-top:6px"></span></div>
   </section>
 </header>
 
