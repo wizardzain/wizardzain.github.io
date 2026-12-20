@@ -89,13 +89,16 @@ li i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items
 .free li i{background:var(--on-surface);color:var(--surface)}
 li i svg{width:13px;height:13px}
 li b{font-weight:600}
+.value{margin:8px 0 0;font-size:13.5px;line-height:1.35;opacity:.85}
+.soon{margin-top:12px;background:light-dark(#ebe7e5,#3a3230);color:var(--on-surface);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4}
+.soon b{font-weight:600}
 .spacer{flex:1;min-height:14px}
 .btn{position:relative;overflow:hidden;height:48px;border-radius:99px;font:500 15px Roboto;letter-spacing:.1px;width:100%;transition:box-shadow .2s var(--ease)}
 .filled{background:var(--primary);color:var(--on-primary)}
 .filled:hover{box-shadow:var(--e1)}
 .tonal{background:var(--on-surface);color:var(--surface)}
-.text{height:38px;margin-top:4px;color:var(--primary);font-weight:500}
-.paid .text{color:var(--on-primary-c)}
+.acts{display:flex;gap:8px}.acts .btn:first-child{flex:1.7}.acts .btn:last-child{flex:1}
+.outline{border:1px solid currentColor;color:var(--primary)}.paid .outline{color:var(--on-primary-c);border-color:rgba(56,13,0,.35)}
 footer{padding:4px 16px 12px;text-align:center;font-size:12px;color:var(--on-var)}
 footer a{color:inherit}
 
@@ -129,7 +132,6 @@ footer a{color:inherit}
   .tag{font-size:15.5px;margin-bottom:14px}
   ul{margin-top:12px;gap:6px;font-size:14.5px}
   .price{font-size:34px}
-  .text{height:34px;margin-top:2px}
   .spacer{min-height:10px}
 }
 @media (max-width:640px) and (max-height:680px){
@@ -145,9 +147,26 @@ footer a{color:inherit}
   ul{margin-top:10px;gap:5px;font-size:14px}
   li i{width:18px;height:18px}
   .btn{height:44px}
-  .text{height:32px}
   .spacer{min-height:8px}
   footer{padding:2px 16px 6px}
+}
+@media (max-width:640px) and (max-height:780px){
+  .hero{padding-bottom:18px}
+  .value{margin-top:6px;font-size:13px}
+  .soon{margin-top:10px;padding:8px 12px;font-size:12.5px}
+  ul{gap:4px}
+}
+@media (max-width:640px) and (max-height:680px){
+  .hero{padding-bottom:14px}
+  .tag{margin-bottom:10px}
+  .value{font-size:12.5px;margin-top:4px}
+  ul{margin-top:8px;gap:3px;font-size:13.5px}
+  .soon{margin-top:8px;padding:7px 10px;font-size:12px}
+}
+@media (max-width:640px) and (max-height:620px){
+  .tag{display:none}
+  .hero h1{margin-bottom:10px}
+  .top{height:36px}
 }
 @media (min-width:641px){
   body{justify-content:center}
@@ -234,27 +253,26 @@ td:last-child,th:last-child{text-align:right}
 <main class="wrap">
   <section class="card paid">
     <div class="head"><span class="chip">Insider</span><span class="price">$7<small>/mo</small></span></div>
+    <p class="value">Cheaper than a coffee. Cheaper than most courses on Skool, delivered right to your inbox.</p>
     <ul>
       <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>Weekly email</b> with every portfolio move and why</span></li>
       <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>My latest findings</b>, before my videos</span></li>
       <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>$7 locked in</b>, safe from future price increases</span></li>
     </ul>
+    <div class="soon"><b>Coming soon, included in your $7:</b> long-form educational content made by me on valuable financial topics.</div>
     <div class="spacer"></div>
-    <button class="btn filled" data-open="j-paid" type="button">Join the journey</button>
-    <button class="btn text" data-open="m-paid" type="button">Preview the weekly email</button>
-    <div class="sk" aria-hidden="true"><span style="height:28px;width:30%"></span><span style="height:14px;width:88%;margin-top:8px"></span><span style="height:14px;width:70%"></span><span style="height:14px;width:80%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span><span style="height:14px;width:45%;align-self:center"></span></div>
+    <div class="acts"><button class="btn filled" data-open="j-paid" type="button">Join the journey</button><button class="btn outline" data-open="m-paid" type="button" aria-label="Preview the weekly email">Preview</button></div>
+    <div class="sk" aria-hidden="true"><span style="height:28px;width:30%"></span><span style="height:14px;width:88%;margin-top:8px"></span><span style="height:14px;width:70%"></span><span style="height:14px;width:80%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span></div>
   </section>
 
   <section class="card free">
     <div class="head"><span class="chip">Free</span><span class="price">$0</span></div>
     <ul>
-      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>Free email</b> with my findings</span></li>
-      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>The math</b> behind my videos</span></li>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span><b>Free email</b> with my findings and the math behind my videos</span></li>
     </ul>
     <div class="spacer"></div>
-    <button class="btn tonal" data-open="j-free" type="button">Get free emails</button>
-    <button class="btn text" data-open="m-free" type="button">Preview the free email</button>
-    <div class="sk" aria-hidden="true"><span style="height:28px;width:24%"></span><span style="height:14px;width:70%;margin-top:8px"></span><span style="height:14px;width:60%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span><span style="height:14px;width:45%;align-self:center"></span></div>
+    <div class="acts"><button class="btn tonal" data-open="j-free" type="button">Get free emails</button><button class="btn outline" data-open="m-free" type="button" aria-label="Preview the free email">Preview</button></div>
+    <div class="sk" aria-hidden="true"><span style="height:28px;width:24%"></span><span style="height:14px;width:70%;margin-top:8px"></span><span style="height:14px;width:60%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span></div>
   </section>
 </main>
 
