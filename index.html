@@ -2,176 +2,250 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffbff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a110f" media="(prefers-color-scheme: dark)">
 <title>WizardZain: the road to $10M</title>
 <meta name="description" content="Join WizardZain's journey from a $6M portfolio at 28 to $10M. Free findings by email, or $7/month for weekly portfolio moves.">
 <meta property="og:title" content="WizardZain: the road to $10M">
 <meta property="og:description" content="$6M by 28. Follow the weekly moves on the road to $10M. Free, or $7/month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,600;8..144,800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#15110e;--ink2:#211a15;--rust:#c45a2f;--rust2:#e07a4c;--paper:#fffdf9;--muted:#8d8279;--line:#2f2620}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--ink) radial-gradient(900px 420px at 85% -10%,rgba(196,90,47,.32),transparent 60%) no-repeat;color:#f3ece4;font:15px/1.5 Inter,system-ui,sans-serif}
-.wrap{width:100%;max-width:880px;margin:0 auto;padding:0 18px}
-button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus{outline:3px solid var(--rust2);outline-offset:2px}
-
-/* top */
-header{padding:22px 0 18px}
-.brand{font:700 15px Outfit,sans-serif;color:#fff;display:flex;align-items:center;gap:8px}
-.brand i{width:24px;height:24px;border-radius:7px;background:var(--rust);display:grid;place-items:center;font:800 11px Outfit;font-style:normal}
-h1{font:800 clamp(30px,8.5vw,56px)/1.04 Outfit,sans-serif;margin:16px 0 10px;color:#fff}
-h1 span{color:var(--rust2)}
-.road{display:flex;align-items:center;gap:10px;font:600 12px Outfit,sans-serif;color:var(--muted)}
-.bar{flex:1;height:8px;border-radius:99px;background:#33291f;overflow:hidden}
-.bar div{height:100%;width:60%;border-radius:99px;background:linear-gradient(90deg,var(--rust),var(--rust2));animation:grow 1.4s cubic-bezier(.2,.8,.2,1)}
-.road b{color:var(--rust2);font-weight:600}
-@keyframes grow{from{width:0}}
-
-/* plans */
-main{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-bottom:18px}
-.card{border-radius:18px;padding:18px;display:flex;flex-direction:column}
-.paid{background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(196,90,47,.3);order:2}
-.free{background:var(--ink2);border:1px solid var(--line);order:1}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.tier{font:700 13px Inter;color:var(--muted)}
-.paid .tier{color:var(--rust)}
-.price{font:800 34px/1 Outfit,sans-serif}
-.price small{font:600 14px Inter;color:var(--muted)}
-.pitch{margin:10px 0 12px;font-size:14px;flex:1}
-.free .pitch{color:#cfc4b9}
-.paid .pitch{color:#4a3f37}
-.lock{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#8a4a2b;margin:0 0 12px}
-.lock svg{flex:none}
-.cta{border:0;border-radius:12px;min-height:48px;font:700 16px Outfit,sans-serif;width:100%}
-.paid .cta{background:var(--rust);color:#fff}
-.paid .cta:hover{background:#a9471f}
-.free .cta{background:#f3ece4;color:var(--ink)}
-.free .cta:hover{background:#fff}
-.peek{background:none;border:0;padding:10px 0 0;font:600 13px Inter;text-decoration:underline;text-underline-offset:3px;min-height:36px}
-.free .peek{color:#cfc4b9}
-.paid .peek{color:var(--rust)}
-
-footer{margin-top:auto;padding:10px 0 18px;color:var(--muted);font-size:12px;text-align:center}
-footer a{color:var(--muted)}
-
-@media (min-width:641px){
-  body{justify-content:center;padding:32px 0}
-  footer{margin-top:0;padding-top:16px}
-  .card{padding:24px}
-  .pitch{font-size:15px}
+/* Material 3 tokens, rust seed */
+:root{
+  color-scheme:light dark;
+  --primary:light-dark(#9a4523,#ffb59a);
+  --on-primary:light-dark(#fff,#5a1b00);
+  --primary-c:light-dark(#ffdbcf,#7a2e0f);
+  --on-primary-c:light-dark(#380d00,#ffdbcf);
+  --surface:light-dark(#fffbff,#1a110f);
+  --surface-1:light-dark(#fcf1ed,#231a17);
+  --surface-2:light-dark(#f7e9e4,#2b211e);
+  --on-surface:light-dark(#201a18,#f1dfda);
+  --on-var:light-dark(#53433f,#d8c2bb);
+  --outline:light-dark(#d8c2bb,#53433f);
+  --sk:light-dark(#efe3de,#2f2522);
+  --sk2:light-dark(#f8efeb,#3a2e2b);
+  --e1:0 1px 2px rgba(0,0,0,.18),0 1px 3px 1px rgba(0,0,0,.08);
+  --e3:0 4px 8px 3px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.16);
+  --ease:cubic-bezier(.2,0,0,1);
 }
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--surface);color:var(--on-surface);font:16px/1.5 Roboto,system-ui,sans-serif;
+  display:flex;flex-direction:column;min-height:100dvh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 
-/* phones: paid on top, compact */
+/* app bar */
+.bar-top{height:56px;display:flex;align-items:center;gap:10px;font:500 16px Roboto}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font:800 13px "Roboto Flex",Roboto}
+
+/* hero */
+.hero h1{font:800 clamp(32px,9vw,56px)/1.05 "Roboto Flex",Roboto,sans-serif;letter-spacing:-.5px;margin:4px 0 14px}
+.hero h1 span{color:var(--primary)}
+.progress{display:flex;align-items:center;gap:12px;font:500 13px Roboto;color:var(--on-var)}
+.track{flex:1;height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.track i{display:block;height:100%;width:60%;border-radius:99px;background:var(--primary);transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease) .2s}
+.loaded .track i{transform:scaleX(1)}
+.progress b{color:var(--primary);font-weight:700}
+
+/* cards fill the rest of the screen */
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:20px;padding-bottom:12px}
+.card{position:relative;overflow:hidden;border-radius:28px;padding:20px;display:flex;flex-direction:column}
+.paid{background:var(--primary-c);color:var(--on-primary-c);order:2}
+.free{background:var(--surface-1);order:1;border:1px solid var(--outline)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:8px;font:500 13px Roboto;background:var(--surface);color:var(--on-surface)}
+.paid .chip{background:var(--primary);color:var(--on-primary)}
+.price{font:800 40px/1 "Roboto Flex",Roboto}
+.price small{font:500 15px Roboto;opacity:.75}
+.pitch{margin:14px 0 0;font-size:15px;opacity:.9}
+ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px}
+li{display:flex;gap:10px;align-items:flex-start}
+li svg{flex:none;margin-top:2px}
+.lock{display:flex;gap:8px;align-items:center;font:500 13px Roboto;margin:14px 0 0;opacity:.85}
+.spacer{flex:1;min-height:16px}
+.btn{position:relative;overflow:hidden;height:48px;border-radius:99px;font:500 15px Roboto;letter-spacing:.1px;width:100%;transition:box-shadow .2s var(--ease)}
+.filled{background:var(--primary);color:var(--on-primary)}
+.filled:hover{box-shadow:var(--e1)}
+.tonal{background:var(--on-surface);color:var(--surface)}
+.text{height:40px;margin-top:6px;color:var(--primary);font-weight:500}
+.paid .text{color:var(--on-primary-c)}
+footer{padding:4px 16px 12px;text-align:center;font-size:12px;color:var(--on-var)}
+footer a{color:inherit}
+
+/* ripple */
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:rip .6s var(--ease) forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+
+/* skeleton loading */
+.sk{position:absolute;inset:0;z-index:2;padding:20px;display:flex;flex-direction:column;gap:12px;background:inherit;border-radius:inherit;transition:opacity .35s var(--ease);animation:skoff 0s 4s forwards}
+.sk span{display:block;border-radius:8px;background:linear-gradient(90deg,var(--sk) 0 30%,var(--sk2) 50%,var(--sk) 70%) 0 0/300% 100%;animation:shim 1.3s linear infinite}
+.sk .grow{flex:1;background:none;animation:none}
+.loaded .sk{opacity:0;pointer-events:none}
+.hero{position:relative}
+.hero .sk{padding:4px 0 0;background:var(--surface)}
+@keyframes shim{from{background-position:100% 0}to{background-position:-50% 0}}
+@keyframes skoff{to{opacity:0;visibility:hidden}}
+.js .card>:not(.sk){opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.loaded .card>:not(.sk){opacity:1;transform:none}
+.loaded .free>:not(.sk){transition-delay:.08s}
+
+/* phones: stack, paid first, fill the screen */
 @media (max-width:640px){
-  main{grid-template-columns:1fr;gap:12px}
+  main{display:flex;flex-direction:column;padding-top:16px}
+  .card{flex:1 0 auto}
   .paid{order:1}.free{order:2}
-  .card{padding:16px}
-  .pitch{margin:8px 0 10px}
+  .card{padding:18px 18px 12px}
+  .sk{padding:18px}
 }
-@media (max-width:640px) and (max-height:720px){
-  header{padding:14px 0 12px}
-  h1{margin:10px 0 8px;font-size:30px}
-  main{gap:10px;padding-bottom:8px}
-  .card{padding:14px 16px}
-  .price{font-size:30px}
-  .pitch{margin:6px 0 8px;font-size:13.5px}
-  .lock{margin-bottom:10px}
-  .cta{min-height:44px}
-  .peek{padding-top:6px;min-height:30px}
-  footer{padding:6px 0 10px}
+@media (max-width:640px) and (max-height:860px){
+  .bar-top{height:48px}
+  .hero h1{font-size:34px;margin-bottom:12px}
+  .pitch{margin-top:10px;font-size:14.5px}
+  ul{margin-top:10px;gap:6px;font-size:14px}
+  .lock{margin-top:10px}
+  .text{height:36px;margin-top:4px}
+  .spacer{min-height:10px}
+}
+@media (max-width:640px) and (max-height:700px){
+  .hero h1{font-size:29px;margin-bottom:10px}
+  .bar-top{height:44px}
+  main{padding-top:12px;gap:10px;padding-bottom:8px}
+  .card{padding:14px 16px 8px}
+  .text{height:34px}
+  footer{padding-bottom:8px}
+  ul{display:none}
+  .price{font-size:34px}
+  .pitch{margin-top:8px;font-size:14px}
+  .lock{margin-top:8px}
+}
+@media (min-width:641px){
+  body{justify-content:center}
+  main{flex:none;min-height:420px}
+  .card{padding:28px}
 }
 
-/* dialogs */
-dialog{border:0;padding:0;border-radius:18px;width:min(600px,calc(100% - 20px));max-height:calc(100% - 32px);background:#ebe6e0;color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.6)}
-dialog::backdrop{background:rgba(10,8,6,.72);backdrop-filter:blur(4px)}
-.mbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#dcd5cd;font:600 13px Inter;color:#5d534b;position:sticky;top:0;z-index:1}
-.x{border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:20px;line-height:1;color:var(--ink)}
-.sheet{padding:22px 20px 24px;background:#fff;margin:12px;border-radius:12px}
-.sheet h2{font:800 24px/1.1 Outfit,sans-serif;margin:0 0 6px}
-.sheet p{margin:0 0 16px;color:#5d534b}
-.sheet iframe{width:100%;height:150px;border:0}
-.sheet input{font:16px Inter;padding:14px 16px;border:1.5px solid #d9cdbf;border-radius:12px;width:100%;margin-bottom:10px}
-.sheet .go{background:var(--rust);color:#fff;border:0;border-radius:12px;min-height:52px;width:100%;font:700 16px Outfit,sans-serif}
-.sheet small{display:block;text-align:center;color:#8a7f76;margin-top:10px;font-size:12.5px}
-.mail{background:#fff;margin:12px;border-radius:12px;overflow:hidden}
-.mhead{padding:14px 18px;border-bottom:1px solid #eee;font-size:13.5px;color:#666}
-.mhead b{color:var(--ink)}
-.mbody{padding:22px 20px 24px;font:16px/1.65 Georgia,serif;color:#222}
-.mbody h3{font:800 24px/1.15 Outfit,sans-serif;margin:0 0 4px;color:var(--ink)}
-.mbody .sub{color:#777;margin:0 0 16px;font:15px Inter}
-.mbody h4{font:700 16px Outfit,sans-serif;margin:20px 0 4px;color:var(--ink)}
-.mbody p{margin:0 0 12px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;font-family:Inter}
-.stats div{background:#faf5ef;border-radius:10px;padding:10px}
-.stats b{display:block;font:800 18px Outfit;color:var(--ink)}
-.stats small{color:#7a6e64;font-size:12px}
-.up{color:#2f8a4e}.down{color:#c0392b}
-table{width:100%;border-collapse:collapse;font:14px Inter;margin:8px 0}
+/* dialogs: bottom sheet on phones */
+dialog{border:0;padding:0;border-radius:28px;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 48px);background:var(--surface-1);color:var(--on-surface);box-shadow:var(--e3)}
+dialog[open]{animation:pop .3s var(--ease)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+@media (max-width:640px){
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:90dvh;padding-bottom:env(safe-area-inset-bottom)}
+  dialog[open]{animation:up .35s var(--ease)}
+  @keyframes up{from{transform:translateY(100%)}}
+}
+.handle{width:32px;height:4px;border-radius:2px;background:var(--outline);margin:12px auto 0}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 0 24px;position:sticky;top:0;background:var(--surface-1);z-index:1}
+.dh h2{font:500 22px Roboto;margin:0}
+.x{position:relative;overflow:hidden;width:48px;height:48px;border-radius:50%;font-size:22px;color:var(--on-var)}
+.db{padding:8px 24px 24px}
+.db p{color:var(--on-var);margin:0 0 20px}
+.field{position:relative;margin-bottom:16px}
+.field input{width:100%;height:56px;padding:20px 16px 6px;font:16px Roboto;border:1px solid var(--outline);border-radius:4px;background:transparent;color:var(--on-surface)}
+.field input:focus{border:2px solid var(--primary);outline:0;padding-left:15px}
+.field label{position:absolute;left:16px;top:18px;color:var(--on-var);pointer-events:none;transition:all .15s var(--ease);font-size:16px}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{top:6px;font-size:12px;color:var(--primary)}
+.note{display:block;text-align:center;font-size:12.5px;color:var(--on-var);margin-top:12px}
+.db iframe{width:100%;height:150px;border:0;border-radius:12px;background:#fff}
+
+/* email preview */
+.mail{background:light-dark(#fff,#fff);color:#202124;margin:8px 16px 8px;border-radius:16px;overflow:hidden;box-shadow:var(--e1)}
+.mhead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;font-size:13px;color:#5f6368}
+.av{width:36px;height:36px;border-radius:50%;background:#9a4523;color:#fff;display:grid;place-items:center;font:800 12px "Roboto Flex",Roboto;flex:none}
+.mhead b{color:#202124;font-weight:500}
+.mbody{padding:20px 18px 22px;font:15px/1.65 Georgia,serif}
+.mbody h3{font:800 22px/1.2 "Roboto Flex",Roboto;margin:0 0 4px}
+.mbody .sub{color:#5f6368;margin:0 0 14px;font:14px Roboto}
+.mbody h4{font:500 16px Roboto;margin:18px 0 4px}
+.mbody p{margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;font-family:Roboto}
+.stats div{background:#f6f0ed;border-radius:12px;padding:10px}
+.stats b{display:block;font:800 17px "Roboto Flex",Roboto}
+.stats small{color:#5f6368;font-size:12px}
+.up{color:#137333}.down{color:#c5221f}
+table{width:100%;border-collapse:collapse;font:14px Roboto;margin:6px 0}
 td,th{padding:7px 4px;border-bottom:1px solid #eee;text-align:left}
-th{color:#888;font-weight:500;font-size:12px}
+th{color:#5f6368;font-weight:500;font-size:12px}
 td:last-child,th:last-child{text-align:right}
 .blur{filter:blur(4px);user-select:none}
-.mcta{display:block;width:100%;text-align:center;background:var(--rust);color:#fff;border:0;font:700 15px Outfit;padding:14px;border-radius:10px;margin-top:16px}
-.sample{font:12px Inter;color:#8a7f76;text-align:center;margin:0 12px 14px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.mail .btn{margin-top:14px;font-family:Roboto}
+.sample{font-size:12px;color:var(--on-var);text-align:center;margin:8px 16px 20px}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.track i{transform:none}.fade{opacity:1;transform:none}.sk{display:none}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
 <header class="wrap">
-  <div class="brand"><i>WZ</i>WizardZain</div>
-  <h1>$6M by 28.<br>Next stop: <span>$10M.</span></h1>
-  <div class="road" aria-label="Progress: $6M of $10M"><span>$0</span><div class="bar"><div></div></div><b>$6M</b><span>/ $10M</span></div>
+  <div class="bar-top"><span class="logo">WZ</span>WizardZain</div>
+  <section class="hero">
+    <h1>$6M by 28.<br>Next stop: <span>$10M.</span></h1>
+    <div class="progress" aria-label="Progress: $6M of $10M"><span>$0</span><div class="track"><i></i></div><b>$6M</b><span>$10M</span></div>
+    <div class="sk" aria-hidden="true"><span style="height:34px;width:70%"></span><span style="height:34px;width:85%"></span><span style="height:8px;width:100%;margin-top:6px"></span></div>
+  </section>
 </header>
 
 <main class="wrap">
-  <section class="card paid">
-    <div class="row"><span class="tier">Insider</span><span class="price">$7<small>/mo</small></span></div>
+  <section class="card paid fade">
+    <div class="head"><span class="chip">Insider</span><span class="price">$7<small>/mo</small></span></div>
     <p class="pitch">The findings that built my $6M portfolio, plus my portfolio moves every week on the road to $10M.</p>
-    <p class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock in $7. Protected from future price increases.</p>
-    <button class="cta" data-open="j-paid" type="button">Join the journey</button>
-    <button class="peek" data-open="m-paid" type="button">Preview the paid email</button>
+    <ul>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Weekly portfolio update: what I bought, sold and why</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>My latest findings before they hit my videos</li>
+    </ul>
+    <p class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9z"/></svg>Lock in $7. Protected from future price increases.</p>
+    <div class="spacer"></div>
+    <button class="btn filled" data-open="j-paid" type="button">Join the journey</button>
+    <button class="btn text" data-open="m-paid" type="button">Preview the paid email</button>
+    <div class="sk" aria-hidden="true"><span style="height:28px;width:30%"></span><span style="height:14px;width:90%;margin-top:8px"></span><span style="height:14px;width:75%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span><span style="height:14px;width:45%;align-self:center"></span></div>
   </section>
 
-  <section class="card free">
-    <div class="row"><span class="tier">Free</span><span class="price">$0</span></div>
-    <p class="pitch">My findings and the math behind my videos, by email.</p>
-    <button class="cta" data-open="j-free" type="button">Get free emails</button>
-    <button class="peek" data-open="m-free" type="button">Preview the free email</button>
+  <section class="card free fade">
+    <div class="head"><span class="chip">Free</span><span class="price">$0</span></div>
+    <p class="pitch">My findings and the math behind my videos, by email. Unsubscribe anytime.</p>
+    <div class="spacer"></div>
+    <button class="btn tonal" data-open="j-free" type="button">Get free emails</button>
+    <button class="btn text" data-open="m-free" type="button">Preview the free email</button>
+    <div class="sk" aria-hidden="true"><span style="height:28px;width:24%"></span><span style="height:14px;width:85%;margin-top:8px"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span><span style="height:14px;width:45%;align-self:center"></span></div>
   </section>
 </main>
 
-<footer class="wrap">Not financial advice · <a href="https://instagram.com/wizardzain">@WizardZain</a></footer>
+<footer>Not financial advice · <a href="https://instagram.com/wizardzain">@WizardZain</a></footer>
 
 <!-- JOIN: PAID -->
-<dialog id="j-paid" aria-label="Join for $7 a month">
-  <div class="mbar"><span>Insider · $7/month</span><button class="x" type="button" aria-label="Close">×</button></div>
-  <form class="sheet" id="paid">
-    <h2>Join the journey</h2>
-    <p>Weekly portfolio moves and my latest findings. Your $7/month price is locked in.</p>
-    <input id="paid-email" type="email" required placeholder="Your email" autocomplete="email" aria-label="Your email">
-    <button class="go" type="submit">Continue to checkout</button>
-    <small>Secure checkout on Substack · Cancel anytime</small>
+<dialog id="j-paid" aria-labelledby="t1">
+  <div class="handle"></div>
+  <div class="dh"><h2 id="t1">Join the journey</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <form class="db" id="paid">
+    <p>Weekly portfolio moves and my latest findings for $7/month. Your price is locked in.</p>
+    <div class="field"><input id="paid-email" type="email" required placeholder=" " autocomplete="email"><label for="paid-email">Email</label></div>
+    <button class="btn filled" type="submit">Continue to checkout</button>
+    <span class="note">Secure checkout on Substack · Cancel anytime</span>
   </form>
 </dialog>
 
 <!-- JOIN: FREE -->
-<dialog id="j-free" aria-label="Get free emails">
-  <div class="mbar"><span>Free</span><button class="x" type="button" aria-label="Close">×</button></div>
-  <div class="sheet">
-    <h2>Get free emails</h2>
+<dialog id="j-free" aria-labelledby="t2">
+  <div class="handle"></div>
+  <div class="dh"><h2 id="t2">Get free emails</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="db">
     <p>My findings and the math behind my videos. Unsubscribe anytime.</p>
     <iframe data-src="https://wizardzain.substack.com/embed" title="Free email sign-up" scrolling="no"></iframe>
   </div>
 </dialog>
 
 <!-- PREVIEW: FREE -->
-<dialog id="m-free" aria-label="Free email preview">
-  <div class="mbar"><span>Preview · Free email</span><button class="x" type="button" aria-label="Close">×</button></div>
+<dialog id="m-free" aria-labelledby="t3">
+  <div class="handle"></div>
+  <div class="dh"><h2 id="t3">Free email preview</h2><button class="x" type="button" aria-label="Close">×</button></div>
   <div class="mail">
-    <div class="mhead"><b>WizardZain</b><br>Subject: <b>How much you need for $1,000/month in dividends</b></div>
+    <div class="mhead"><span class="av">WZ</span><div><b>WizardZain</b><br>How much you need for $1,000/month in dividends</div></div>
     <div class="mbody">
       <h3>How much you need for $1,000/month in dividends</h3>
       <p class="sub">The math, done for you.</p>
@@ -184,17 +258,18 @@ td:last-child,th:last-child{text-align:right}
       <h4>Step 3: let DRIP do the heavy lifting</h4>
       <p>You don't need it all at once. Reinvested dividends buy more shares, which pay bigger dividends…</p>
       <p>— Zain</p>
-      <button class="mcta" data-swap="j-free" type="button">Get emails like this, free</button>
+      <button class="btn tonal" data-swap="j-free" type="button" style="background:#202124;color:#fff">Get emails like this, free</button>
     </div>
   </div>
   <p class="sample">Example of a free email. Not financial advice.</p>
 </dialog>
 
 <!-- PREVIEW: PAID -->
-<dialog id="m-paid" aria-label="Paid email preview">
-  <div class="mbar"><span>Preview · Insider email</span><button class="x" type="button" aria-label="Close">×</button></div>
+<dialog id="m-paid" aria-labelledby="t4">
+  <div class="handle"></div>
+  <div class="dh"><h2 id="t4">Insider email preview</h2><button class="x" type="button" aria-label="Close">×</button></div>
   <div class="mail">
-    <div class="mhead"><b>WizardZain</b><br>Subject: <b>🔒 Week 12 on the road to $10M</b></div>
+    <div class="mhead"><span class="av">WZ</span><div><b>WizardZain</b><br>🔒 Week 12 on the road to $10M</div></div>
     <div class="mbody">
       <h3>Week 12 on the road to $10M</h3>
       <p class="sub">Every move I made this week, and why.</p>
@@ -213,7 +288,7 @@ td:last-child,th:last-child{text-align:right}
       <h4>This week's finding</h4>
       <p>The one setting I changed that will add an extra few hundred shares a year without putting in another dollar…</p>
       <p class="blur">Here is exactly how it works and the numbers behind it, step by step, so you can copy it in your own brokerage account this weekend.</p>
-      <button class="mcta" data-swap="j-paid" type="button">Unlock for $7/month</button>
+      <button class="btn filled" data-swap="j-paid" type="button" style="background:#9a4523;color:#fff">Unlock for $7/month</button>
     </div>
   </div>
   <p class="sample">Example layout. Numbers and trades shown are illustrative. Not financial advice.</p>
@@ -223,26 +298,43 @@ td:last-child,th:last-child{text-align:right}
 {
   const SUBSCRIBE = "https://wizardzain.substack.com/subscribe";
   const $ = s => document.querySelector(s);
+
+  // loading skeleton -> content
+  const start = performance.now();
+  const ready = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]);
+  ready.then(() => setTimeout(() => document.documentElement.classList.add("loaded"), Math.max(0, 700 - (performance.now() - start))));
+
+  // ripple on every button
+  document.addEventListener("pointerdown", e => {
+    const b = e.target.closest(".btn,.x");
+    if (!b) return;
+    const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
+    const el = document.createElement("span");
+    el.className = "ripple";
+    el.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+    b.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+  });
+
+  // dialogs
   const open = id => {
     const d = document.getElementById(id);
     const f = d.querySelector("iframe[data-src]");
-    if (f && !f.src) f.src = f.dataset.src;   // load Substack box only when needed
+    if (f && !f.src) f.src = f.dataset.src;
     d.showModal();
   };
-
   document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => open(b.dataset.open)));
-  document.querySelectorAll("[data-swap]").forEach(b => b.addEventListener("click", () => {
-    b.closest("dialog").close(); open(b.dataset.swap);
-  }));
+  document.querySelectorAll("[data-swap]").forEach(b => b.addEventListener("click", () => { b.closest("dialog").close(); open(b.dataset.swap); }));
   document.querySelectorAll("dialog").forEach(d => {
     d.querySelector(".x").addEventListener("click", () => d.close());
     d.addEventListener("click", e => { if (e.target === d) d.close(); });
   });
 
+  // paid: hand off to Substack checkout
   $("#paid").addEventListener("submit", e => {
     e.preventDefault();
     const email = $("#paid-email").value.trim();
-    location.href = SUBSCRIBE + "?email=" + encodeURIComponent(email);
+    setTimeout(() => location.href = SUBSCRIBE + "?email=" + encodeURIComponent(email), 250);
   });
 }
 </script>
