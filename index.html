@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fffbff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <title>WizardZain: the road to $10M</title>
 <meta name="description" content="Come along on WizardZain's road to $10M. Free findings by email, or $7/month for a weekly email with every portfolio move.">
 <meta property="og:title" content="WizardZain: the road to $10M">
@@ -12,23 +11,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,600;8..144,800&display=swap" rel="stylesheet">
 <style>
-/* Material 3 tokens, rust seed */
+/* Blue and white, light on every device */
 :root{
-  color-scheme:light dark;
-  --primary:light-dark(#9a4523,#ffb59a);
-  --primary-hi:light-dark(#d9764a,#ffd5c4);
-  --on-primary:light-dark(#fff,#5a1b00);
-  --primary-c:light-dark(#ffdbcf,#7a2e0f);
-  --on-primary-c:light-dark(#380d00,#ffdbcf);
-  --surface:light-dark(#fffbff,#1a110f);
-  --surface-1:light-dark(#fcf1ed,#231a17);
-  --surface-2:light-dark(#f3e4de,#2f2522);
-  --on-surface:light-dark(#201a18,#f1dfda);
-  --on-var:light-dark(#53433f,#d8c2bb);
-  --outline:light-dark(#d8c2bb,#53433f);
-  --gold:light-dark(#c98a2b,#ffd27a);
-  --sk:light-dark(#efe3de,#2f2522);
-  --sk2:light-dark(#f8efeb,#3a2e2b);
+  color-scheme:light;
+  --primary:#0b57d0;
+  --primary-hi:#5b9bff;
+  --on-primary:#fff;
+  --primary-c:#d8e6ff;
+  --on-primary-c:#06275f;
+  --surface:#fff;
+  --surface-1:#f5f8ff;
+  --surface-2:#e1eafb;
+  --on-surface:#0b1c3a;
+  --on-var:#44546f;
+  --outline:#c0cfe8;
+  --gold:#5b9bff;
+  --sk:#dfe8f8;
+  --sk2:#eff4fd;
   --e1:0 1px 2px rgba(0,0,0,.18),0 1px 3px 1px rgba(0,0,0,.08);
   --e3:0 4px 8px 3px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.16);
   --ease:cubic-bezier(.2,0,0,1);
@@ -86,12 +85,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .fill{position:absolute;inset:0 auto 0 0;width:62%;border-radius:99px;overflow:hidden;
   background:linear-gradient(90deg,var(--primary),var(--primary-hi));transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease) .25s}
 .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%) 0 0/250% 100%;animation:glide 2.8s linear infinite}
-.dot{position:absolute;top:50%;left:62%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--surface);border:3px solid var(--primary-hi);box-shadow:0 0 0 0 rgba(217,118,74,.5);opacity:0;transition:opacity .3s 1.5s;animation:pulse 2.4s ease-out 1.8s infinite}
+.dot{position:absolute;top:50%;left:62%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--surface);border:3px solid var(--primary-hi);box-shadow:0 0 0 0 rgba(91,155,255,.5);opacity:0;transition:opacity .3s 1.5s;animation:pulse 2.4s ease-out 1.8s infinite}
 .loaded .fill{transform:scaleX(1)}
 .loaded .dot{opacity:1}
 .goal{display:flex;align-items:center;gap:6px;font:800 17px "Roboto Flex",Roboto;color:var(--primary)}
 @keyframes glide{from{background-position:100% 0}to{background-position:-60% 0}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,118,74,.45)}80%,100%{box-shadow:0 0 0 10px rgba(217,118,74,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,155,255,.45)}80%,100%{box-shadow:0 0 0 10px rgba(91,155,255,0)}}
 
 /* cards */
 main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:12px}
@@ -110,7 +109,7 @@ li i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items
 li i svg{width:13px;height:13px}
 li b{font-weight:600}
 .value{margin:8px 0 0;font-size:13.5px;line-height:1.35;opacity:.85}
-.soon{margin-top:12px;background:light-dark(#ebe7e5,#3a3230);color:var(--on-surface);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4}
+.soon{margin-top:12px;background:#e8ebf0;color:var(--on-surface);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4}
 .soon b{font-weight:600}
 .spacer{flex:1;min-height:14px}
 .btn{position:relative;overflow:hidden;height:48px;border-radius:99px;font:500 15px Roboto;letter-spacing:.1px;width:100%;transition:box-shadow .2s var(--ease)}
@@ -118,7 +117,7 @@ li b{font-weight:600}
 .filled:hover{box-shadow:var(--e1)}
 .tonal{background:var(--on-surface);color:var(--surface)}
 .acts{display:flex;gap:8px}.acts .btn:first-child{flex:1.7}.acts .btn:last-child{flex:1}
-.outline{border:1px solid currentColor;color:var(--primary)}.paid .outline{color:var(--on-primary-c);border-color:rgba(56,13,0,.35)}
+.outline{border:1px solid currentColor;color:var(--primary)}.paid .outline{color:var(--on-primary-c);border-color:rgba(6,39,95,.4)}
 footer{padding:4px 16px 12px;text-align:center;font-size:12px;color:var(--on-var)}
 footer a{color:inherit}
 
@@ -134,6 +133,7 @@ footer a{color:inherit}
 .hero .sk{padding:2px 0 0;background:var(--surface);bottom:28px}
 @keyframes shim{from{background-position:100% 0}to{background-position:-50% 0}}
 @keyframes skoff{to{opacity:0;visibility:hidden}}
+.js .tool{opacity:0;transition:opacity .45s var(--ease) .16s}.loaded .tool{opacity:1}
 .js .card>:not(.sk){opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .loaded .card>:not(.sk){opacity:1;transform:none}
 .loaded .free>:not(.sk){transition-delay:.08s}
@@ -145,7 +145,7 @@ footer a{color:inherit}
   .paid{order:1}.free{order:2}
   .sk{padding:18px}
 }
-@media (max-width:640px) and (max-height:780px){
+@media (max-width:640px) and (max-height:895px){
   .top{height:46px}
   .hero{padding-bottom:22px}
   .hero h1{font-size:32px}
@@ -154,7 +154,7 @@ footer a{color:inherit}
   .price{font-size:34px}
   .spacer{min-height:10px}
 }
-@media (max-width:640px) and (max-height:680px){
+@media (max-width:640px) and (max-height:740px){
   .top{height:40px}
   .hero{padding-bottom:18px}
   .hero h1{font-size:28px;margin-bottom:2px}
@@ -170,13 +170,13 @@ footer a{color:inherit}
   .spacer{min-height:8px}
   footer{padding:2px 16px 6px}
 }
-@media (max-width:640px) and (max-height:780px){
+@media (max-width:640px) and (max-height:895px){
   .hero{padding-bottom:18px}
   .value{margin-top:6px;font-size:13px}
   .soon{margin-top:10px;padding:8px 12px;font-size:12.5px}
   ul{gap:4px}
 }
-@media (max-width:640px) and (max-height:680px){
+@media (max-width:640px) and (max-height:740px){
   .hero{padding-bottom:14px}
   .tag{margin-bottom:10px}
   .value{font-size:12.5px;margin-top:4px}
@@ -193,6 +193,35 @@ footer a{color:inherit}
   main{flex:none;min-height:400px}
   .card{padding:28px}
 }
+
+/* calculator */
+.tool{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:20px;border:1px solid var(--outline);background:var(--surface);text-align:start;grid-column:1/-1;order:3;flex:none}
+.tool:hover{background:var(--surface-1)}
+.tool .ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--primary);color:var(--on-primary)}
+.tool b{display:block;font:500 15px/1.3 Roboto}
+.tool small{display:block;font-size:12.5px;line-height:1.3;color:var(--on-var)}
+.tool .go{margin-inline-start:auto;flex:none;color:var(--primary)}
+[dir=rtl] .tool .go{transform:scaleX(-1)}
+.tr{display:flex;gap:8px;align-items:center}
+.lc.mini{display:none;padding:0 12px;color:var(--on-primary);background:var(--primary);border-color:var(--primary)}
+@media (max-width:640px) and (max-height:805px){.tool{display:none}.lc.mini{display:inline-flex}.lc.mini:hover{background:var(--primary)}#lc-btn{padding:0 10px}#lc-btn svg:last-child{display:none}}
+#j-calc .field{margin-bottom:14px}
+#j-calc .big input{height:64px;font:800 26px "Roboto Flex",Roboto}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.etfs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.etf{position:relative;overflow:hidden;height:46px;border-radius:12px;border:1px solid var(--outline);background:var(--surface);font:500 14px/1.2 Roboto}
+.etf small{display:block;font-size:12px;color:var(--on-var)}
+.etf[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.etf[aria-pressed=true] small{color:inherit}
+.yl{display:flex;justify-content:space-between;font-size:14px;color:var(--on-var)}
+.yl b{color:var(--primary)}
+#c-yield{width:100%;height:32px;margin:0 0 10px;accent-color:var(--primary)}
+.out{background:var(--primary);color:var(--on-primary);border-radius:20px;padding:16px 18px;margin-bottom:18px}
+.out span{display:block;font-size:14px;line-height:1.4}
+.out strong{display:block;font:800 clamp(28px,9vw,40px)/1.15 "Roboto Flex",Roboto;overflow-wrap:anywhere}
+.time{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--primary-c);color:var(--on-primary-c);border-radius:16px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.time b{white-space:nowrap;font:800 18px "Roboto Flex",Roboto;text-align:end}
+[dir=rtl] .field label{left:auto;right:16px}
 
 /* dialogs: bottom sheet on phones */
 dialog{border:0;padding:0;border-radius:28px;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 48px);background:var(--surface-1);color:var(--on-surface);box-shadow:var(--e3)}
@@ -221,7 +250,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 /* email preview */
 .mail{background:#fff;color:#202124;margin:8px 16px 8px;border-radius:16px;overflow:hidden;box-shadow:var(--e1)}
 .mhead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;font-size:13px;color:#5f6368}
-.av{width:36px;height:36px;border-radius:50%;background:#9a4523;color:#fff;display:grid;place-items:center;font:800 12px "Roboto Flex",Roboto;flex:none}
+.av{width:36px;height:36px;border-radius:50%;background:#0b57d0;color:#fff;display:grid;place-items:center;font:800 12px "Roboto Flex",Roboto;flex:none}
 .mhead b{color:#202124;font-weight:500}
 .mbody{padding:20px 18px 22px;font:15px/1.65 Georgia,serif}
 .mbody h3{font:800 22px/1.2 "Roboto Flex",Roboto;margin:0 0 4px}
@@ -229,7 +258,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .mbody h4{font:500 16px Roboto;margin:18px 0 4px}
 .mbody p{margin:0 0 10px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;font-family:Roboto}
-.stats div{background:#f6f0ed;border-radius:12px;padding:10px}
+.stats div{background:#eef4ff;border-radius:12px;padding:10px}
 .stats b{display:block;font:800 17px "Roboto Flex",Roboto}
 .stats small{color:#5f6368;font-size:12px}
 .up{color:#137333}.down{color:#c5221f}
@@ -240,7 +269,7 @@ td:last-child,th:last-child{text-align:right}
 .blur{filter:blur(4px);user-select:none}
 .mail .btn{margin-top:14px;font-family:Roboto}
 .sample{font-size:12px;color:var(--on-var);text-align:center;margin:8px 16px 20px}
-@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.fill{transform:none}.dot{opacity:1}.name svg{display:none}.sk{display:none}.js .card>:not(.sk){opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.fill{transform:none}.dot{opacity:1}.name svg{display:none}.sk{display:none}.js .card>:not(.sk),.js .tool{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -258,7 +287,8 @@ td:last-child,th:last-child{text-align:right}
       <svg class="s2" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
       <svg class="s3" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
     </span>
-    <button class="lc" id="lc-btn" type="button" aria-haspopup="dialog" aria-label="Language and currency"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><span id="lc-label">EN · USD</span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button>
+    <span class="tr"><button class="lc mini" data-open="j-calc" type="button" aria-haspopup="dialog" data-i18n="c_short">Calculator</button>
+    <button class="lc" id="lc-btn" type="button" aria-haspopup="dialog" aria-label="Language and currency"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><span id="lc-label">EN · USD</span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button></span>
   </div>
   <section class="hero">
     <h1 data-i18n="h1">Road to <span>$10M</span></h1>
@@ -295,9 +325,35 @@ td:last-child,th:last-child{text-align:right}
     <div class="acts"><button class="btn tonal" data-open="j-free" type="button" data-i18n="getfree">Get free emails</button><button class="btn outline" data-open="m-free" type="button" data-i18n="preview">Preview</button></div>
     <div class="sk" aria-hidden="true"><span style="height:28px;width:24%"></span><span style="height:14px;width:70%;margin-top:8px"></span><span style="height:14px;width:60%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span></div>
   </section>
+
+  <button class="tool" data-open="j-calc" type="button" aria-haspopup="dialog">
+    <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v4h10V5zm0 7v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg></span>
+    <span><b data-i18n="c_title">Free dividend calculator</b><small data-i18n="c_sub">How much do you need to invest?</small></span>
+    <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.3 6 8 7.4l4.6 4.6L8 16.6 9.3 18l6-6z"/></svg>
+  </button>
 </main>
 
 <footer><span data-i18n="nfa">Not financial advice</span> · <a href="https://instagram.com/wizardzain">@WizardZain</a></footer>
+
+<!-- DIVIDEND CALCULATOR (link straight to it with #calculator) -->
+<dialog id="j-calc" aria-labelledby="t5">
+  <div class="handle"></div>
+  <div class="dh"><h2 id="t5" data-i18n="c_title">Free dividend calculator</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="db">
+    <div class="field big"><input id="c-goal" inputmode="numeric" autocomplete="off" placeholder=" "><label for="c-goal"><span data-i18n="c_want">Dividends I want per year</span> (<span data-cur>USD</span>)</label></div>
+    <div class="etfs" id="c-etfs"></div>
+    <div class="yl"><label for="c-yield" data-i18n="c_yield">Dividend yield</label><b id="c-yv"></b></div>
+    <input id="c-yield" type="range" min="1" max="12" step="0.01">
+    <div class="out" aria-live="polite"><span data-i18n="c_need">You need about</span><strong id="c-need"></strong><span id="c-month"></span></div>
+    <div class="row2">
+      <div class="field"><input id="c-have" inputmode="numeric" autocomplete="off" placeholder=" "><label for="c-have" data-i18n="c_have">Invested now</label></div>
+      <div class="field"><input id="c-add" inputmode="numeric" autocomplete="off" placeholder=" "><label for="c-add" data-i18n="c_add">Adding monthly</label></div>
+    </div>
+    <div class="time" aria-live="polite"><span data-i18n="c_time">Time to get there, dividends reinvested</span><b id="c-years"></b></div>
+    <button class="btn filled" data-swap="j-free" data-from="calculator" type="button" data-i18n="getfree">Get free emails</button>
+    <span class="note" data-i18n="c_note"></span>
+  </div>
+</dialog>
 
 <!-- LANGUAGE & CURRENCY -->
 <dialog id="j-lc" aria-labelledby="t0">
@@ -350,7 +406,7 @@ td:last-child,th:last-child{text-align:right}
       <h4>Step 3: let DRIP do the heavy lifting</h4>
       <p>You don't need it all at once. Reinvested dividends buy more shares, which pay bigger dividends…</p>
       <p>— Zain</p>
-      <button class="btn tonal" data-swap="j-free" type="button" style="background:#202124;color:#fff">Get emails like this, free</button>
+      <button class="btn tonal" data-swap="j-free" type="button" style="background:#0b1c3a;color:#fff">Get emails like this, free</button>
     </div>
   </div>
   <p class="sample">Example of a free email. Not financial advice.</p>
@@ -380,7 +436,7 @@ td:last-child,th:last-child{text-align:right}
       <h4>This week's finding</h4>
       <p>The one setting I changed that will add an extra few hundred shares a year without putting in another dollar…</p>
       <p class="blur">Here is exactly how it works and the numbers behind it, step by step, so you can copy it in your own brokerage account this weekend.</p>
-      <button class="btn filled" data-swap="j-paid" type="button" style="background:#9a4523;color:#fff">Unlock for $7/month</button>
+      <button class="btn filled" data-swap="j-paid" type="button" style="background:#0b57d0;color:#fff">Unlock for $7/month</button>
     </div>
   </div>
   <p class="sample">Example layout. Numbers and trades shown are illustrative. Not financial advice.</p>
@@ -398,7 +454,7 @@ td:last-child,th:last-child{text-align:right}
 
   // ripple on every button
   document.addEventListener("pointerdown", e => {
-    const b = e.target.closest(".btn,.x");
+    const b = e.target.closest(".btn,.x,.tool,.etf,.mini");
     if (!b) return;
     const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
     const el = document.createElement("span");
@@ -439,6 +495,21 @@ ru:{h1:"Путь к <span>$10M</span>",tag:"Присоединяйтесь к п
 ja:{h1:"<span>$10M</span>への道",tag:"この旅に一緒に行こう。",value:"コーヒー1杯より安い。Skoolのほとんどの講座より安く、あなたの受信箱に直接届きます。",p1:"<b>毎週のメール</b>：ポートフォリオの全売買とその理由",p2:"<b>最新の発見</b>を動画より先に",p3:"<b>{price}で固定</b>、今後の値上げなし",soon:"<b>近日公開・{price}に含まれます：</b>私が作る、役立つお金のテーマの本格的な学習コンテンツ。",join:"旅に参加する",preview:"プレビュー",getfree:"無料メール",insider:"Insider",free:"無料",mo:"/月",f1:"<b>無料メール</b>：私の発見と動画の裏にある計算",nfa:"投資助言ではありません",jp_title:"旅に参加する",jp_text:"ポートフォリオの全売買と最新の発見を毎週メールでお届け。月額{price}。価格はずっと固定です。",email:"メールアドレス",checkout:"お支払いへ進む",note:"Substackで安全に決済 · いつでも解約可能",jf_title:"無料メールを受け取る",jf_text:"私の発見と動画の裏にある計算。いつでも配信停止できます。",pf_title:"無料メールのプレビュー",pp_title:"週刊メールのプレビュー",billed:"米ドルで請求：$7。",lang:"言語",cur:"通貨",done:"完了",settings:"言語と通貨"},
 de:{h1:"Der Weg zu <span>$10M</span>",tag:"Komm mit auf die Reise.",value:"Günstiger als ein Kaffee und die meisten Skool-Kurse – direkt in dein Postfach.",p1:"<b>Wöchentliche E-Mail</b>: jede Depotbewegung und warum",p2:"<b>Meine neuesten Erkenntnisse</b>, noch vor meinen Videos",p3:"<b>{price} garantiert</b>, ohne künftige Preiserhöhung",soon:"<b>Bald inklusive:</b> ausführliche Lerninhalte von mir zu Finanzthemen.",join:"Jetzt mitreisen",preview:"Vorschau",getfree:"Gratis-E-Mails",insider:"Insider",free:"Gratis",mo:"/Monat",f1:"<b>Gratis-E-Mail</b> mit Erkenntnissen und der Mathe hinter meinen Videos",nfa:"Keine Finanzberatung",jp_title:"Komm mit auf die Reise",jp_text:"Eine wöchentliche E-Mail mit jeder Depotbewegung plus meinen neuesten Erkenntnissen für {price}/Monat. Dein Preis bleibt garantiert.",email:"E-Mail",checkout:"Weiter zur Zahlung",note:"Sichere Zahlung über Substack · Jederzeit kündbar",jf_title:"Gratis-E-Mails erhalten",jf_text:"Meine Erkenntnisse und die Mathematik hinter meinen Videos. Jederzeit abbestellbar.",pf_title:"Vorschau: Gratis-E-Mail",pp_title:"Vorschau: Wöchentliche E-Mail",billed:"Abrechnung in USD: 7 $.",lang:"Sprache",cur:"Währung",done:"Fertig",settings:"Sprache und Währung"}
   };
+  const YIELD_DATE = new Date(2026, 11, 21);
+  const C = {
+en:["Free dividend calculator","How much do you need to invest?","Dividends I want per year","Dividend yield","You need about","That pays about {m} a month.","Invested now","Adding monthly","Time to get there, dividends reinvested","You're there!","100+ years","Estimate before taxes, with no share price growth. Yields are for the past 12 months as of {d} and will change. A higher yield can mean more risk.","Calculator"],
+es:["Calculadora de dividendos gratis","¿Cuánto necesitas invertir?","Dividendos que quiero al año","Rentabilidad por dividendo","Necesitas unos","Eso paga unos {m} al mes.","Invertido hoy","Aporte mensual","Tiempo para lograrlo, reinvirtiendo dividendos","¡Ya lo lograste!","Más de 100 años","Estimación antes de impuestos, sin subida del precio. Rentabilidades de los últimos 12 meses al {d}; cambiarán. Más rentabilidad puede implicar más riesgo.","Calculadora"],
+zh:["免费股息计算器","你需要投入多少？","我想要的年股息","股息率","你大约需要","每月约可获得 {m}。","目前已投资","每月投入","股息再投资，达成所需时间","你已达成！","100 年以上","税前估算，未计入股价上涨。股息率为截至 {d} 的过去 12 个月数据，会有变动。股息率越高，风险可能越大。","计算器"],
+hi:["मुफ़्त डिविडेंड कैलकुलेटर","आपको कितना निवेश चाहिए?","सालाना डिविडेंड का लक्ष्य","डिविडेंड यील्ड","आपको चाहिए लगभग","इससे हर महीने लगभग {m} मिलेंगे।","अभी निवेशित","हर महीने निवेश","डिविडेंड दोबारा निवेश करके लगने वाला समय","आप पहुँच गए!","100+ साल","टैक्स से पहले का अनुमान, शेयर की कीमत में बढ़त शामिल नहीं। यील्ड {d} तक के पिछले 12 महीनों की है और बदलेगी। ज़्यादा यील्ड में ज़्यादा जोखिम हो सकता है।","कैलकुलेटर"],
+ar:["حاسبة أرباح مجانية","كم تحتاج أن تستثمر؟","الأرباح التي أريدها سنويًا","عائد التوزيعات","تحتاج إلى نحو","يمنحك ذلك نحو {m} شهريًا.","المستثمر الآن","إضافة شهرية","المدة اللازمة مع إعادة استثمار الأرباح","لقد وصلت!","أكثر من 100 سنة","تقدير قبل الضرائب ومن دون نمو سعر السهم. العوائد لآخر 12 شهرًا حتى {d} وستتغير. قد يعني العائد الأعلى مخاطرة أكبر.","حاسبة"],
+fr:["Calculateur de dividendes gratuit","Combien devez-vous investir ?","Dividendes voulus par an","Rendement du dividende","Il vous faut environ","Soit environ {m} par mois.","Déjà investi","Ajout mensuel","Temps nécessaire, dividendes réinvestis","Vous y êtes !","Plus de 100 ans","Estimation avant impôts, sans hausse du cours. Rendements des 12 derniers mois au {d} ; ils changeront. Un rendement plus élevé peut signifier plus de risque.","Calculateur"],
+pt:["Calculadora de dividendos grátis","Quanto você precisa investir?","Dividendos que quero por ano","Rendimento de dividendos","Você precisa de cerca de","Isso paga cerca de {m} por mês.","Investido hoje","Aporte mensal","Tempo até lá, reinvestindo dividendos","Você já chegou!","Mais de 100 anos","Estimativa antes de impostos, sem alta no preço. Rendimentos dos últimos 12 meses até {d}; vão mudar. Rendimento maior pode significar mais risco.","Calculadora"],
+ru:["Калькулятор дивидендов","Сколько нужно инвестировать?","Дивиденды в год, цель","Дивидендная доходность","Вам нужно около","Это примерно {m} в месяц.","Уже вложено","Взнос в месяц","Срок с реинвестированием дивидендов","Вы уже у цели!","Более 100 лет","Оценка до налогов, без роста цены акций. Доходность за последние 12 месяцев на {d}, она будет меняться. Более высокая доходность может означать больший риск.","Калькулятор"],
+ja:["無料の配当計算ツール","いくら投資すればいい？","ほしい年間配当","配当利回り","必要な金額は約","毎月およそ{m}の配当です。","現在の投資額","毎月の積立","配当再投資で達成までの期間","もう達成しています！","100年以上","税引前の概算で、株価の上昇は含みません。利回りは{d}時点の過去12か月の実績で、変動します。利回りが高いほどリスクも高い場合があります。","計算ツール"],
+de:["Gratis-Dividendenrechner","Wie viel musst du investieren?","Gewünschte Dividenden pro Jahr","Dividendenrendite","Du brauchst etwa","Das sind etwa {m} im Monat.","Bereits investiert","Monatlich dazu","Zeit bis zum Ziel, Dividenden reinvestiert","Du bist am Ziel!","Über 100 Jahre","Schätzung vor Steuern, ohne Kursgewinne. Renditen der letzten 12 Monate, Stand {d}; sie ändern sich. Höhere Rendite kann mehr Risiko bedeuten.","Rechner"]
+  };
+  ["c_title","c_sub","c_want","c_yield","c_need","c_month","c_have","c_add","c_time","c_there","c_never","c_note","c_short"]
+    .forEach((k, i) => Object.keys(C).forEach(l => T[l][k] = C[l][i]));
   const store = { get(){ try { return JSON.parse(localStorage.getItem("wz-lc")) } catch { return null } }, set(v){ try { localStorage.setItem("wz-lc", JSON.stringify(v)) } catch {} } };
   const guess = () => { const l = (navigator.language || "en").slice(0,2); const m = LANGS.find(x => x[0] === l) || LANGS[0]; return { lang: m[0], cur: m[2] }; };
   let pref = store.get() || guess();
@@ -458,12 +529,73 @@ de:{h1:"Der Weg zu <span>$10M</span>",tag:"Komm mit auf die Reise.",value:"Güns
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const k = el.dataset.i18n;
       if (k === "billed") { el.textContent = pref.cur === "USD" ? "" : t.billed; return; }
-      el.innerHTML = t[k].replace("{price}", price);   // strings are our own, not user input
+      el.innerHTML = t[k].replace("{price}", price).replace("{d}", new Intl.DateTimeFormat(pref.lang + "-u-nu-latn", { dateStyle: "medium" }).format(YIELD_DATE));   // strings are our own, not user input
     });
     document.querySelectorAll("[data-price]").forEach(el => el.textContent = price);
     $("#lc-label").textContent = pref.lang.toUpperCase() + " · " + pref.cur;
     $("#lang").value = pref.lang; $("#cur").value = pref.cur;
+    calc.refresh();
   };
+  // ---------- dividend calculator ----------
+  // Trailing 12-month yields, stockanalysis.com. Update these together with YIELD_DATE.
+  const ETFS = [["SCHD",3.09],["VYM",2.36],["HDV",3.07],["DGRO",2.02],["JEPI",8.16],["VOO",1.15]];
+  const calc = (() => {
+    const F = { goal: $("#c-goal"), have: $("#c-have"), add: $("#c-add") }, slider = $("#c-yield");
+    const START = { goal: 12000, have: 10000, add: 1000 };   // in USD
+    let v = {}, yld = ETFS[0][1], etf = "SCHD", cur = null;
+    const loc = () => pref.lang + "-u-nu-latn";
+    const num = n => new Intl.NumberFormat(loc(), { maximumFractionDigits: 0 }).format(n);
+    const money = n => new Intl.NumberFormat(loc(), { style: "currency", currency: pref.cur, maximumFractionDigits: 0 }).format(n);
+    const pct = n => new Intl.NumberFormat(loc(), { style: "percent", minimumFractionDigits: 2 }).format(n / 100);
+    const about = n => { const step = n >= 1e4 ? 100 : 1; return Math.round(n / step) * step; };
+    const digits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966).replace(/[０-９]/g, d => d.charCodeAt(0) - 0xFF10).replace(/\D/g, "");
+    // months until savings reach the target, dividends reinvested monthly, share price flat
+    const months = (target, have, add, y) => {
+      if (have >= target) return 0;
+      const r = y / 1200;
+      if (have * r + add <= 0) return Infinity;
+      return Math.log((target * r + add) / (have * r + add)) / Math.log(1 + r);
+    };
+    const show = () => {
+      const t = T[pref.lang], need = v.goal / (yld / 100), m = months(need, v.have, v.add, yld);
+      $("#c-need").textContent = money(about(need));
+      $("#c-month").textContent = t.c_month.replace("{m}", () => money(v.goal / 12));
+      $("#c-yv").textContent = pct(yld);
+      slider.value = yld;
+      $("#c-years").textContent = !v.goal ? "–" : m === 0 ? t.c_there : m > 1200 ? t.c_never
+        : "≈ " + new Intl.NumberFormat(loc(), { style: "unit", unit: "year", unitDisplay: "long", maximumFractionDigits: m < 120 ? 1 : 0 }).format(Math.max(.1, m / 12));
+      document.querySelectorAll(".etf").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === etf));
+    };
+    $("#c-etfs").innerHTML = ETFS.map(([t]) => `<button class="etf" type="button" data-t="${t}">${t}<small></small></button>`).join("");
+    $("#c-etfs").addEventListener("click", e => {
+      const b = e.target.closest(".etf"); if (!b) return;
+      etf = b.dataset.t; yld = ETFS.find(x => x[0] === etf)[1]; show();
+    });
+    slider.addEventListener("input", () => { yld = +slider.value; etf = null; show(); });
+    Object.entries(F).forEach(([k, el]) => {
+      el.addEventListener("input", () => {
+        const after = digits(el.value.slice(el.selectionStart)).length;   // keep the caret where it was
+        const d = digits(el.value).slice(0, 12);
+        v[k] = +d; el.value = d ? num(v[k]) : "";
+        let i = el.value.length;
+        for (let n = 0; n < after && i > 0; ) if (/\d/.test(el.value[--i])) n++;
+        el.setSelectionRange(i, i);
+        show();
+      });
+      el.addEventListener("keydown", e => { if (e.key === "Enter") el.blur(); });
+    });
+    return { refresh() {
+      if (cur !== pref.cur) {   // new currency: start from sensible round amounts
+        cur = pref.cur;
+        for (const k in START) { const n = START[k] * RATES[cur], p = 10 ** Math.floor(Math.log10(n)); v[k] = cur === "USD" ? n : Math.round(n / p * 2) / 2 * p; }
+      }
+      for (const k in F) F[k].value = num(v[k]);
+      document.querySelectorAll("[data-cur]").forEach(el => el.textContent = cur);
+      document.querySelectorAll(".etf").forEach(b => b.querySelector("small").textContent = pct(ETFS.find(x => x[0] === b.dataset.t)[1]));
+      show();
+    } };
+  })();
+
   $("#lang").innerHTML = LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join("");
   $("#cur").innerHTML = CURS.map(([c, n]) => `<option value="${c}">${c} · ${n}</option>`).join("");
   $("#lang").addEventListener("change", e => { pref = { lang: e.target.value, cur: LANGS.find(x => x[0] === e.target.value)[2] }; store.set(pref); apply(); });
@@ -471,6 +603,7 @@ de:{h1:"Der Weg zu <span>$10M</span>",tag:"Komm mit auf die Reise.",value:"Güns
   $("#lc-btn").addEventListener("click", () => open("j-lc"));
   $("#lc-done").addEventListener("click", () => $("#j-lc").close());
   apply();
+  if (location.hash === "#calculator") open("j-calc");
 
   // paid: hand off to Substack checkout
   $("#paid").addEventListener("submit", e => {
@@ -513,14 +646,20 @@ de:{h1:"Der Weg zu <span>$10M</span>",tag:"Komm mit auf die Reise.",value:"Güns
     "j-paid": ["join-paid", "Clicked: Join the journey"],
     "j-free": ["join-free", "Clicked: Get free emails"],
     "m-paid": ["preview-paid", "Clicked: Preview (paid)"],
-    "m-free": ["preview-free", "Clicked: Preview (free)"]
+    "m-free": ["preview-free", "Clicked: Preview (free)"],
+    "j-calc": ["open-calculator", "Opened the dividend calculator"]
   };
   const SWAP = {
     "j-paid": ["join-paid-from-preview", "Clicked: Unlock, inside paid preview"],
     "j-free": ["join-free-from-preview", "Clicked: Get free, inside free preview"]
   };
   document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => track(...OPEN[b.dataset.open])));
-  document.querySelectorAll("[data-swap]").forEach(b => b.addEventListener("click", () => track(...SWAP[b.dataset.swap])));
+  document.querySelectorAll("[data-swap]").forEach(b => b.addEventListener("click", () => track(...(b.dataset.from ? ["join-free-from-" + b.dataset.from, "Clicked: Get free emails, inside " + b.dataset.from] : SWAP[b.dataset.swap]))));
+  if (location.hash === "#calculator") track("open-calculator-link", "Landed straight on the calculator");
+  let used = false;
+  const usedOnce = () => { if (!used) { used = true; track("use-calculator", "Used the dividend calculator"); } };   // no amounts are sent
+  document.getElementById("j-calc").addEventListener("input", usedOnce);
+  document.getElementById("c-etfs").addEventListener("click", usedOnce);
   document.getElementById("lc-btn").addEventListener("click", () => track("open-language", "Clicked: Language and currency"));
   document.getElementById("lang").addEventListener("change", e => track("language-" + e.target.value, "Chose language: " + e.target.value));
   document.getElementById("cur").addEventListener("change", e => track("currency-" + e.target.value, "Chose currency: " + e.target.value));
