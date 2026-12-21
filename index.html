@@ -485,6 +485,19 @@ de:{h1:"Der Weg zu <span>$10M</span>",tag:"Komm mit auf die Reise.",value:"Güns
 (() => {
   const GC_CODE = "wizardzain";
   if (!GC_CODE) return;
+  // Work out which app the visitor came from: its in-app browser first, then the referring site.
+  const source = () => {
+    const ua = navigator.userAgent;
+    const app = [["instagram", /Instagram/i], ["threads", /Barcelona/i], ["tiktok", /TikTok|musical_ly|BytedanceWebview|trill_/i],
+      ["facebook", /FBAN|FBAV|FB_IAB/i], ["snapchat", /Snapchat/i], ["x", /Twitter/i], ["linkedin", /LinkedInApp/i], ["pinterest", /Pinterest\//i]].find(x => x[1].test(ua));
+    if (app) return app[0];
+    let host = "";
+    try { host = new URL(document.referrer).hostname; } catch (e) {}
+    const site = [["instagram", /(^|\.)instagram\.com$/], ["threads", /(^|\.)threads\.(net|com)$/], ["tiktok", /(^|\.)tiktok\.com$/],
+      ["youtube", /(^|\.)(youtube\.com|youtu\.be)$/], ["facebook", /(^|\.)facebook\.com$/], ["x", /(^|\.)(t\.co|x\.com|twitter\.com)$/]].find(x => x[1].test(host));
+    return site ? site[0] : document.referrer;
+  };
+  if (!/[?&](ref|utm_source)=/.test(location.search)) window.goatcounter = { referrer: source };
   const queue = [];
   const ready = () => window.goatcounter && window.goatcounter.count;
   const send = ([path, title]) => window.goatcounter.count({ path, title, event: true });
