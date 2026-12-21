@@ -480,5 +480,39 @@ de:{h1:"Der Weg zu <span>$10M</span>",tag:"Komm mit auf die Reise.",value:"Güns
   });
 }
 </script>
+<script>
+/* Visitor + click counts (GoatCounter, no cookies). Off until GC_CODE is set. Never sends the email address. */
+(() => {
+  const GC_CODE = "wizardzain";
+  if (!GC_CODE) return;
+  const queue = [];
+  const ready = () => window.goatcounter && window.goatcounter.count;
+  const send = ([path, title]) => window.goatcounter.count({ path, title, event: true });
+  const track = (path, title) => ready() ? send([path, title]) : queue.push([path, title]);
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = `https://${GC_CODE}.goatcounter.com/count`;
+  s.onload = () => { if (ready()) queue.splice(0).forEach(send); };
+  document.head.append(s);
+
+  const OPEN = {
+    "j-paid": ["join-paid", "Clicked: Join the journey"],
+    "j-free": ["join-free", "Clicked: Get free emails"],
+    "m-paid": ["preview-paid", "Clicked: Preview (paid)"],
+    "m-free": ["preview-free", "Clicked: Preview (free)"]
+  };
+  const SWAP = {
+    "j-paid": ["join-paid-from-preview", "Clicked: Unlock, inside paid preview"],
+    "j-free": ["join-free-from-preview", "Clicked: Get free, inside free preview"]
+  };
+  document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => track(...OPEN[b.dataset.open])));
+  document.querySelectorAll("[data-swap]").forEach(b => b.addEventListener("click", () => track(...SWAP[b.dataset.swap])));
+  document.getElementById("lc-btn").addEventListener("click", () => track("open-language", "Clicked: Language and currency"));
+  document.getElementById("lang").addEventListener("change", e => track("language-" + e.target.value, "Chose language: " + e.target.value));
+  document.getElementById("cur").addEventListener("change", e => track("currency-" + e.target.value, "Chose currency: " + e.target.value));
+  document.getElementById("paid").addEventListener("submit", () => track("checkout", "Continued to Substack checkout"));
+})();
+</script>
 </body>
 </html>
