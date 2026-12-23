@@ -145,9 +145,6 @@ footer a{color:inherit}
   .sk{padding:18px}
 }
 /* phones: fit() in the script adds f1, f2... one at a time until everything fits on one screen */
-:where(.f1) .tools{padding-bottom:12px}
-:where(.f1) .tools .sk{bottom:12px}
-:where(.f1) .tools h2{margin-bottom:6px;font-size:13px}
 :where(.f1) .top{height:46px}
 :where(.f1) .hero{padding-bottom:22px}
 :where(.f2) .hero h1{font-size:32px}
@@ -160,9 +157,16 @@ footer a{color:inherit}
 :where(.f1) .soon{margin-top:10px;padding:8px 12px;font-size:12.5px}
 :where(.f2) ul{gap:4px}
 :where(.f1) .hero{padding-bottom:14px}
+:where(.f1) .lab{margin-bottom:12px}
+:where(.f3) .lab{padding:9px 14px}
+:where(.f4) .lab{padding:6px 14px;border-radius:16px}
+:where(.f4) .lab b{font-size:16px}
+:where(.f4) .lab small{font-size:12px}
+:where(.f6) .lab{margin-bottom:8px;padding:4px 12px}
+:where(.f6) .lab .fl{width:28px;height:32px}
+:where(.f6) .lab .go{width:30px;height:30px;padding:4px}
+:where(.f7) .lab small{display:none}
 :where(.f1) .hero .sk{bottom:14px}
-:where(.f3) .tool{padding:6px 1px;border-radius:12px}
-:where(.f3) .tool svg{display:none}
 :where(.f4) .top{height:40px}
 :where(.f4) .hero{padding-bottom:18px}
 :where(.f4) .hero h1{font-size:28px;margin-bottom:2px}
@@ -189,9 +193,6 @@ footer a{color:inherit}
 :where(.f5) .top{height:36px}
 :where(.f6) .btn{height:40px}
 :where(.f6) .hero{padding-bottom:8px}
-:where(.f6) .tools{padding-bottom:8px}
-:where(.f6) .tools h2{margin-bottom:4px}
-:where(.f6) .tool{padding:4px 1px}
 :where(.f6) .card{padding:10px 14px 8px}
 :where(.f6) .spacer{min-height:6px}
 :where(.f6) main{gap:8px}
@@ -203,7 +204,6 @@ footer a{color:inherit}
 :where(.f7) .hero h1{font-size:25px;margin-bottom:6px}
 :where(.f7) .top{height:34px}
 :where(.f7) ul{margin-top:4px;line-height:1.25}
-:where(.f7) .tools h2{margin-bottom:2px;font-size:12px}
 :where(.f7) .card{padding:8px 14px 6px}
 :where(.f7) .btn{height:38px}
 :where(.f7) footer{padding:0 16px 4px;font-size:11px}
@@ -213,35 +213,17 @@ footer a{color:inherit}
   .card{padding:28px}
 }
 
-/* calculator */
-.tools{position:relative;padding-bottom:16px}
-.tools h2{margin:0 0 8px;font:500 14px/1.3 Roboto;color:var(--on-var)}
-.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tool{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 2px;border-radius:16px;background:var(--primary);color:var(--on-primary);text-align:center}
-.tool svg{width:22px;height:22px;margin-bottom:3px}
-.tool b{max-width:100%;font:500 12px/1.25 Roboto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tool small{font-size:10.5px;line-height:1.25;white-space:nowrap}
-.tool:enabled:hover{box-shadow:var(--e1)}
-.tool:disabled{background:#e8ebf0;color:#5c6779;cursor:default}
-.tools .sk{padding:0;background:var(--surface);bottom:16px;gap:8px}
-@media (min-width:641px){.tool{padding:12px 4px}.tool b{font-size:14px}.tool small{font-size:12px}}
-@media (max-width:640px){.tool b{font-size:11px;letter-spacing:-.1px}.tool small{font-size:10px}.tool{padding:8px 1px}}
-#j-calc .field{margin-bottom:14px}
-#j-calc .big input{height:64px;font:800 26px "Roboto Flex",Roboto}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.etfs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.etf{position:relative;overflow:hidden;height:46px;border-radius:12px;border:1px solid var(--outline);background:var(--surface);font:500 14px/1.2 Roboto}
-.etf small{display:block;font-size:12px;color:var(--on-var)}
-.etf[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
-.etf[aria-pressed=true] small{color:inherit}
-.yl{display:flex;justify-content:space-between;font-size:14px;color:var(--on-var)}
-.yl b{color:var(--primary)}
-#c-yield{width:100%;height:32px;margin:0 0 10px;accent-color:var(--primary)}
-.out{background:var(--primary);color:var(--on-primary);border-radius:20px;padding:16px 18px;margin-bottom:18px}
-.out span{display:block;font-size:14px;line-height:1.4}
-.out strong{display:block;font:800 clamp(28px,9vw,40px)/1.15 "Roboto Flex",Roboto;overflow-wrap:anywhere}
-.time{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--primary-c);color:var(--on-primary-c);border-radius:16px;padding:12px 16px;margin-bottom:16px;font-size:14px}
-.time b{flex:none;white-space:nowrap;font:800 18px "Roboto Flex",Roboto;text-align:end}
+/* Wiz Labs bar */
+.lab{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:12px 16px;border-radius:20px;color:#fff;text-decoration:none;
+  background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(100deg,#0b1c3a,#0b57d0)}
+.lab .fl{flex:none;width:36px;height:40px}
+.lab circle{animation:bub 2.6s ease-in infinite}.lab circle:nth-of-type(2){animation-delay:.9s}.lab circle:nth-of-type(3){animation-delay:1.7s}
+@keyframes bub{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translateY(-18px);opacity:0}}
+.lab b{display:block;font:800 18px/1.25 "Roboto Flex",Roboto}
+.lab small{display:block;font-size:13px;line-height:1.3;color:#d8e6ff}
+.lab .go{margin-inline-start:auto;flex:none;width:36px;height:36px;padding:6px;border-radius:50%;background:#fff;color:var(--primary);transition:transform .2s var(--ease)}
+.lab:hover .go{transform:translateX(3px)}
+[dir=rtl] .lab .go{transform:scaleX(-1)}
 [dir=rtl] .field label{left:auto;right:16px}
 
 /* dialogs: bottom sheet on phones */
@@ -319,16 +301,11 @@ td:last-child,th:last-child{text-align:right}
     </div>
     <div class="sk" aria-hidden="true"><span style="height:38px;width:72%"></span><span style="height:18px;width:58%"></span><span style="height:12px;width:100%;margin-top:6px"></span></div>
   </section>
-  <section class="tools" aria-labelledby="t6">
-    <h2 id="t6" data-i18n="t_head">Finance tools</h2>
-    <div class="tgrid">
-      <button class="tool" data-open="j-calc" aria-haspopup="dialog" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v4h10V5zm0 7v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg><b data-i18n="c_short">Calculator</b><small data-i18n="free">Free</small></button>
-      <button class="tool" disabled type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6l2.3 2.3-4.9 4.9-4-4L2 16.6 3.4 18l6-6 4 4 6.3-6.3L22 12V6z"/></svg><b data-i18n="t_drip">DRIP growth</b><small data-i18n="t_soon">Coming soon</small></button>
-      <button class="tool" disabled type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg><b data-i18n="t_ret">Retirement</b><small data-i18n="t_soon">Coming soon</small></button>
-      <button class="tool" disabled type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 10h4v10H4zm6-6h4v16h-4zm6 9h4v7h-4z"/></svg><b data-i18n="t_cmp">Compare ETFs</b><small data-i18n="t_soon">Coming soon</small></button>
-    </div>
-    <div class="sk" aria-hidden="true"><span style="height:14px;width:30%"></span><span style="flex:1;border-radius:14px"></span></div>
-  </section>
+  <a class="lab" id="lab" href="labs/">
+    <svg class="fl" viewBox="0 0 36 40" aria-hidden="true"><path d="M9 26h18l5 8a3 3 0 0 1-2.600 4.500H6.600A3 3 0 0 1 4 34z" fill="#5b9bff"/><g fill="#fff"><circle cx="14" cy="33" r="2"/><circle cx="21" cy="34" r="1.500"/><circle cx="18" cy="30" r="1.300"/></g><path d="M12 2h12M14 2v13L4 33a4 4 0 0 0 3.500 5.500h21A4 4 0 0 0 32 33L22 15V2" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><b data-i18n="lab_go">Go to Wiz Labs</b><small data-i18n="lab_sub">Experiment with stocks and dividends</small></span>
+    <svg class="go" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11h12.200l-5.600-5.600L12 4l8 8-8 8-1.400-1.400 5.600-5.600H4z"/></svg>
+  </a>
 </header>
 
 <main class="wrap">
@@ -358,26 +335,6 @@ td:last-child,th:last-child{text-align:right}
 </main>
 
 <footer><span data-i18n="nfa">Not financial advice</span> · <a href="https://instagram.com/wizardzain">@WizardZain</a></footer>
-
-<!-- DIVIDEND CALCULATOR (link straight to it with #calculator) -->
-<dialog id="j-calc" aria-labelledby="t5">
-  <div class="handle"></div>
-  <div class="dh"><h2 id="t5" data-i18n="c_title">Free dividend calculator</h2><button class="x" type="button" aria-label="Close">×</button></div>
-  <div class="db">
-    <div class="field big"><input id="c-goal" inputmode="numeric" autocomplete="off" placeholder=" "><label for="c-goal"><span data-i18n="c_want">Dividends I want per year</span> (<span data-cur>USD</span>)</label></div>
-    <div class="etfs" id="c-etfs"></div>
-    <div class="yl"><label for="c-yield" data-i18n="c_yield">Dividend yield</label><b id="c-yv"></b></div>
-    <input id="c-yield" type="range" min="1" max="12" step="0.01">
-    <div class="out" aria-live="polite"><span data-i18n="c_need">You need about</span><strong id="c-need"></strong><span id="c-month"></span></div>
-    <div class="row2">
-      <div class="field"><input id="c-have" inputmode="numeric" autocomplete="off" placeholder=" "><label for="c-have" data-i18n="c_have">Invested now</label></div>
-      <div class="field"><input id="c-add" inputmode="numeric" autocomplete="off" placeholder=" "><label for="c-add" data-i18n="c_add">Adding monthly</label></div>
-    </div>
-    <div class="time" aria-live="polite"><span data-i18n="c_time">Time to get there, dividends reinvested</span><b id="c-years"></b></div>
-    <button class="btn filled" data-swap="j-free" data-from="calculator" type="button" data-i18n="getfree">Get free emails</button>
-    <span class="note" data-i18n="c_note"></span>
-  </div>
-</dialog>
 
 <!-- LANGUAGE & CURRENCY -->
 <dialog id="j-lc" aria-labelledby="t0">
@@ -466,6 +423,7 @@ td:last-child,th:last-child{text-align:right}
   <p class="sample">Example layout. Numbers and trades shown are illustrative. Not financial advice.</p>
 </dialog>
 
+<script src="common.js?v=1"></script>
 <script>
 {
   const SUBSCRIBE = "https://wizardzain.substack.com/subscribe";
@@ -478,7 +436,7 @@ td:last-child,th:last-child{text-align:right}
 
   // ripple on every button
   document.addEventListener("pointerdown", e => {
-    const b = e.target.closest(".btn,.x,.tool,.etf");
+    const b = e.target.closest(".btn,.x,.lab");
     if (!b) return;
     const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
     const el = document.createElement("span");
@@ -503,10 +461,7 @@ td:last-child,th:last-child{text-align:right}
   });
 
   // ---------- language & currency ----------
-  const USD_PRICE = 7;
-  const RATES = {USD:1,EUR:.94,GBP:.78,MXN:20.1,BRL:5.7,RUB:83,CNY:6.7,INR:92.6,SAR:3.75,JPY:162,ILS:3.32}; // approximate, Dec 21 2026, display only
-  const CURS = [["USD","US dollar"],["EUR","Euro"],["GBP","British pound"],["MXN","Mexican peso"],["BRL","Brazilian real"],["RUB","Russian ruble"],["CNY","Chinese yuan"],["INR","Indian rupee"],["SAR","Saudi riyal"],["JPY","Japanese yen"],["ILS","Israeli shekel"]];
-  const LANGS = [["en","English","USD"],["es","Español","MXN"],["zh","中文","CNY"],["hi","हिन्दी","INR"],["ar","العربية","SAR"],["ar","العربية · ₪","ILS"],["he","עברית · ₪","ILS"],["fr","Français","EUR"],["pt","Português","BRL"],["ru","Русский","RUB"],["ja","日本語","JPY"],["de","Deutsch","EUR"]];
+  const { RATES, pref } = WZ, USD_PRICE = 7;
   const T = {
 en:{h1:"Road to <span>$10M</span>",tag:"Come along for the journey.",value:"Cheaper than a coffee. Cheaper than most courses on Skool, delivered right to your inbox.",p1:"<b>Weekly email</b> with every portfolio move and why",p2:"<b>My latest findings</b>, before my videos",p3:"<b>{price} locked in</b>, safe from future price increases",soon:"<b>Coming soon, included in your {price}:</b> long-form educational content made by me on valuable financial topics.",join:"Join the journey",preview:"Preview",getfree:"Get free emails",insider:"Insider",free:"Free",mo:"/mo",f1:"<b>Free email</b> with my findings and the math behind my videos",nfa:"Not financial advice",jp_title:"Join the journey",jp_text:"A weekly email with every portfolio move, plus my latest findings, for {price}/month. Your price is locked in.",email:"Email",checkout:"Continue to checkout",note:"Secure checkout on Substack · Cancel anytime",jf_title:"Get free emails",jf_text:"My findings and the math behind my videos. Unsubscribe anytime.",pf_title:"Free email preview",pp_title:"Weekly email preview",billed:"Billed as $7 USD.",lang:"Language",cur:"Currency",done:"Done",settings:"Language and currency"},
 es:{h1:"Camino a los <span>$10M</span>",tag:"Acompáñame en el viaje.",value:"Más barato que un café y que la mayoría de cursos en Skool, directo a tu email.",p1:"<b>Email semanal</b>: cada movimiento de mi portafolio y por qué",p2:"<b>Mis últimos hallazgos</b>, antes que en mis videos",p3:"<b>{price} garantizados</b>, sin subidas futuras",soon:"<b>Próximamente, incluido:</b> contenido educativo extenso hecho por mí sobre finanzas.",join:"Únete al viaje",preview:"Vista previa",getfree:"Emails gratis",insider:"Insider",free:"Gratis",mo:"/mes",f1:"<b>Email gratis</b> con mis hallazgos y las cuentas de mis videos",nfa:"No es asesoría financiera",jp_title:"Únete al viaje",jp_text:"Un email semanal con cada movimiento de mi portafolio, más mis últimos hallazgos, por {price}/mes. Tu precio queda garantizado.",email:"Email",checkout:"Continuar al pago",note:"Pago seguro en Substack · Cancela cuando quieras",jf_title:"Recibir emails gratis",jf_text:"Mis hallazgos y las cuentas detrás de mis videos. Date de baja cuando quieras.",pf_title:"Vista previa del email gratis",pp_title:"Vista previa del email semanal",billed:"Se cobra en USD: $7.",lang:"Idioma",cur:"Moneda",done:"Listo",settings:"Idioma y moneda"},
@@ -519,29 +474,20 @@ ru:{h1:"Путь к <span>$10M</span>",tag:"Присоединяйтесь к п
 ja:{h1:"<span>$10M</span>への道",tag:"この旅に一緒に行こう。",value:"コーヒー1杯より安い。Skoolのほとんどの講座より安く、あなたの受信箱に直接届きます。",p1:"<b>毎週のメール</b>：ポートフォリオの全売買とその理由",p2:"<b>最新の発見</b>を動画より先に",p3:"<b>{price}で固定</b>、今後の値上げなし",soon:"<b>近日公開・{price}に含まれます：</b>私が作る、役立つお金のテーマの本格的な学習コンテンツ。",join:"旅に参加する",preview:"プレビュー",getfree:"無料メール",insider:"Insider",free:"無料",mo:"/月",f1:"<b>無料メール</b>：私の発見と動画の裏にある計算",nfa:"投資助言ではありません",jp_title:"旅に参加する",jp_text:"ポートフォリオの全売買と最新の発見を毎週メールでお届け。月額{price}。価格はずっと固定です。",email:"メールアドレス",checkout:"お支払いへ進む",note:"Substackで安全に決済 · いつでも解約可能",jf_title:"無料メールを受け取る",jf_text:"私の発見と動画の裏にある計算。いつでも配信停止できます。",pf_title:"無料メールのプレビュー",pp_title:"週刊メールのプレビュー",billed:"米ドルで請求：$7。",lang:"言語",cur:"通貨",done:"完了",settings:"言語と通貨"},
 de:{h1:"Der Weg zu <span>$10M</span>",tag:"Komm mit auf die Reise.",value:"Günstiger als ein Kaffee und die meisten Skool-Kurse – direkt in dein Postfach.",p1:"<b>Wöchentliche E-Mail</b>: jede Depotbewegung und warum",p2:"<b>Meine neuesten Erkenntnisse</b>, noch vor meinen Videos",p3:"<b>{price} garantiert</b>, ohne künftige Preiserhöhung",soon:"<b>Bald inklusive:</b> ausführliche Lerninhalte von mir zu Finanzthemen.",join:"Jetzt mitreisen",preview:"Vorschau",getfree:"Gratis-E-Mails",insider:"Insider",free:"Gratis",mo:"/Monat",f1:"<b>Gratis-E-Mail</b> mit Erkenntnissen und der Mathe hinter meinen Videos",nfa:"Keine Finanzberatung",jp_title:"Komm mit auf die Reise",jp_text:"Eine wöchentliche E-Mail mit jeder Depotbewegung plus meinen neuesten Erkenntnissen für {price}/Monat. Dein Preis bleibt garantiert.",email:"E-Mail",checkout:"Weiter zur Zahlung",note:"Sichere Zahlung über Substack · Jederzeit kündbar",jf_title:"Gratis-E-Mails erhalten",jf_text:"Meine Erkenntnisse und die Mathematik hinter meinen Videos. Jederzeit abbestellbar.",pf_title:"Vorschau: Gratis-E-Mail",pp_title:"Vorschau: Wöchentliche E-Mail",billed:"Abrechnung in USD: 7 $.",lang:"Sprache",cur:"Währung",done:"Fertig",settings:"Sprache und Währung"},
 he:{h1:"הדרך ל-<span>$10M</span>",tag:"בואו איתי למסע.",value:"זול יותר מכוס קפה. זול יותר מרוב הקורסים ב-Skool, ישירות לתיבת המייל.",p1:"<b>מייל שבועי</b> עם כל מהלך בתיק שלי והסיבה לו",p2:"<b>הממצאים האחרונים שלי</b>, לפני הסרטונים",p3:"<b>{price} מובטחים</b>, ללא העלאות מחיר בעתיד",soon:"<b>בקרוב, כלול ב-{price} שלכם:</b> תוכן לימודי מעמיק שאני יוצר בנושאים פיננסיים חשובים.",join:"הצטרפו למסע",preview:"תצוגה מקדימה",getfree:"מיילים בחינם",insider:"Insider",free:"חינם",mo:"/חודש",f1:"<b>מייל חינם</b> עם הממצאים שלי והחישובים מאחורי הסרטונים",nfa:"אין לראות בכך ייעוץ פיננסי",jp_title:"הצטרפו למסע",jp_text:"מייל שבועי עם כל מהלך בתיק שלי והממצאים האחרונים שלי, ב-{price} לחודש. המחיר שלכם מובטח.",email:"אימייל",checkout:"המשך לתשלום",note:"תשלום מאובטח ב-Substack · ביטול בכל עת",jf_title:"קבלת מיילים בחינם",jf_text:"הממצאים שלי והחישובים מאחורי הסרטונים. אפשר לבטל את ההרשמה בכל עת.",pf_title:"תצוגה מקדימה: מייל חינם",pp_title:"תצוגה מקדימה: מייל שבועי",billed:"החיוב בדולרים: $7.",lang:"שפה",cur:"מטבע",done:"סיום",settings:"שפה ומטבע"}
+  };  const LAB = {
+en:["Go to Wiz Labs","Experiment with stocks and dividends"],
+es:["Ir a Wiz Labs","Experimenta con acciones y dividendos"],
+zh:["前往 Wiz Labs","用股票和股息做实验"],
+hi:["Wiz Labs पर जाएं","शेयर और डिविडेंड के साथ प्रयोग"],
+ar:["انتقل إلى Wiz Labs","جرّب الأسهم والتوزيعات"],
+fr:["Aller à Wiz Labs","Expérimentez avec actions et dividendes"],
+pt:["Ir para o Wiz Labs","Experimente com ações e dividendos"],
+ru:["Перейти в Wiz Labs","Эксперименты с акциями и дивидендами"],
+ja:["Wiz Labsへ","株と配当で実験しよう"],
+de:["Zu den Wiz Labs","Experimentiere mit Aktien und Dividenden"],
+he:["מעבר ל-Wiz Labs","התנסו במניות ובדיבידנדים"]
   };
-  const YIELD_DATE = new Date(2026, 11, 21);
-  const C = {
-en:["Free dividend calculator","Dividends I want per year","Dividend yield","You need about","That pays about {m} a month.","Invested now","Adding monthly","Time to get there, dividends reinvested","You're there!","100+ years","Estimate before taxes, with no share price growth. Yields are for the past 12 months as of {d} and will change. A higher yield can mean more risk.","Calculator","Finance tools","DRIP growth","Retirement","Compare ETFs","Coming soon"],
-es:["Calculadora de dividendos gratis","Dividendos que quiero al año","Rentabilidad por dividendo","Necesitas unos","Eso paga unos {m} al mes.","Invertido hoy","Aporte mensual","Tiempo para lograrlo, reinvirtiendo dividendos","¡Ya lo lograste!","Más de 100 años","Estimación antes de impuestos, sin subida del precio. Rentabilidades de los últimos 12 meses al {d}; cambiarán. Más rentabilidad puede implicar más riesgo.","Calculadora","Herramientas financieras","Efecto DRIP","Jubilación","Comparar ETF","Próximamente"],
-zh:["免费股息计算器","我想要的年股息","股息率","你大约需要","每月约可获得 {m}。","目前已投资","每月投入","股息再投资，达成所需时间","你已达成！","100 年以上","税前估算，未计入股价上涨。股息率为截至 {d} 的过去 12 个月数据，会有变动。股息率越高，风险可能越大。","计算器","理财工具","DRIP 增长","退休规划","ETF 对比","即将推出"],
-hi:["मुफ़्त डिविडेंड कैलकुलेटर","सालाना डिविडेंड का लक्ष्य","डिविडेंड यील्ड","आपको चाहिए लगभग","इससे हर महीने लगभग {m} मिलेंगे।","अभी निवेशित","हर महीने निवेश","डिविडेंड दोबारा निवेश करके लगने वाला समय","आप पहुँच गए!","100+ साल","टैक्स से पहले का अनुमान, शेयर की कीमत में बढ़त शामिल नहीं। यील्ड {d} तक के पिछले 12 महीनों की है और बदलेगी। ज़्यादा यील्ड में ज़्यादा जोखिम हो सकता है।","कैलकुलेटर","फ़ाइनेंस टूल्स","DRIP ग्रोथ","रिटायरमेंट","ETF तुलना","जल्द आ रहा है"],
-ar:["حاسبة أرباح مجانية","الأرباح التي أريدها سنويًا","عائد التوزيعات","تحتاج إلى نحو","يمنحك ذلك نحو {m} شهريًا.","المستثمر الآن","إضافة شهرية","المدة اللازمة مع إعادة استثمار الأرباح","لقد وصلت!","أكثر من 100 سنة","تقدير قبل الضرائب ومن دون نمو سعر السهم. العوائد لآخر 12 شهرًا حتى {d} وستتغير. قد يعني العائد الأعلى مخاطرة أكبر.","حاسبة","أدوات مالية","نمو DRIP","التقاعد","مقارنة ETF","قريبًا"],
-fr:["Calculateur de dividendes gratuit","Dividendes voulus par an","Rendement du dividende","Il vous faut environ","Soit environ {m} par mois.","Déjà investi","Ajout mensuel","Temps nécessaire, dividendes réinvestis","Vous y êtes !","Plus de 100 ans","Estimation avant impôts, sans hausse du cours. Rendements des 12 derniers mois au {d} ; ils changeront. Un rendement plus élevé peut signifier plus de risque.","Calculateur","Outils financiers","Effet DRIP","Retraite","Comparer ETF","Bientôt"],
-pt:["Calculadora de dividendos grátis","Dividendos que quero por ano","Rendimento de dividendos","Você precisa de cerca de","Isso paga cerca de {m} por mês.","Investido hoje","Aporte mensal","Tempo até lá, reinvestindo dividendos","Você já chegou!","Mais de 100 anos","Estimativa antes de impostos, sem alta no preço. Rendimentos dos últimos 12 meses até {d}; vão mudar. Rendimento maior pode significar mais risco.","Calculadora","Ferramentas financeiras","Efeito DRIP","Aposentadoria","Comparar ETF","Em breve"],
-ru:["Калькулятор дивидендов","Дивиденды в год, цель","Дивидендная доходность","Вам нужно около","Это примерно {m} в месяц.","Уже вложено","Взнос в месяц","Срок с реинвестированием дивидендов","Вы уже у цели!","Более 100 лет","Оценка до налогов, без роста цены акций. Доходность за последние 12 месяцев на {d}, она будет меняться. Более высокая доходность может означать больший риск.","Калькулятор","Финансовые инструменты","Рост DRIP","Пенсия","Сравнить ETF","Скоро"],
-ja:["無料の配当計算ツール","ほしい年間配当","配当利回り","必要な金額は約","毎月およそ{m}の配当です。","現在の投資額","毎月の積立","配当再投資で達成までの期間","もう達成しています！","100年以上","税引前の概算で、株価の上昇は含みません。利回りは{d}時点の過去12か月の実績で、変動します。利回りが高いほどリスクも高い場合があります。","計算ツール","マネーツール","DRIP成長","老後資金","ETF比較","近日公開"],
-de:["Gratis-Dividendenrechner","Gewünschte Dividenden pro Jahr","Dividendenrendite","Du brauchst etwa","Das sind etwa {m} im Monat.","Bereits investiert","Monatlich dazu","Zeit bis zum Ziel, Dividenden reinvestiert","Du bist am Ziel!","Über 100 Jahre","Schätzung vor Steuern, ohne Kursgewinne. Renditen der letzten 12 Monate, Stand {d}; sie ändern sich. Höhere Rendite kann mehr Risiko bedeuten.","Rechner","Finanz-Tools","DRIP-Effekt","Rente","ETF-Vergleich","Demnächst"],
-he:["מחשבון דיבידנדים חינם","דיבידנדים שאני רוצה בשנה","תשואת דיבידנד","צריך להשקיע בערך","זה משלם בערך {m} בחודש.","מושקע היום","תוספת חודשית","הזמן עד היעד, בהשקעה חוזרת של דיבידנדים","הגעתם ליעד!","יותר מ-100 שנה","הערכה לפני מס, ללא עליית מחיר המניה. התשואות הן ל-12 החודשים האחרונים נכון ל-{d} וישתנו. תשואה גבוהה יותר עלולה להעיד על סיכון גבוה יותר.","מחשבון","כלים פיננסיים","צמיחת DRIP","פרישה","השוואת ETF","בקרוב"]
-  };
-  ["c_title","c_want","c_yield","c_need","c_month","c_have","c_add","c_time","c_there","c_never","c_note","c_short","t_head","t_drip","t_ret","t_cmp","t_soon"]
-    .forEach((k, i) => Object.keys(C).forEach(l => T[l][k] = C[l][i]));
-  const store = { get(){ try { return JSON.parse(localStorage.getItem("wz-lc")) } catch { return null } }, set(v){ try { localStorage.setItem("wz-lc", JSON.stringify(v)) } catch {} } };
-  const guess = () => { const n = navigator.language || "en", l = n.slice(0,2).replace("iw", "he"); const m = (/^ar-(IL|PS)/i.test(n) && LANGS.find(x => x[0] === "ar" && x[2] === "ILS")) || LANGS.find(x => x[0] === l) || LANGS[0]; return { lang: m[0], cur: m[2] }; };
-  let pref = store.get() || guess();
-  if (!T[pref.lang]) pref.lang = "en";
-  if (!RATES[pref.cur]) pref.cur = "USD";
-
+  for (const l in LAB) [T[l].lab_go, T[l].lab_sub] = LAB[l];
   const fmt = (cur, lang) => {
     const v = USD_PRICE * RATES[cur];
     const nice = v >= 100 ? Math.round(v / 10) * 10 : v >= 20 ? Math.round(v) : Math.round(v * 2) / 2;
@@ -559,88 +505,21 @@ he:["מחשבון דיבידנדים חינם","דיבידנדים שאני רו
   ready.then(fit);
   const apply = () => {
     const t = T[pref.lang], price = fmt(pref.cur, pref.lang);
-    document.documentElement.lang = pref.lang;
-    document.documentElement.dir = ["ar", "he"].includes(pref.lang) ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const k = el.dataset.i18n;
       if (k === "billed") { el.textContent = pref.cur === "USD" ? "" : t.billed; return; }
-      el.innerHTML = t[k].replace("{price}", price).replace("{d}", new Intl.DateTimeFormat(pref.lang + "-u-nu-latn", { dateStyle: "medium" }).format(YIELD_DATE));   // strings are our own, not user input
+      el.innerHTML = t[k].replace("{price}", price);   // strings are our own, not user input
     });
     document.querySelectorAll("[data-price]").forEach(el => el.textContent = price);
     $("#lc-label").textContent = pref.lang.toUpperCase() + " · " + pref.cur;
-    const L = LANGS.find(x => x[0] === pref.lang && x[2] === pref.cur) || LANGS.find(x => x[0] === pref.lang);
-    $("#lang").value = L[0] + "-" + L[2]; $("#cur").value = pref.cur;
-    calc.refresh();
     fit();
   };
-  // ---------- dividend calculator ----------
-  // Trailing 12-month yields, stockanalysis.com. Update these together with YIELD_DATE.
-  const ETFS = [["SCHD",3.09],["VYM",2.36],["HDV",3.07],["DGRO",2.02],["JEPI",8.16],["VOO",1.15]];
-  const calc = (() => {
-    const F = { goal: $("#c-goal"), have: $("#c-have"), add: $("#c-add") }, slider = $("#c-yield");
-    const START = { goal: 12000, have: 10000, add: 1000 };   // in USD
-    let v = {}, yld = ETFS[0][1], etf = "SCHD", cur = null;
-    const loc = () => pref.lang + "-u-nu-latn";
-    const num = n => new Intl.NumberFormat(loc(), { maximumFractionDigits: 0 }).format(n);
-    const money = n => new Intl.NumberFormat(loc(), { style: "currency", currency: pref.cur, maximumFractionDigits: 0 }).format(n);
-    const pct = n => new Intl.NumberFormat(loc(), { style: "percent", minimumFractionDigits: 2 }).format(n / 100);
-    const about = n => { const step = n >= 1e4 ? 100 : 1; return Math.round(n / step) * step; };
-    const digits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966).replace(/[０-９]/g, d => d.charCodeAt(0) - 0xFF10).replace(/\D/g, "");
-    // months until savings reach the target, dividends reinvested monthly, share price flat
-    const months = (target, have, add, y) => {
-      if (have >= target) return 0;
-      const r = y / 1200;
-      if (have * r + add <= 0) return Infinity;
-      return Math.log((target * r + add) / (have * r + add)) / Math.log(1 + r);
-    };
-    const show = () => {
-      const t = T[pref.lang], need = v.goal / (yld / 100), m = months(need, v.have, v.add, yld);
-      $("#c-need").textContent = money(about(need));
-      $("#c-month").textContent = t.c_month.replace("{m}", () => money(v.goal / 12));
-      $("#c-yv").textContent = pct(yld);
-      slider.value = yld;
-      $("#c-years").textContent = !v.goal ? "–" : m === 0 ? t.c_there : m > 1200 ? t.c_never
-        : "≈ " + new Intl.NumberFormat(loc(), { style: "unit", unit: "year", unitDisplay: "long", maximumFractionDigits: m < 120 ? 1 : 0 }).format(Math.max(.1, m / 12));
-      document.querySelectorAll(".etf").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === etf));
-    };
-    $("#c-etfs").innerHTML = ETFS.map(([t]) => `<button class="etf" type="button" data-t="${t}">${t}<small></small></button>`).join("");
-    $("#c-etfs").addEventListener("click", e => {
-      const b = e.target.closest(".etf"); if (!b) return;
-      etf = b.dataset.t; yld = ETFS.find(x => x[0] === etf)[1]; show();
-    });
-    slider.addEventListener("input", () => { yld = +slider.value; etf = null; show(); });
-    Object.entries(F).forEach(([k, el]) => {
-      el.addEventListener("input", () => {
-        const after = digits(el.value.slice(el.selectionStart)).length;   // keep the caret where it was
-        const d = digits(el.value).slice(0, 12);
-        v[k] = +d; el.value = d ? num(v[k]) : "";
-        let i = el.value.length;
-        for (let n = 0; n < after && i > 0; ) if (/\d/.test(el.value[--i])) n++;
-        el.setSelectionRange(i, i);
-        show();
-      });
-      el.addEventListener("keydown", e => { if (e.key === "Enter") el.blur(); });
-    });
-    return { refresh() {
-      if (cur !== pref.cur) {   // new currency: start from sensible round amounts
-        cur = pref.cur;
-        for (const k in START) { const n = START[k] * RATES[cur], p = 10 ** Math.floor(Math.log10(n)); v[k] = cur === "USD" ? n : Math.round(n / p * 2) / 2 * p; }
-      }
-      for (const k in F) F[k].value = num(v[k]);
-      document.querySelectorAll("[data-cur]").forEach(el => el.textContent = cur);
-      document.querySelectorAll(".etf").forEach(b => b.querySelector("small").textContent = pct(ETFS.find(x => x[0] === b.dataset.t)[1]));
-      show();
-    } };
-  })();
-
-  $("#lang").innerHTML = LANGS.map(([c, n, m]) => `<option value="${c}-${m}">${n}</option>`).join("");
-  $("#cur").innerHTML = CURS.map(([c, n]) => `<option value="${c}">${c} · ${n}</option>`).join("");
-  $("#lang").addEventListener("change", e => { const [lang, cur] = e.target.value.split("-"); pref = { lang, cur }; store.set(pref); apply(); });
-  $("#cur").addEventListener("change", e => { pref.cur = e.target.value; store.set(pref); apply(); });
+  WZ.pickers($("#lang"), $("#cur"), () => apply());
   $("#lc-btn").addEventListener("click", () => open("j-lc"));
   $("#lc-done").addEventListener("click", () => $("#j-lc").close());
   apply();
-  if (location.hash === "#calculator") open("j-calc");
+  if (location.hash === "#calculator") location.replace("labs/#income");   // old link, shared before Wiz Labs existed
+  if (location.hash === "#free") open("j-free");
 
   // paid: hand off to Substack checkout
   $("#paid").addEventListener("submit", e => {
@@ -651,55 +530,22 @@ he:["מחשבון דיבידנדים חינם","דיבידנדים שאני רו
 }
 </script>
 <script>
-/* Visitor + click counts (GoatCounter, no cookies). Off until GC_CODE is set. Never sends the email address. */
 (() => {
-  const GC_CODE = "wizardzain";
-  if (!GC_CODE) return;
-  // Work out which app the visitor came from: its in-app browser first, then the referring site.
-  const source = () => {
-    const ua = navigator.userAgent;
-    const app = [["instagram", /Instagram/i], ["threads", /Barcelona/i], ["tiktok", /TikTok|musical_ly|BytedanceWebview|trill_/i],
-      ["facebook", /FBAN|FBAV|FB_IAB/i], ["snapchat", /Snapchat/i], ["x", /Twitter/i], ["linkedin", /LinkedInApp/i], ["pinterest", /Pinterest\//i]].find(x => x[1].test(ua));
-    if (app) return app[0];
-    let host = "";
-    try { host = new URL(document.referrer).hostname; } catch (e) {}
-    const site = [["instagram", /(^|\.)instagram\.com$/], ["threads", /(^|\.)threads\.(net|com)$/], ["tiktok", /(^|\.)tiktok\.com$/],
-      ["youtube", /(^|\.)(youtube\.com|youtu\.be)$/], ["facebook", /(^|\.)facebook\.com$/], ["x", /(^|\.)(t\.co|x\.com|twitter\.com)$/]].find(x => x[1].test(host));
-    return site ? site[0] : document.referrer;
-  };
-  if (!/[?&](ref|utm_source)=/.test(location.search)) window.goatcounter = { referrer: source };
-  const queue = [];
-  const ready = () => window.goatcounter && window.goatcounter.count;
-  const send = ([path, title]) => window.goatcounter.count({ path, title, event: true });
-  const track = (path, title) => ready() ? send([path, title]) : queue.push([path, title]);
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = "https://gc.zgo.at/count.js";
-  s.dataset.goatcounter = `https://${GC_CODE}.goatcounter.com/count`;
-  s.onload = () => { if (ready()) queue.splice(0).forEach(send); };
-  document.head.append(s);
-
+  const track = WZ.track;
   const OPEN = {
     "j-paid": ["join-paid", "Clicked: Join the journey"],
     "j-free": ["join-free", "Clicked: Get free emails"],
     "m-paid": ["preview-paid", "Clicked: Preview (paid)"],
-    "m-free": ["preview-free", "Clicked: Preview (free)"],
-    "j-calc": ["open-calculator", "Opened the dividend calculator"]
+    "m-free": ["preview-free", "Clicked: Preview (free)"]
   };
   const SWAP = {
     "j-paid": ["join-paid-from-preview", "Clicked: Unlock, inside paid preview"],
     "j-free": ["join-free-from-preview", "Clicked: Get free, inside free preview"]
   };
   document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => track(...OPEN[b.dataset.open])));
-  document.querySelectorAll("[data-swap]").forEach(b => b.addEventListener("click", () => track(...(b.dataset.from ? ["join-free-from-" + b.dataset.from, "Clicked: Get free emails, inside " + b.dataset.from] : SWAP[b.dataset.swap]))));
-  if (location.hash === "#calculator") track("open-calculator-link", "Landed straight on the calculator");
-  let used = false;
-  const usedOnce = () => { if (!used) { used = true; track("use-calculator", "Used the dividend calculator"); } };   // no amounts are sent
-  document.getElementById("j-calc").addEventListener("input", usedOnce);
-  document.getElementById("c-etfs").addEventListener("click", usedOnce);
+  document.querySelectorAll("[data-swap]").forEach(b => b.addEventListener("click", () => track(...SWAP[b.dataset.swap])));
+  document.getElementById("lab").addEventListener("click", () => track("go-to-labs", "Clicked: Go to Wiz Labs"));
   document.getElementById("lc-btn").addEventListener("click", () => track("open-language", "Clicked: Language and currency"));
-  document.getElementById("lang").addEventListener("change", e => track("language-" + e.target.value, "Chose language: " + e.target.value));
-  document.getElementById("cur").addEventListener("change", e => track("currency-" + e.target.value, "Chose currency: " + e.target.value));
   document.getElementById("paid").addEventListener("submit", () => track("checkout", "Continued to Substack checkout"));
 })();
 </script>

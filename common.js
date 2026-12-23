@@ -1,0 +1,58 @@
+/* Shared by the homepage and Wiz Labs: languages, currencies, yields, visitor counts. Bump ?v= in both pages after a change. */
+const WZ = (() => {
+  const RATES = {USD:1,EUR:.94,GBP:.78,MXN:20.1,BRL:5.7,RUB:83,CNY:6.7,INR:92.6,SAR:3.75,JPY:162,ILS:3.32}; // approximate, Dec 21 2026, display only
+  const CURS = [["USD","US dollar"],["EUR","Euro"],["GBP","British pound"],["MXN","Mexican peso"],["BRL","Brazilian real"],["RUB","Russian ruble"],["CNY","Chinese yuan"],["INR","Indian rupee"],["SAR","Saudi riyal"],["JPY","Japanese yen"],["ILS","Israeli shekel"]];
+  const LANGS = [["en","English","USD"],["es","Español","MXN"],["zh","中文","CNY"],["hi","हिन्दी","INR"],["ar","العربية","SAR"],["ar","العربية · ₪","ILS"],["he","עברית · ₪","ILS"],["fr","Français","EUR"],["pt","Português","BRL"],["ru","Русский","RUB"],["ja","日本語","JPY"],["de","Deutsch","EUR"]];
+  // Update these together: trailing 12-month yields (stockanalysis.com) and the last day of the return data in labs/index.html
+  const DATA_DATE = new Date(2026, 11, 22);
+  const YIELDS = {SCHD:3.06,VYM:2.34,HDV:3.03,DGRO:2.00,JEPI:8.11,VOO:1.14,QQQ:.51,VTI:1.14,AAPL:.32,MSFT:.85,NVDA:.72,AMZN:0,GOOGL:.30,TSLA:0,KO:2.26,O:5.51,JNJ:2.09,COST:.56};
+  const store = { get(){ try { return JSON.parse(localStorage.getItem("wz-lc")) } catch { return null } }, set(v){ try { localStorage.setItem("wz-lc", JSON.stringify(v)) } catch {} } };
+  const guess = () => { const n = navigator.language || "en", l = n.slice(0,2).replace("iw", "he"); const m = (/^ar-(IL|PS)/i.test(n) && LANGS.find(x => x[0] === "ar" && x[2] === "ILS")) || LANGS.find(x => x[0] === l) || LANGS[0]; return { lang: m[0], cur: m[2] }; };
+  const pref = store.get() || guess();
+  if (!LANGS.some(x => x[0] === pref.lang)) pref.lang = "en";
+  if (!RATES[pref.cur]) pref.cur = "USD";
+  // fill and wire the two dropdowns; onChange runs after every pick. short: codes only, for tight spots
+  const pickers = (lang, cur, onChange, short) => {
+    lang.innerHTML = LANGS.map(([c, n, m]) => `<option value="${c}-${m}">${n}</option>`).join("");
+    cur.innerHTML = CURS.map(([c, n]) => `<option value="${c}">${short ? c : c + " · " + n}</option>`).join("");
+    const sync = () => {
+      const L = LANGS.find(x => x[0] === pref.lang && x[2] === pref.cur) || LANGS.find(x => x[0] === pref.lang);
+      lang.value = L[0] + "-" + L[2]; cur.value = pref.cur;
+      document.documentElement.lang = pref.lang;
+      document.documentElement.dir = ["ar", "he"].includes(pref.lang) ? "rtl" : "ltr";
+    };
+    lang.addEventListener("change", () => { [pref.lang, pref.cur] = lang.value.split("-"); store.set(pref); sync(); onChange(); WZ.track("language-" + lang.value, "Chose language: " + lang.value); });
+    cur.addEventListener("change", () => { pref.cur = cur.value; store.set(pref); sync(); onChange(); WZ.track("currency-" + cur.value, "Chose currency: " + cur.value); });
+    sync();
+  };
+  return { RATES, CURS, LANGS, DATA_DATE, YIELDS, pref, pickers, track() {} };
+})();
+/* Visitor + click counts (GoatCounter, no cookies). Off until GC_CODE is set. Never sends the email address. */
+(() => {
+  const GC_CODE = "wizardzain";
+  if (!GC_CODE) return;
+  // Work out which app the visitor came from: its in-app browser first, then the referring site.
+  const source = () => {
+    const ua = navigator.userAgent;
+    const app = [["instagram", /Instagram/i], ["threads", /Barcelona/i], ["tiktok", /TikTok|musical_ly|BytedanceWebview|trill_/i],
+      ["facebook", /FBAN|FBAV|FB_IAB/i], ["snapchat", /Snapchat/i], ["x", /Twitter/i], ["linkedin", /LinkedInApp/i], ["pinterest", /Pinterest\//i]].find(x => x[1].test(ua));
+    if (app) return app[0];
+    let host = "";
+    try { host = new URL(document.referrer).hostname; } catch (e) {}
+    const site = [["instagram", /(^|\.)instagram\.com$/], ["threads", /(^|\.)threads\.(net|com)$/], ["tiktok", /(^|\.)tiktok\.com$/],
+      ["youtube", /(^|\.)(youtube\.com|youtu\.be)$/], ["facebook", /(^|\.)facebook\.com$/], ["x", /(^|\.)(t\.co|x\.com|twitter\.com)$/]].find(x => x[1].test(host));
+    return site ? site[0] : document.referrer;
+  };
+  if (!/[?&](ref|utm_source)=/.test(location.search)) window.goatcounter = { referrer: source };
+  const queue = [];
+  const ready = () => window.goatcounter && window.goatcounter.count;
+  const send = ([path, title]) => window.goatcounter.count({ path, title, event: true });
+  const track = (path, title) => ready() ? send([path, title]) : queue.push([path, title]);
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = `https://${GC_CODE}.goatcounter.com/count`;
+  s.onload = () => { if (ready()) queue.splice(0).forEach(send); };
+  document.head.append(s);
+  WZ.track = track;
+})();

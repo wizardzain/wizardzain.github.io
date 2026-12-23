@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Wiz Labs: experiment with stocks and dividends</title>
+<meta name="description" content="Free finance experiments by WizardZain: a stock time machine, a portfolio mixer, a DRIP simulator and a dividend goal calculator.">
+<meta property="og:title" content="Wiz Labs by WizardZain">
+<meta property="og:description" content="Experiment with stocks and dividends. No real money needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,800&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--primary:#0b57d0;--primary-c:#d8e6ff;--ink:#0b1c3a;--ink2:#44546f;--line:#c0cfe8;--grid:#e3e9f4;--tint:#f5f8ff;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--ease:cubic-bezier(.2,0,0,1);--mono:"Roboto Mono",ui-monospace,monospace;--big:"Roboto Flex",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;background:#fff linear-gradient(#edf2fb 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(#edf2fb 1px,transparent 1px),linear-gradient(90deg,#edf2fb 1px,transparent 1px);background-size:24px 24px;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+button,select,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;height:56px}
+.back{display:inline-flex;align-items:center;gap:6px;height:44px;font:700 17px var(--big);color:var(--ink);text-decoration:none}
+[dir=rtl] .back svg{transform:scaleX(-1)}
+.picks{display:flex;gap:6px}
+.picks select{height:36px;max-width:112px;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:#fff;font:500 13px Roboto;color:var(--ink2);appearance:none;-webkit-appearance:none;text-overflow:ellipsis}
+/* hero */
+.hero{display:flex;align-items:center;gap:16px;padding:8px 0 20px}
+.hero h1{margin:0;font:800 clamp(36px,10vw,60px)/1 var(--big);letter-spacing:-.5px}
+.hero h1 span{color:var(--primary)}
+.hero p{margin:8px 0 0;color:var(--ink2);line-height:1.4}
+.flask{flex:none;width:84px;height:96px;color:var(--primary)}
+.bub{animation:rise 2.8s ease-in infinite}.bub:nth-of-type(2){animation-delay:.9s}.bub:nth-of-type(3){animation-delay:1.8s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:.9}100%{transform:translateY(-46px);opacity:0}}
+/* experiment tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab{position:relative;text-align:start;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:background .2s var(--ease)}
+.tab i{display:block;font:500 11px var(--mono);font-style:normal;color:var(--primary)}
+.tab b{display:block;font:500 15px/1.25 Roboto}
+.tab small{display:block;font-size:12px;line-height:1.3;color:var(--ink2)}
+.tab[aria-selected=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.tab[aria-selected=true] :is(i,small){color:#fff}
+/* bench */
+.bench{margin:12px 0 20px;border:1px solid var(--line);border-radius:24px;background:#fff;padding:18px 16px}
+.bench[hidden]{display:none}
+.bench h2{margin:0 0 14px;font:800 24px/1.15 var(--big)}
+.lab{display:block;margin:0 0 6px;font-size:13.5px;color:var(--ink2)}
+.tick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}
+.tick button{height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;font:500 12.5px var(--mono);padding:0}
+.tick button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.tick.y button{height:48px;line-height:1.25}.tick.y small{display:block;font:11px Roboto}
+.num{width:100%;height:48px;margin-bottom:14px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:500 18px var(--mono)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.sl{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--ink2)}
+.sl b{font:500 14px var(--mono);color:var(--primary)}
+input[type=range]{display:block;width:100%;height:32px;margin:0 0 8px;accent-color:var(--primary)}
+.out{background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.out span{display:block;font-size:14px;line-height:1.4}
+.out strong{display:block;font:800 clamp(28px,8.5vw,40px)/1.2 var(--big);overflow-wrap:anywhere}
+.res{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.res li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--tint)}
+.res i{flex:none;width:16px;height:4px;border-radius:2px}
+.res div{flex:1;font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.res div b{display:block;font:500 14.5px Roboto;color:var(--ink)}
+.res strong{font:800 19px var(--big)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.stats div{background:var(--tint);border-radius:14px;padding:10px 14px}
+.stats small{display:block;font-size:12.5px;line-height:1.3;color:var(--ink2)}
+.stats b{font:800 19px/1.3 var(--big)}
+/* beaker */
+.mix{display:grid;grid-template-columns:112px 1fr;gap:14px;margin-bottom:12px}
+.beaker{width:112px;height:168px}
+.beaker rect.l{transition:y .5s var(--ease),height .5s var(--ease)}
+.ing{display:grid;gap:4px;align-content:start}
+.ing div{display:grid;grid-template-columns:12px auto 1fr auto;gap:8px;align-items:center;font:500 13px var(--mono)}
+.ing i{width:12px;height:12px;border-radius:4px}
+.ing input{margin:0;height:28px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:99px;font:500 15px Roboto;background:var(--primary);color:#fff;text-decoration:none}
+.btn.line{background:#fff;color:var(--primary);border:1px solid var(--primary);margin-bottom:16px}
+/* chart */
+.chart{position:relative;direction:ltr;margin-bottom:6px;touch-action:pan-y;outline-offset:4px}
+.chart svg{display:block;width:100%;height:220px;overflow:visible}
+.chart text{font:11px Roboto;fill:var(--ink2)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px;font-size:12.5px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
+.tip{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(11,28,58,.14)}
+.tip b{font-weight:700}.tip i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+details{margin-bottom:12px;font-size:13px;color:var(--ink2)}
+summary{cursor:pointer;padding:8px 0;color:var(--primary);font-weight:500}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:5px 6px;border-bottom:1px solid var(--grid);text-align:end;font-weight:400;white-space:nowrap}
+td:first-child,th:first-child{text-align:start}
+.note{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.cta{margin-bottom:14px}
+footer{padding:0 16px 20px;text-align:center;font-size:12px;color:var(--ink2)}
+@media (min-width:800px){
+  .tabs{grid-template-columns:repeat(4,1fr)}
+  .bench{padding:28px;margin-bottom:28px}
+  .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}
+  .cta{width:auto;max-width:360px;margin:0 auto 18px}
+  .chart svg{height:280px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <a class="back" href="../"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>WizardZain</a>
+    <div class="picks"><select id="lang" aria-label="Language"></select><select id="cur" aria-label="Currency"></select></div>
+  </div>
+  <div class="hero">
+    <svg class="flask" viewBox="0 0 84 96" aria-hidden="true">
+      <path d="M22 62h40l11 19a7 7 0 0 1-6 11H17a7 7 0 0 1-6-11z" fill="#5b9bff" opacity=".55"/>
+      <g fill="#0b57d0"><circle class="bub" cx="34" cy="78" r="4"/><circle class="bub" cx="46" cy="82" r="3"/><circle class="bub" cx="41" cy="74" r="2.5"/></g>
+      <path d="M28 5h28M33 5v29L10 78a9 9 0 0 0 8 14h48a9 9 0 0 0 8-14L51 34V5M51 44h-7M56 54h-8M61 64h-7" fill="none" stroke="#0b1c3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div><h1>Wiz <span>Labs</span></h1><p data-t="sub"></p></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="time"><i>EXP-01</i><b data-t="t1"></b><small data-t="d1"></small></button>
+    <button class="tab" role="tab" data-tab="mixer"><i>EXP-02</i><b data-t="t2"></b><small data-t="d2"></small></button>
+    <button class="tab" role="tab" data-tab="drip"><i>EXP-03</i><b data-t="t3"></b><small data-t="d3"></small></button>
+    <button class="tab" role="tab" data-tab="income"><i>EXP-04</i><b data-t="t4"></b><small data-t="d4"></small></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="bench" id="time" role="tabpanel"><h2 data-t="t1"></h2><div class="cols">
+    <div>
+      <span class="lab" data-t="pick3"></span><div class="tick" id="tm-t"></div>
+      <label class="lab" for="tm-a"><span data-t="amount"></span> (<span data-cur></span>)</label><input class="num" id="tm-a" inputmode="numeric" autocomplete="off">
+      <div class="sl"><label for="tm-y" data-t="year"></label><b id="tm-yv"></b></div><input type="range" id="tm-y" min="2015" max="2026" step="1">
+    </div>
+    <div>
+      <span class="lab" data-t="worth"></span><ul class="res" id="tm-r" aria-live="polite"></ul>
+      <div class="chart" id="tm-c" tabindex="0" role="img"></div>
+      <details><summary data-t="table"></summary><div class="scroll" id="tm-tb"></div></details>
+    </div></div><p class="note" data-t="nh"></p>
+  </section>
+
+  <section class="bench" id="mixer" role="tabpanel" hidden><h2 data-t="t2"></h2><div class="cols">
+    <div>
+      <span class="lab" data-t="pick5"></span><div class="tick" id="mx-t"></div>
+      <div class="mix"><svg class="beaker" id="mx-b" viewBox="0 0 112 168" aria-hidden="true"></svg><div class="ing" id="mx-i"></div></div>
+      <button class="btn line" type="button" id="mx-s">⚗️ <span data-t="shake"></span></button>
+      <label class="lab" for="mx-a"><span data-t="amount"></span> (<span data-cur></span>)</label><input class="num" id="mx-a" inputmode="numeric" autocomplete="off">
+    </div>
+    <div>
+      <div class="out" aria-live="polite"><span id="mx-l"></span><strong id="mx-v"></strong></div>
+      <div class="stats"><div><small data-t="avg"></small><b id="mx-g"></b></div><div><small data-t="worst"></small><b id="mx-w"></b></div><div><small data-t="yield"></small><b id="mx-y"></b></div><div><small data-t="divs"></small><b id="mx-d"></b></div></div>
+      <div class="key" id="mx-k"></div><div class="chart" id="mx-c" tabindex="0" role="img"></div>
+      <details><summary data-t="table"></summary><div class="scroll" id="mx-tb"></div></details>
+    </div></div><p class="note" data-t="nh"></p>
+  </section>
+
+  <section class="bench" id="drip" role="tabpanel" hidden><h2 data-t="t3"></h2><div class="cols">
+    <div>
+      <div class="two"><div><label class="lab" for="dr-h" data-t="have"></label><input class="num" id="dr-h" inputmode="numeric" autocomplete="off"></div><div><label class="lab" for="dr-m" data-t="add"></label><input class="num" id="dr-m" inputmode="numeric" autocomplete="off"></div></div>
+      <div class="sl"><label for="dr-y" data-t="yield"></label><b id="dr-yv"></b></div><input type="range" id="dr-y" min="0" max="12" step="0.1" value="3.1">
+      <div class="sl"><label for="dr-g" data-t="growth"></label><b id="dr-gv"></b></div><input type="range" id="dr-g" min="-5" max="15" step="0.5" value="5">
+      <div class="sl"><label for="dr-n" data-t="years"></label><b id="dr-nv"></b></div><input type="range" id="dr-n" min="1" max="50" step="1" value="25">
+    </div>
+    <div>
+      <div class="out" aria-live="polite"><span data-t="extra"></span><strong id="dr-x"></strong></div>
+      <ul class="res" id="dr-r"></ul>
+      <div class="chart" id="dr-c" tabindex="0" role="img"></div>
+      <details><summary data-t="table"></summary><div class="scroll" id="dr-tb"></div></details>
+    </div></div><p class="note" data-t="nd"></p>
+  </section>
+
+  <section class="bench" id="income" role="tabpanel" hidden><h2 data-t="t4"></h2><div class="cols">
+    <div>
+      <label class="lab" for="in-g"><span data-t="want"></span> (<span data-cur></span>)</label><input class="num" id="in-g" inputmode="numeric" autocomplete="off">
+      <div class="tick y" id="in-t"></div>
+      <div class="sl"><label for="in-y" data-t="yield"></label><b id="in-yv"></b></div><input type="range" id="in-y" min="1" max="12" step="0.01">
+    </div>
+    <div>
+      <div class="out" aria-live="polite"><span data-t="need"></span><strong id="in-n"></strong><span id="in-m"></span></div>
+      <div class="two"><div><label class="lab" for="in-h" data-t="have"></label><input class="num" id="in-h" inputmode="numeric" autocomplete="off"></div><div><label class="lab" for="in-a" data-t="add"></label><input class="num" id="in-a" inputmode="numeric" autocomplete="off"></div></div>
+      <div class="stats" style="grid-template-columns:1fr"><div aria-live="polite"><small data-t="time"></small><b id="in-w"></b></div></div>
+    </div></div><p class="note" data-t="ni"></p>
+  </section>
+  <a class="btn cta" id="cta" href="../#free" data-t="getfree"></a>
+</main>
+<footer><span data-t="nfa"></span> · <a href="https://instagram.com/wizardzain" style="color:inherit">@WizardZain</a></footer>
+
+<script src="../common.js?v=1"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const { RATES, YIELDS, DATA_DATE, track } = WZ, pref = WZ.pref;
+  // Calendar-year total returns in %, dividends reinvested (totalrealreturns.com). First number is 2015 (JEPI: 2021, its first full year); last is 2026 through DATA_DATE.
+  const R = {
+    SCHD:[-0.3,16.45,20.85,-5.56,27.29,15.03,29.87,-3.26,4.54,11.66,4.34,29.28],
+    VYM:[0.28,17.04,16.42,-5.92,24.06,1.15,26.2,-0.43,6.57,17.6,15.42,13.27],
+    HDV:[-0.27,15.85,13.4,-3.01,20.22,-6.48,19.45,7.05,1.72,14.16,11.9,27.21],
+    DGRO:[-0.69,15.2,23.0,-2.38,29.87,9.5,26.65,-7.91,10.47,16.62,15.69,15.12],
+    JEPI:[21.52,-3.49,9.83,12.57,8.09,6.06],
+    VOO:[1.33,12.17,21.77,-4.5,31.37,18.32,28.79,-18.17,26.32,24.98,17.82,8.08],
+    QQQ:[9.44,7.1,32.66,-0.13,38.96,48.62,27.42,-32.58,54.86,25.58,20.77,9.5],
+    VTI:[0.36,12.82,21.21,-5.23,30.67,21.08,25.68,-19.52,26.05,23.81,17.1,8.37],
+    AAPL:[-3.01,12.48,48.46,-5.39,88.96,82.31,34.65,-26.4,49.01,30.71,9.05,26.07],
+    MSFT:[22.69,15.08,40.73,20.8,57.56,42.53,52.48,-28.02,58.19,12.93,15.58,-4.32],
+    NVDA:[67.11,226.97,81.99,-30.82,76.94,122.3,125.48,-50.26,239.02,171.25,38.92,-27.37],
+    AMZN:[117.78,10.95,55.96,28.43,23.03,76.26,2.38,-49.62,80.88,44.39,5.21,18.2],
+    GOOGL:[46.61,1.86,32.93,-0.8,28.18,30.85,65.3,-39.09,58.32,36.01,65.99,-7.12],
+    TSLA:[7.91,-10.97,45.7,6.89,25.7,743.44,49.76,-65.03,101.72,62.52,11.36,-12.8],
+    KO:[5.14,-0.36,14.38,6.77,20.6,2.47,11.37,10.61,-4.43,8.88,15.6,36.78],
+    O:[13.38,15.78,3.68,15.95,21.27,-11.47,24.09,-7.38,-4.55,-2.11,12.21,9.71],
+    JNJ:[1.14,15.33,24.43,-5.13,16.22,10.82,11.44,5.97,-8.58,-4.81,47.48,25.54],
+    COST:[18.94,0.28,22.37,10.6,45.7,32.67,51.82,-19.05,49.0,39.62,-5.39,25.64]
+  };
+  const FIRST = t => 2027 - R[t].length;
+  const NAME = { SCHD:"Schwab US Dividend", VYM:"Vanguard High Dividend", HDV:"iShares High Dividend", DGRO:"iShares Dividend Growth", JEPI:"JPMorgan Equity Premium", VOO:"Vanguard S&P 500", QQQ:"Invesco Nasdaq-100", VTI:"Vanguard Total Market", AAPL:"Apple", MSFT:"Microsoft", NVDA:"Nvidia", AMZN:"Amazon", GOOGL:"Google", TSLA:"Tesla", KO:"Coca-Cola", O:"Realty Income", JNJ:"Johnson & Johnson", COST:"Costco" };
+  const ALL = Object.keys(NAME), COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"];
+  const K = ["sub","t1","d1","t2","d2","t3","d3","t4","d4","pick3","amount","year","worth","avg","worst","table","nh","pick5","shake","divs","since","mine","growth","years","extra","on","off","nd","want","yield","need","month","have","add","time","there","never","ni","getfree","nfa"];
+  const T = {
+en:["Experiment with stocks and dividends. No real money needed.","Time machine","What if I bought back then?","Portfolio mixer","Mix stocks, see what happens","DRIP reactor","Reinvest or take the cash?","Dividend goal","How much do I need?","Pick up to 3 to compare","Amount invested","Bought at the start of","Worth on {d}","Average per year","Worst year","Show the numbers","Real total returns with dividends reinvested, through {d}. Before taxes, fees and exchange-rate changes. Many of these are famous because they did well, and past results don't predict the future.","Pick up to 5 ingredients, then adjust the amounts","Surprise me","Dividends per year","Your mix, bought at the start of {y}, would be worth","Your mix","Share price growth per year","Years","Reinvesting adds","DRIP on","DRIP off, cash kept","A made-up scenario with steady growth, before taxes. Real markets go up and down.","Dividends I want per year","Dividend yield","You need about","That pays about {m} a month.","Invested now","Adding monthly","Time to get there, dividends reinvested","You're there!","100+ years","Estimate before taxes, with no share price growth. Yields are for the past 12 months as of {d} and will change. A higher yield can mean more risk.","Get free emails","Not financial advice"],
+es:["Experimenta con acciones y dividendos. Sin dinero real.","Máquina del tiempo","¿Y si hubiera comprado antes?","Mezclador de cartera","Mezcla acciones y mira qué pasa","Reactor DRIP","¿Reinvertir o cobrar?","Meta de dividendos","¿Cuánto necesito?","Elige hasta 3 para comparar","Cantidad invertida","Comprado a inicios de","Valor al {d}","Promedio anual","Peor año","Ver los números","Rentabilidad total real con dividendos reinvertidos, hasta el {d}. Antes de impuestos, comisiones y cambios de divisa. Muchas son famosas porque les fue bien, y el pasado no predice el futuro.","Elige hasta 5 ingredientes y ajusta las cantidades","Sorpréndeme","Dividendos al año","Tu mezcla, comprada a inicios de {y}, valdría","Tu mezcla","Subida anual del precio","Años","Reinvertir suma","Con DRIP","Sin DRIP, en efectivo","Escenario inventado con crecimiento constante, antes de impuestos. Los mercados reales suben y bajan.","Dividendos que quiero al año","Rentabilidad por dividendo","Necesitas unos","Eso paga unos {m} al mes.","Invertido hoy","Aporte mensual","Tiempo para lograrlo, reinvirtiendo dividendos","¡Ya lo lograste!","Más de 100 años","Estimación antes de impuestos, sin subida del precio. Rentabilidades de los últimos 12 meses al {d}; cambiarán. Más rentabilidad puede implicar más riesgo.","Emails gratis","No es asesoría financiera"],
+zh:["用股票和股息做实验，无需真钱。","时光机","如果当时买了会怎样？","组合调配器","混合股票，看看结果","DRIP 反应器","再投资还是拿现金？","股息目标","我需要多少？","最多选 3 个比较","投资金额","买入时间（年初）","{d} 的价值","年均回报","最差年份","查看数据","真实总回报，股息再投资，截至 {d}。未计税费和汇率变化。其中许多因表现出色而出名，过去的表现不代表未来。","最多选 5 种成分，再调整比例","随机搭配","每年股息","你的组合若在 {y} 年初买入，现在价值","你的组合","股价年增长","年数","再投资多赚","开启 DRIP","关闭 DRIP，保留现金","假设稳定增长的虚构情景，税前。真实市场会涨跌。","我想要的年股息","股息率","你大约需要","每月约可获得 {m}。","目前已投资","每月投入","股息再投资，达成所需时间","你已达成！","100 年以上","税前估算，未计入股价上涨。股息率为截至 {d} 的过去 12 个月数据，会有变动。股息率越高，风险可能越大。","免费订阅","不构成投资建议"],
+hi:["शेयर और डिविडेंड के साथ प्रयोग करें। असली पैसे की ज़रूरत नहीं।","टाइम मशीन","अगर तब खरीदा होता तो?","पोर्टफ़ोलियो मिक्सर","शेयर मिलाएं, नतीजा देखें","DRIP रिएक्टर","दोबारा निवेश या नकद?","डिविडेंड लक्ष्य","मुझे कितना चाहिए?","तुलना के लिए 3 तक चुनें","निवेश की रकम","खरीद: साल की शुरुआत","{d} को कीमत","सालाना औसत","सबसे खराब साल","आंकड़े दिखाएं","डिविडेंड दोबारा निवेश के साथ असली कुल रिटर्न, {d} तक। टैक्स, फ़ीस और विनिमय दर के बदलाव से पहले। इनमें से कई अच्छे प्रदर्शन की वजह से मशहूर हैं, और पिछला प्रदर्शन भविष्य नहीं बताता।","5 तक चुनें, फिर मात्रा बदलें","सरप्राइज़","सालाना डिविडेंड","{y} की शुरुआत में खरीदा आपका मिक्स आज होता","आपका मिक्स","शेयर कीमत में सालाना बढ़त","साल","दोबारा निवेश से अतिरिक्त","DRIP चालू","DRIP बंद, नकद रखा","स्थिर बढ़त वाला काल्पनिक उदाहरण, टैक्स से पहले। असली बाज़ार ऊपर-नीचे होते हैं।","सालाना डिविडेंड का लक्ष्य","डिविडेंड यील्ड","आपको चाहिए लगभग","इससे हर महीने लगभग {m} मिलेंगे।","अभी निवेशित","हर महीने निवेश","डिविडेंड दोबारा निवेश करके लगने वाला समय","आप पहुँच गए!","100+ साल","टैक्स से पहले का अनुमान, शेयर की कीमत में बढ़त शामिल नहीं। यील्ड {d} तक के पिछले 12 महीनों की है और बदलेगी। ज़्यादा यील्ड में ज़्यादा जोखिम हो सकता है।","मुफ़्त ईमेल","यह वित्तीय सलाह नहीं है"],
+ar:["جرّب الأسهم والتوزيعات من دون مال حقيقي.","آلة الزمن","ماذا لو اشتريت حينها؟","خلاط المحفظة","امزج الأسهم وشاهد النتيجة","مفاعل DRIP","إعادة استثمار أم نقد؟","هدف التوزيعات","كم أحتاج؟","اختر حتى 3 للمقارنة","المبلغ المستثمر","الشراء في بداية عام","القيمة في {d}","المتوسط السنوي","أسوأ سنة","عرض الأرقام","عوائد إجمالية حقيقية مع إعادة استثمار التوزيعات حتى {d}، قبل الضرائب والرسوم وتغيّر أسعار الصرف. كثير منها مشهور لأنه حقق أداءً جيدًا، والأداء السابق لا يتنبأ بالمستقبل.","اختر حتى 5 مكونات ثم عدّل الكميات","فاجئني","التوزيعات سنويًا","لو اشتريت مزيجك في بداية {y} لأصبحت قيمته","مزيجك","نمو سعر السهم سنويًا","السنوات","إعادة الاستثمار تضيف","DRIP مفعّل","DRIP متوقف، نقدًا","سيناريو افتراضي بنمو ثابت قبل الضرائب. الأسواق الحقيقية تصعد وتهبط.","الأرباح التي أريدها سنويًا","عائد التوزيعات","تحتاج إلى نحو","يمنحك ذلك نحو {m} شهريًا.","المستثمر الآن","إضافة شهرية","المدة اللازمة مع إعادة استثمار الأرباح","لقد وصلت!","أكثر من 100 سنة","تقدير قبل الضرائب ومن دون نمو سعر السهم. العوائد لآخر 12 شهرًا حتى {d} وستتغير. قد يعني العائد الأعلى مخاطرة أكبر.","رسائل مجانية","ليست نصيحة مالية"],
+fr:["Expérimentez avec actions et dividendes, sans argent réel.","Machine à remonter le temps","Et si j'avais acheté ?","Mélangeur de portefeuille","Mélangez, observez","Réacteur DRIP","Réinvestir ou encaisser ?","Objectif dividendes","Combien me faut-il ?","Choisissez-en jusqu'à 3","Montant investi","Acheté début","Valeur au {d}","Moyenne par an","Pire année","Voir les chiffres","Rendements totaux réels, dividendes réinvestis, jusqu'au {d}. Avant impôts, frais et variations de change. Beaucoup sont connus parce qu'ils ont bien marché, et le passé ne prédit pas l'avenir.","Choisissez jusqu'à 5 ingrédients, puis dosez","Surprenez-moi","Dividendes par an","Votre mélange, acheté début {y}, vaudrait","Votre mélange","Hausse annuelle du cours","Années","Réinvestir ajoute","Avec DRIP","Sans DRIP, en espèces","Scénario fictif à croissance régulière, avant impôts. Les vrais marchés montent et descendent.","Dividendes voulus par an","Rendement du dividende","Il vous faut environ","Soit environ {m} par mois.","Déjà investi","Ajout mensuel","Temps nécessaire, dividendes réinvestis","Vous y êtes !","Plus de 100 ans","Estimation avant impôts, sans hausse du cours. Rendements des 12 derniers mois au {d} ; ils changeront. Un rendement plus élevé peut signifier plus de risque.","E-mails gratuits","Ceci n'est pas un conseil financier"],
+pt:["Experimente com ações e dividendos. Sem dinheiro real.","Máquina do tempo","E se eu tivesse comprado?","Misturador de carteira","Misture ações e veja o resultado","Reator DRIP","Reinvestir ou receber?","Meta de dividendos","Quanto eu preciso?","Escolha até 3 para comparar","Valor investido","Comprado no início de","Valor em {d}","Média por ano","Pior ano","Ver os números","Retornos totais reais com dividendos reinvestidos, até {d}. Antes de impostos, taxas e variação cambial. Muitas são famosas porque foram bem, e o passado não prevê o futuro.","Escolha até 5 ingredientes e ajuste as doses","Surpreenda-me","Dividendos por ano","Sua mistura, comprada no início de {y}, valeria","Sua mistura","Alta anual do preço","Anos","Reinvestir soma","Com DRIP","Sem DRIP, em dinheiro","Cenário fictício com crescimento constante, antes de impostos. Mercados reais sobem e descem.","Dividendos que quero por ano","Rendimento de dividendos","Você precisa de cerca de","Isso paga cerca de {m} por mês.","Investido hoje","Aporte mensal","Tempo até lá, reinvestindo dividendos","Você já chegou!","Mais de 100 anos","Estimativa antes de impostos, sem alta no preço. Rendimentos dos últimos 12 meses até {d}; vão mudar. Rendimento maior pode significar mais risco.","E-mails grátis","Não é recomendação financeira"],
+ru:["Экспериментируйте с акциями и дивидендами без реальных денег.","Машина времени","А если бы я купил тогда?","Миксер портфеля","Смешайте акции","Реактор DRIP","Реинвестировать или забрать?","Цель по дивидендам","Сколько мне нужно?","Выберите до 3 для сравнения","Сумма вложений","Куплено в начале","Стоимость на {d}","В среднем за год","Худший год","Показать цифры","Реальная полная доходность с реинвестированием дивидендов по {d}. До налогов, комиссий и изменений курса валют. Многие из них известны именно потому, что выросли, а прошлое не предсказывает будущее.","Выберите до 5 ингредиентов и настройте доли","Удиви меня","Дивиденды в год","Ваш микс, купленный в начале {y}, стоил бы","Ваш микс","Рост цены акций в год","Годы","Реинвестирование добавляет","DRIP включён","DRIP выключен, наличные","Вымышленный сценарий с ровным ростом, до налогов. Реальные рынки растут и падают.","Дивиденды в год, цель","Дивидендная доходность","Вам нужно около","Это примерно {m} в месяц.","Уже вложено","Взнос в месяц","Срок с реинвестированием дивидендов","Вы уже у цели!","Более 100 лет","Оценка до налогов, без роста цены акций. Доходность за последние 12 месяцев на {d}, она будет меняться. Более высокая доходность может означать больший риск.","Бесплатно","Не является финансовой рекомендацией"],
+ja:["株と配当で実験しよう。本物のお金は不要です。","タイムマシン","あの時買っていたら？","ポートフォリオミキサー","株を混ぜて結果を見る","DRIPリアクター","再投資か現金か？","配当目標","いくら必要？","最大3つ選んで比較","投資額","購入時期（年初）","{d}時点の価値","年平均","最悪の年","数字を見る","配当再投資込みの実際のトータルリターン（{d}まで）。税金、手数料、為替変動は含みません。好成績だから有名な銘柄が多く、過去の実績は将来を保証しません。","最大5つ選んで量を調整","おまかせ","年間配当","{y}年初に買ったあなたのミックスの価値","あなたのミックス","株価の年間成長率","年数","再投資による上乗せ","DRIPオン","DRIPオフ（現金で保有）","一定成長を仮定した架空のシナリオ、税引前。実際の市場は上下します。","ほしい年間配当","配当利回り","必要な金額は約","毎月およそ{m}の配当です。","現在の投資額","毎月の積立","配当再投資で達成までの期間","もう達成しています！","100年以上","税引前の概算で、株価の上昇は含みません。利回りは{d}時点の過去12か月の実績で、変動します。利回りが高いほどリスクも高い場合があります。","無料メール","投資助言ではありません"],
+de:["Experimentiere mit Aktien und Dividenden, ohne echtes Geld.","Zeitmaschine","Was, wenn ich damals gekauft hätte?","Depot-Mixer","Aktien mischen, Ergebnis sehen","DRIP-Reaktor","Reinvestieren oder auszahlen?","Dividendenziel","Wie viel brauche ich?","Wähle bis zu 3 zum Vergleich","Anlagebetrag","Gekauft Anfang","Wert am {d}","Schnitt pro Jahr","Schlechtestes Jahr","Zahlen anzeigen","Echte Gesamtrenditen mit reinvestierten Dividenden bis {d}. Vor Steuern, Gebühren und Wechselkursänderungen. Viele sind bekannt, weil sie gut liefen, und die Vergangenheit sagt die Zukunft nicht voraus.","Wähle bis zu 5 Zutaten und dosiere sie","Überrasch mich","Dividenden pro Jahr","Dein Mix, gekauft Anfang {y}, wäre wert","Dein Mix","Kurswachstum pro Jahr","Jahre","Reinvestieren bringt","Mit DRIP","Ohne DRIP, als Bargeld","Erfundenes Szenario mit gleichmäßigem Wachstum, vor Steuern. Echte Märkte schwanken.","Gewünschte Dividenden pro Jahr","Dividendenrendite","Du brauchst etwa","Das sind etwa {m} im Monat.","Bereits investiert","Monatlich dazu","Zeit bis zum Ziel, Dividenden reinvestiert","Du bist am Ziel!","Über 100 Jahre","Schätzung vor Steuern, ohne Kursgewinne. Renditen der letzten 12 Monate, Stand {d}; sie ändern sich. Höhere Rendite kann mehr Risiko bedeuten.","Gratis-E-Mails","Keine Finanzberatung"],
+he:["התנסו במניות ובדיבידנדים, בלי כסף אמיתי.","מכונת הזמן","ומה אם הייתי קונה אז?","מיקסר תיק השקעות","ערבבו מניות וראו מה קורה","כור DRIP","להשקיע מחדש או לקחת מזומן?","יעד דיבידנדים","כמה אני צריך?","בחרו עד 3 להשוואה","סכום ההשקעה","נקנה בתחילת","שווי ב-{d}","ממוצע שנתי","השנה הגרועה ביותר","הצגת המספרים","תשואות כוללות אמיתיות עם השקעה חוזרת של דיבידנדים, עד {d}. לפני מס, עמלות ושינויי שער חליפין. רבות מהן מפורסמות כי הצליחו, וביצועי העבר אינם מנבאים את העתיד.","בחרו עד 5 מרכיבים וכוונו את הכמויות","הפתיעו אותי","דיבידנדים בשנה","התמהיל שלכם, שנקנה בתחילת {y}, היה שווה","התמהיל שלכם","עליית מחיר המניה בשנה","שנים","השקעה חוזרת מוסיפה","DRIP פעיל","DRIP כבוי, במזומן","תרחיש דמיוני עם צמיחה קבועה, לפני מס. שווקים אמיתיים עולים ויורדים.","דיבידנדים שאני רוצה בשנה","תשואת דיבידנד","צריך להשקיע בערך","זה משלם בערך {m} בחודש.","מושקע היום","תוספת חודשית","הזמן עד היעד, בהשקעה חוזרת של דיבידנדים","הגעתם ליעד!","יותר מ-100 שנה","הערכה לפני מס, ללא עליית מחיר המניה. התשואות הן ל-12 החודשים האחרונים נכון ל-{d} וישתנו. תשואה גבוהה יותר עלולה להעיד על סיכון גבוה יותר.","מיילים בחינם","אין לראות בכך ייעוץ פיננסי"]
+  };
+  const t = k => T[pref.lang][K.indexOf(k)];
+
+  // ---------- formatting ----------
+  const loc = () => pref.lang + "-u-nu-latn";
+  const num = n => new Intl.NumberFormat(loc(), { maximumFractionDigits: 0 }).format(n);
+  const money = n => new Intl.NumberFormat(loc(), { style: "currency", currency: pref.cur, maximumFractionDigits: 0 }).format(n);
+  const short = n => new Intl.NumberFormat(loc(), { style: "currency", currency: pref.cur, notation: "compact", maximumFractionDigits: 1 }).format(n);
+  const about = n => { const s = n >= 1e4 ? 100 : 1; return Math.round(n / s) * s; };
+  const pct = (n, d = 1, sign) => new Intl.NumberFormat(loc(), { style: "percent", minimumFractionDigits: d, maximumFractionDigits: d, signDisplay: sign ? "exceptZero" : "auto" }).format(n / 100);
+  const yrs = n => new Intl.NumberFormat(loc(), { style: "unit", unit: "year", unitDisplay: "long", maximumFractionDigits: n < 10 ? 1 : 0 }).format(n);
+  const day = () => new Intl.DateTimeFormat(loc(), { dateStyle: "medium" }).format(DATA_DATE);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const swatch = c => { const i = el("i"); i.style.background = c; return i; };
+
+  // ---------- number boxes ----------
+  const digits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966).replace(/[０-９]/g, d => d.charCodeAt(0) - 0xFF10).replace(/\D/g, "");
+  const boxes = [];
+  const box = (id, usd, on) => {
+    const e = $(id), b = { v: usd, usd, e };
+    e.addEventListener("input", () => {
+      const after = digits(e.value.slice(e.selectionStart)).length, d = digits(e.value).slice(0, 12);
+      b.v = +d; e.value = d ? num(b.v) : "";
+      let i = e.value.length;
+      for (let n = 0; n < after && i > 0; ) if (/\d/.test(e.value[--i])) n++;
+      e.setSelectionRange(i, i); on();
+    });
+    e.addEventListener("keydown", k => { if (k.key === "Enter") e.blur(); });
+    boxes.push(b); return b;
+  };
+  const rescale = () => boxes.forEach(b => { const n = b.usd * RATES[pref.cur], p = 10 ** Math.floor(Math.log10(n)); b.v = pref.cur === "USD" ? n : Math.round(n / p * 2) / 2 * p; });
+
+  // ---------- line chart: crosshair, tooltip, arrow keys ----------
+  const NS = "http://www.w3.org/2000/svg";
+  const s = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; };
+  const chart = (host, series, xl, xt) => {   // xl: tick labels ("" = none), xt: full labels
+    host.textContent = ""; const W = host.clientWidth; if (!W) return;
+    const H = host.closest(".wrap").clientWidth > 760 ? 280 : 220, n = xl.length;
+    const max = Math.max(1, ...series.flatMap(x => x.pts)), raw = max / 4, p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * p).find(v => v >= raw), top = Math.ceil(max / step) * step;
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}` }); host.append(svg);
+    const probe = s("text", {}); svg.append(probe); let L = 0;   // left margin fits the widest axis label
+    for (let v = 0; v <= top + step / 2; v += step) { probe.textContent = short(v); L = Math.max(L, probe.getComputedTextLength()); }
+    probe.remove(); L = Math.ceil(L) + 10;
+    const x = i => L + (W - L - 10) * i / Math.max(1, n - 1), y = v => H - 22 - (H - 34) * v / top;
+    for (let v = 0; v <= top + step / 2; v += step) {
+      svg.append(s("line", { x1: L, x2: W - 4, y1: y(v), y2: y(v), stroke: v ? "#e3e9f4" : "#c0cfe8" }), s("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, short(v)));
+    }
+    const lab = xl.filter(Boolean).length, every = Math.ceil(lab / Math.floor((W - L) / 44));
+    xl.forEach((q, i) => { if (q && i % every === 0) svg.append(s("text", { x: x(i), y: H - 4, "text-anchor": "middle" }, q)); });
+    series.forEach(q => {
+      const d = q.pts.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+      svg.append(s("path", { d, fill: "none", stroke: q.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }), s("circle", { cx: x(n - 1), cy: y(q.pts[n - 1]), r: 4.5, fill: q.color, stroke: "#fff", "stroke-width": 2 }));
+    });
+    const cross = s("line", { y1: 8, y2: H - 22, stroke: "#44546f", visibility: "hidden" }); svg.append(cross);
+    const tip = el("div", "tip"); tip.hidden = true; host.append(tip);
+    let at = n - 1;
+    const show = i => {
+      at = Math.max(0, Math.min(n - 1, i)); cross.setAttribute("x1", x(at)); cross.setAttribute("x2", x(at)); cross.setAttribute("visibility", "visible");
+      tip.textContent = ""; tip.hidden = false; tip.append(el("div", "", xt[at]));
+      series.forEach(q => { const r = el("div"); r.append(swatch(q.color), el("b", "", money(about(q.pts[at]))), " " + q.name); tip.append(r); });
+      const w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - w, x(at) > W / 2 ? x(at) - w - 10 : x(at) + 10)) + "px";
+    };
+    const hide = () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); };
+    const move = e => { const r = host.getBoundingClientRect(); show(Math.round((e.clientX - r.left - L) / (W - L - 10) * (n - 1))); };
+    host.onpointermove = host.onpointerdown = move; host.onpointerleave = hide; host.onblur = hide;
+    host.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); show(at + d); } };
+    host.setAttribute("aria-label", series.map(q => q.name + " " + money(about(q.pts[n - 1]))).join(", "));
+  };
+  const table = (host, series, xt) => {
+    const tb = el("table"), h = el("tr"); h.append(el("th"), ...series.map(q => el("th", "", q.name))); tb.append(h);
+    xt.forEach((q, i) => { const r = el("tr"); r.append(el("td", "", q), ...series.map(z => el("td", "", money(about(z.pts[i]))))); tb.append(r); });
+    host.replaceChildren(tb);
+  };
+
+  // ---------- history ----------
+  const ret = (tk, y) => R[tk][y - FIRST(tk)];
+  const elapsed = y0 => 2026 - y0 + (DATA_DATE - new Date(2026, 0, 1)) / 31536e6;
+  // mix: [[ticker, weight]], rebalanced at the start of every year
+  const run = (mix, y0, amount) => {
+    const sum = mix.reduce((a, m) => a + m[1], 0), pts = [amount]; let worst = [Infinity, 0];
+    for (let y = y0; y <= 2026; y++) { const r = mix.reduce((a, [k, w]) => a + w / sum * ret(k, y), 0); pts.push(pts[pts.length - 1] * (1 + r / 100)); if (r < worst[0]) worst = [r, y]; }
+    return { pts, worst, avg: ((pts[pts.length - 1] / amount) ** (1 / elapsed(y0)) - 1) * 100 };
+  };
+  const axis = y0 => { const xl = []; for (let y = y0; y <= 2026; y++) xl.push(String(y)); return [[...xl, ""], [...xl.map(y => new Intl.DateTimeFormat(loc(), { month: "short", year: "numeric" }).format(new Date(+y, 0, 1))), day()]]; };
+  const chips = (id, list) => $(id).append(...list.map(k => { const b = el("button", "", k); b.type = "button"; b.dataset.k = k; b.title = NAME[k]; return b; }));
+  const press = (id, on) => $$(id + " button").forEach(b => b.setAttribute("aria-pressed", on(b.dataset.k)));
+
+  // EXP-01 time machine. slots keep each ticker's color fixed while others come and go
+  let slots = ["VOO", "SCHD", null];
+  chips("#tm-t", ALL);
+  const time = () => {
+    const picks = slots.map((k, i) => k && [k, COLORS[i]]).filter(Boolean), min = Math.max(...picks.map(p => FIRST(p[0])));
+    const Y = $("#tm-y"); Y.min = min; if (+Y.value < min) Y.value = min;
+    const y0 = +Y.value, amt = tmA.v; $("#tm-yv").textContent = y0;
+    press("#tm-t", k => slots.includes(k));
+    const res = picks.map(([k, color]) => ({ name: k, color, ...run([[k, 1]], y0, amt || 1) })); if (!amt) res.forEach(r => r.pts = r.pts.map(() => 0));
+    $("#tm-r").replaceChildren(...res.map(r => { const li = el("li"), d = el("div"); d.append(el("b", "", r.name + " · " + NAME[r.name]), `${t("avg")}: ${pct(r.avg, 1, 1)} · ${t("worst")}: ${r.worst[1]}, ${pct(r.worst[0], 1, 1)}`); li.append(swatch(r.color), d, el("strong", "", money(about(r.pts[r.pts.length - 1])))); return li; }));
+    const [xl, xt] = axis(y0); chart($("#tm-c"), res, xl, xt); table($("#tm-tb"), res, xt);
+  };
+  const tmA = box("#tm-a", 10000, time);
+  $("#tm-y").value = 2015; $("#tm-y").addEventListener("input", time);
+  $("#tm-t").addEventListener("click", e => {
+    const k = e.target.dataset.k; if (!k) return;
+    const i = slots.indexOf(k), n = slots.filter(Boolean).length;
+    if (i >= 0) { if (n > 1) slots[i] = null; } else slots[n < 3 ? slots.indexOf(null) : 2] = k;
+    time();
+  });
+
+  // EXP-02 portfolio mixer
+  let mix = [["SCHD", 5, 0], ["VOO", 3, 1], ["O", 2, 2]];   // ticker, parts, color slot
+  chips("#mx-t", ALL);
+  const freeSlot = () => [0, 1, 2, 3, 4].find(i => !mix.some(m => m[2] === i));
+  const beaker = $("#mx-b");
+  beaker.innerHTML = `<clipPath id="bk"><path d="M20 14h72v132a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12z"/></clipPath><g clip-path="url(#bk)">${COLORS.map(c => `<rect class="l" x="20" width="72" y="158" height="0" fill="${c}"/>`).join("")}<g fill="#fff" opacity=".75"><circle class="bub" cx="40" cy="140" r="4"/><circle class="bub" cx="66" cy="146" r="3"/><circle class="bub" cx="54" cy="134" r="2.5"/></g></g><path d="M12 10h88M20 12v134a12 12 0 0 0 12 12h48a12 12 0 0 0 12-12V12M78 46h14M84 68h8M78 90h14M84 112h8" fill="none" stroke="#0b1c3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const rows = () => $("#mx-i").replaceChildren(...mix.map(m => {
+    const d = el("div"), r = el("input"); r.type = "range"; r.min = 1; r.max = 10; r.value = m[1]; r.setAttribute("aria-label", m[0]);
+    r.addEventListener("input", () => { m[1] = +r.value; mixer(); });
+    const b = el("b"); b.dataset.p = m[0]; d.append(swatch(COLORS[m[2]]), el("span", "", m[0]), r, b); return d;
+  }));
+  const mixer = () => {
+    const sum = mix.reduce((a, m) => a + m[1], 0), y0 = Math.max(...mix.map(m => FIRST(m[0]))), amt = mxA.v;
+    press("#mx-t", k => mix.some(m => m[0] === k));
+    $$("#mx-i b").forEach(b => b.textContent = pct(mix.find(m => m[0] === b.dataset.p)[1] / sum * 100, 0));
+    let base = 158; const full = 122, L = beaker.querySelectorAll("rect.l");
+    L.forEach((r, i) => { const m = mix.find(q => q[2] === i), h = m ? m[1] / sum * full : 0; base -= h; r.setAttribute("y", base); r.setAttribute("height", Math.max(0, h - (h ? 2 : 0))); r.style.y = base + "px"; r.style.height = Math.max(0, h - (h ? 2 : 0)) + "px"; });
+    const a = run(mix, y0, amt || 1), b = run([["VOO", 1]], y0, amt || 1), y = mix.reduce((q, m) => q + m[1] / sum * YIELDS[m[0]], 0);
+    const ser = [{ name: t("mine"), color: "#257de0", pts: a.pts.map(v => amt ? v : 0) }, { name: "VOO (S&P 500)", color: "#f47230", pts: b.pts.map(v => amt ? v : 0) }];
+    $("#mx-l").textContent = t("since").replace("{y}", y0); $("#mx-v").textContent = money(about(ser[0].pts[ser[0].pts.length - 1]));
+    $("#mx-g").textContent = pct(a.avg, 1, 1); $("#mx-w").textContent = a.worst[1] + ": " + pct(a.worst[0], 1, 1); $("#mx-y").textContent = pct(y, 2); $("#mx-d").textContent = money(amt * y / 100);
+    $("#mx-k").replaceChildren(...ser.map(q => { const k = el("span"); k.append(swatch(q.color), q.name); return k; }));
+    const [xl, xt] = axis(y0); chart($("#mx-c"), ser, xl, xt); table($("#mx-tb"), ser, xt);
+  };
+  const mxA = box("#mx-a", 10000, mixer);
+  $("#mx-t").addEventListener("click", e => {
+    const k = e.target.dataset.k; if (!k) return;
+    if (mix.some(m => m[0] === k)) { if (mix.length > 1) mix = mix.filter(m => m[0] !== k); }
+    else { if (mix.length === 5) mix.pop(); mix.push([k, 3, freeSlot()]); }
+    rows(); mixer();
+  });
+  $("#mx-s").addEventListener("click", () => {
+    const pool = [...ALL].sort(() => Math.random() - .5), n = 3 + Math.floor(Math.random() * 3);
+    mix = pool.slice(0, n).map((k, i) => [k, 1 + Math.floor(Math.random() * 10), i]); rows(); mixer();
+  });
+
+  // EXP-03 DRIP reactor. "off" keeps every dividend as cash
+  const grow = (have, add, y, g, n) => {
+    const m = (1 + g / 100) ** (1 / 12), on = [have], off = [have], inc = []; let a = have, b = have, cash = 0;
+    for (let i = 1; i <= n * 12; i++) { a = a * m; a += a * y / 1200 + add; b = b * m; cash += b * y / 1200; b += add; if (i % 12 === 0) { on.push(a); off.push(b + cash); } }
+    return { on, off, incOn: a * y / 100, incOff: b * y / 100 };
+  };
+  const drip = () => {
+    const y = +$("#dr-y").value, g = +$("#dr-g").value, n = +$("#dr-n").value, r = grow(drH.v, drM.v, y, g, n);
+    $("#dr-yv").textContent = pct(y); $("#dr-gv").textContent = pct(g, 1, 1); $("#dr-nv").textContent = n;
+    const ser = [{ name: t("on"), color: "#257de0", pts: r.on, inc: r.incOn }, { name: t("off"), color: "#f47230", pts: r.off, inc: r.incOff }];
+    $("#dr-x").textContent = money(about(Math.max(0, r.on[n] - r.off[n])));
+    $("#dr-r").replaceChildren(...ser.map(q => { const li = el("li"), d = el("div"); d.append(el("b", "", q.name), t("divs") + ": " + money(about(q.inc))); li.append(swatch(q.color), d, el("strong", "", money(about(q.pts[n])))); return li; }));
+    const xl = r.on.map((_, i) => String(i)), xt = r.on.map((_, i) => yrs(i)); chart($("#dr-c"), ser, xl, xt); table($("#dr-tb"), ser, xt);
+  };
+  const drH = box("#dr-h", 10000, drip), drM = box("#dr-m", 500, drip);
+  ["#dr-y", "#dr-g", "#dr-n"].forEach(i => $(i).addEventListener("input", drip));
+
+  // EXP-04 dividend goal
+  const PAY = ["SCHD", "VYM", "HDV", "DGRO", "JEPI", "O"]; let etf = "SCHD", yld = YIELDS.SCHD;
+  chips("#in-t", PAY); $$("#in-t button").forEach(b => b.append(el("small")));
+  const months = (target, have, add, y) => {   // dividends reinvested monthly, share price flat
+    if (have >= target) return 0; const r = y / 1200; if (have * r + add <= 0) return Infinity;
+    return Math.log((target * r + add) / (have * r + add)) / Math.log(1 + r);
+  };
+  const income = () => {
+    const need = inG.v / (yld / 100), m = months(need, inH.v, inA.v, yld);
+    $("#in-n").textContent = money(about(need)); $("#in-m").textContent = t("month").replace("{m}", () => money(inG.v / 12)); $("#in-yv").textContent = pct(yld, 2); $("#in-y").value = yld;
+    $("#in-w").textContent = !inG.v ? "–" : m === 0 ? t("there") : m > 1200 ? t("never") : "≈ " + yrs(Math.max(.1, m / 12));
+    press("#in-t", k => k === etf); $$("#in-t button").forEach(b => b.lastElementChild.textContent = pct(YIELDS[b.dataset.k], 2));
+  };
+  const inG = box("#in-g", 12000, income), inH = box("#in-h", 10000, income), inA = box("#in-a", 1000, income);
+  $("#in-t").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; etf = b.dataset.k; yld = YIELDS[etf]; income(); });
+  $("#in-y").addEventListener("input", e => { yld = +e.target.value; etf = null; income(); });
+
+  // ---------- tabs, language, tracking ----------
+  const RUN = { time, mixer, drip, income }; let tab;
+  const go = (id, user) => {
+    tab = RUN[id] ? id : "time";
+    $$(".bench").forEach(b => b.hidden = b.id !== tab); $$(".tab").forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    RUN[tab]();
+    if (user) { history.replaceState(null, "", "#" + tab); track("lab-" + tab, "Labs: opened " + tab); }
+  };
+  $$(".tab").forEach(b => b.addEventListener("click", () => go(b.dataset.tab, true)));
+  $(".tabs").addEventListener("keydown", e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    const l = $$(".tab"), i = l.findIndex(b => b.dataset.tab === tab), n = l[(i + d * (document.documentElement.dir === "rtl" ? -1 : 1) + l.length) % l.length]; n.focus(); go(n.dataset.tab, true);
+  });
+  let cur;
+  const apply = () => {
+    if (cur !== pref.cur) { cur = pref.cur; rescale(); }
+    boxes.forEach(b => b.e.value = num(b.v));
+    $$("[data-t]").forEach(e => e.textContent = t(e.dataset.t).replace("{d}", day()));
+    $$("[data-cur]").forEach(e => e.textContent = cur);
+    RUN[tab]();
+  };
+  const first = location.hash.slice(1); tab = RUN[first] ? first : "time";
+  rows(); WZ.pickers($("#lang"), $("#cur"), apply, true); apply(); go(tab);
+  addEventListener("hashchange", () => go(location.hash.slice(1)));
+  let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; RUN[tab](); } });
+  const used = new Set(), use = () => { if (!used.has(tab)) { used.add(tab); track("lab-use-" + tab, "Labs: used " + tab); } };   // no amounts are sent
+  $("main").addEventListener("input", use); $$(".tick, #mx-s").forEach(e => e.addEventListener("click", use));
+  $("#cta").addEventListener("click", () => track("join-free-from-labs", "Clicked: Get free emails, inside Wiz Labs"));
+})();
+</script>
+</body>
+</html>
