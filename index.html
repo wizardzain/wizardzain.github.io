@@ -102,7 +102,11 @@ main{flex:1;display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:8px;font:500 13px Roboto;background:var(--surface);color:var(--on-surface)}
 .paid .chip{background:var(--primary-c);color:var(--on-primary-c)}
+.head .chip,.head .price{flex:none}
+.vs{flex:1;font:500 13px/1.3 Roboto;color:var(--on-var);text-wrap:balance}
+.vs img{height:1em;width:auto;vertical-align:baseline}
 .price{font:800 30px/1 "Roboto Flex",Roboto}
+.price.long{font-size:22px}.price.long small{font-size:13px}
 .price small{font:500 15px Roboto;opacity:.75}
 ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.35}
 li{display:flex;gap:10px;align-items:flex-start}
@@ -204,6 +208,7 @@ footer a{color:inherit}
 :where(.f5) .spacer,:where(.f5) .paid .spacer{min-height:8px}
 :where(.f5) .price{font-size:25px}
 :where(.f5) .chip{height:24px}
+:where(.f6) .vs{font-size:11.5px;line-height:1.2}
 :where(.f6) .tag{display:none}
 :where(.f6) .hero h1{margin-bottom:8px}
 :where(.f6) .lab small{display:none}
@@ -362,7 +367,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   </section>
 
   <section class="card paid">
-    <div class="head"><span class="chip" data-i18n="insider">Insider</span><span class="price"><span data-price>$7</span><small data-i18n="mo">/mo</small></span></div>
+    <div class="head"><span class="chip" data-i18n="insider">Insider</span><span class="vs" data-i18n="vs">Better value than anything on <img src="skool.svg" alt="Skool" width="40" height="13"></span><span class="price"><span data-price>$7</span><small data-i18n="mo">/mo</small></span></div>
     <p class="line" data-i18n="p1"><b>Weekly email</b> with every portfolio move and why</p>
     <div class="wide">
       <ul><li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="p2"></span></li><li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="p3"></span></li></ul>
@@ -537,6 +542,21 @@ de:["Zu den Wiz Labs","Experimentiere mit Aktien und Dividenden"],
 he:["מעבר ל-Wiz Labs","התנסו במניות ובדיבידנדים"]
   };
   for (const l in LAB) [T[l].lab_go, T[l].lab_sub] = LAB[l];
+  // next to the Insider label
+  const VS = {
+en:"Better value than anything on {skool}",
+es:"Vale más que todo en {skool}",
+zh:"比 {skool} 上的任何内容都超值",
+hi:"{skool} की हर चीज़ से बेहतर वैल्यू",
+ar:"قيمة أفضل من أي شيء على {skool}",
+fr:"Mieux que tout sur {skool} pour le prix",
+pt:"Vale mais que qualquer coisa no {skool}",
+ru:"Выгоднее всего, что есть на {skool}",
+ja:"{skool}のどれよりもお得",
+de:"Mehr fürs Geld als alles auf {skool}",
+he:"תמורה טובה יותר מכל דבר ב-{skool}"
+  };
+  for (const l in VS) T[l].vs = VS[l].replace("{skool}", '<img src="skool.svg" alt="Skool" width="40" height="13">');
   // free card: headline, three points, sample link
   const FREE = {
 en:["Get my findings free, in your inbox", "The math behind my videos, step by step", "What I'm finding in dividends and ETFs", "No card needed, unsubscribe anytime", "See a sample email"],
@@ -589,7 +609,7 @@ he:["הממצאים שלי בחינם, ישר למייל", "החישובים מ�
       if (k === "billed") { el.textContent = pref.cur === "USD" ? "" : t.billed; return; }
       el.innerHTML = t[k].replace("{price}", price);   // strings are our own, not user input
     });
-    document.querySelectorAll("[data-price]").forEach(el => el.textContent = price);
+    document.querySelectorAll("[data-price]").forEach(el => { el.textContent = price; el.parentNode.classList.toggle("long", price.length > 3); });
     $("#lc-label").textContent = pref.lang.toUpperCase() + " · " + pref.cur;
     fit();
   };
