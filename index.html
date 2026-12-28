@@ -258,9 +258,13 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   @keyframes up{from{transform:translateY(100%)}}
 }
 .handle{width:32px;height:4px;border-radius:2px;background:var(--outline);margin:12px auto 0}
-.dh{display:flex;align-items:center;justify-content:space-between;padding:8px 0 0;padding-inline:24px 8px;position:sticky;top:0;background:var(--surface-1);z-index:1}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;padding-inline:24px 14px;position:sticky;top:0;background:var(--surface-1);z-index:1}
 .dh h2{font:500 22px Roboto;margin:0}
-.x{position:relative;overflow:hidden;width:48px;height:48px;border-radius:50%;font-size:22px;color:var(--on-var)}
+.x{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:12px;color:var(--on-var);transition:color .15s}
+.x svg{width:24px;height:24px}
+.x:hover,.x:active{color:var(--on-surface)}
+.x:focus-visible{outline-offset:-4px}
+.dh h2:focus{outline:0}
 .db{padding:8px 24px 24px}
 .db p{color:var(--on-var);margin:0 0 20px}
 .field{position:relative;margin-bottom:16px}
@@ -391,7 +395,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <!-- LANGUAGE & CURRENCY -->
 <dialog id="j-lc" aria-labelledby="t0">
   <div class="handle"></div>
-  <div class="dh"><h2 id="t0" data-i18n="settings">Language and currency</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="dh"><h2 id="t0" tabindex="-1" autofocus data-i18n="settings">Language and currency</h2><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="db">
     <div class="sel"><label for="lang" data-i18n="lang">Language</label><select id="lang"></select></div>
     <div class="sel"><label for="cur" data-i18n="cur">Currency</label><select id="cur"></select></div>
@@ -402,7 +406,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <!-- JOIN: PAID -->
 <dialog id="j-paid" aria-labelledby="t1">
   <div class="handle"></div>
-  <div class="dh"><h2 id="t1" data-i18n="jp_title">Join the journey</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="dh"><h2 id="t1" tabindex="-1" autofocus data-i18n="jp_title">Join the journey</h2><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <form class="db" id="paid">
     <p class="value" data-i18n="value">Cheaper than a coffee. Cheaper than most courses on Skool, delivered right to your inbox.</p>
     <ul>
@@ -420,7 +424,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <!-- JOIN: FREE -->
 <dialog id="j-free" aria-labelledby="t2">
   <div class="handle"></div>
-  <div class="dh"><h2 id="t2" data-i18n="jf_title">Get free emails</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="dh"><h2 id="t2" tabindex="-1" autofocus data-i18n="jf_title">Get free emails</h2><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="db">
     <p data-i18n="jf_text">My findings and the math behind my videos. Unsubscribe anytime.</p>
     <iframe data-src="https://wizardzain.substack.com/embed" title="Free email sign-up" scrolling="no"></iframe>
@@ -430,7 +434,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <!-- PREVIEW: FREE -->
 <dialog id="m-free" aria-labelledby="t3">
   <div class="handle"></div>
-  <div class="dh"><h2 id="t3" data-i18n="pf_title">Free email preview</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="dh"><h2 id="t3" tabindex="-1" autofocus data-i18n="pf_title">Free email preview</h2><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="mail" lang="en">
     <div class="mhead"><span class="av">WZ</span><div><b>WizardZain</b>to you</div><time>8:00 AM</time></div>
     <div class="cover"><svg class="c1" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg><svg class="c2" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg><small>The math, done for you</small><h3>How much you need for $1,000 a month in dividends</h3></div>
@@ -457,7 +461,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <!-- PREVIEW: PAID -->
 <dialog id="m-paid" aria-labelledby="t4">
   <div class="handle"></div>
-  <div class="dh"><h2 id="t4" data-i18n="pp_title">Weekly email preview</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="dh"><h2 id="t4" tabindex="-1" autofocus data-i18n="pp_title">Weekly email preview</h2><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="mail" lang="en">
     <div class="mhead"><span class="av">WZ</span><div><b>WizardZain</b>to Insiders</div><time>Sunday</time></div>
     <div class="cover"><svg class="c1" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg><svg class="c2" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg><small>Insider weekly</small><h3>Week 12 on the road to $10M</h3></div>
@@ -494,7 +498,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   const ready = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]);
   ready.then(() => setTimeout(() => document.documentElement.classList.add("loaded"), Math.max(0, 700 - (performance.now() - start))));
 
-  WZ.ripple(".btn,.x,.lab,.peek,.lc");
+  WZ.ripple(".btn,.lab,.peek,.lc");
 
   // load the sign-up form quietly in the background so its popup opens at once
   addEventListener("load", () => setTimeout(() => { const f = $("#j-free iframe"); if (!f.src) f.src = f.dataset.src; }, 1500));
@@ -509,7 +513,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
   document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", e => WZ.after(e, () => open(b.dataset.open))));
   document.querySelectorAll("[data-swap]").forEach(b => b.addEventListener("click", e => WZ.after(e, () => { b.closest("dialog").close(); open(b.dataset.swap); })));
   document.querySelectorAll("dialog").forEach(d => {
-    d.querySelector(".x").addEventListener("click", e => WZ.after(e, () => d.close()));
+    d.querySelector(".x").addEventListener("click", () => d.close());
     d.addEventListener("click", e => { if (e.target === d) d.close(); });
   });
 
