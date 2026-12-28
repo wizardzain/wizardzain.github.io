@@ -25,7 +25,49 @@ const WZ = (() => {
     cur.addEventListener("change", () => { pref.cur = cur.value; store.set(pref); sync(); onChange(); WZ.track("currency-" + cur.value, "Chose currency: " + cur.value); });
     sync();
   };
-  return { RATES, CURS, LANGS, DATA_DATE, YIELDS, pref, pickers, track() {} };
+  // Tap ripple: spreads from the finger, stays while pressed, then fades. The clip layer keeps it inside the button's shape.
+  const still = matchMedia("(prefers-reduced-motion:reduce)");
+  const RIPPLE_HEAD_START = 230; // ms the ripple gets before a popup opens or the page changes
+  const after = (e, fn) => still.matches || !e.detail ? fn() : setTimeout(fn, RIPPLE_HEAD_START); // detail 0 = keyboard
+  const ripple = hosts => {
+    const css = document.createElement("style");
+    css.textContent = `:is(${hosts}){position:relative;touch-action:manipulation}
+.rip{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.rip i{position:absolute;display:block;border-radius:50%;background:radial-gradient(closest-side,currentColor 65%,transparent);opacity:0;will-change:transform,opacity}`;
+    document.head.append(css);
+    document.addEventListener("pointerdown", e => {
+      const b = e.target.closest(hosts);
+      if (!b || e.button || still.matches) return;
+      const box = b.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+      const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y)) * 1.45; // soft edge still covers the far corner
+      const clip = document.createElement("span"), dot = document.createElement("i");
+      clip.className = "rip";
+      clip.setAttribute("aria-hidden", "true");
+      dot.style.cssText = `width:${reach * 2}px;height:${reach * 2}px;left:${x - reach}px;top:${y - reach}px`;
+      clip.append(dot);
+      b.append(clip);
+      const born = performance.now();
+      dot.animate({ transform: ["scale(.08)", "scale(1)"] }, { duration: Math.min(900, 520 + reach * .7), easing: "cubic-bezier(.25,.4,.3,1)", fill: "forwards" });
+      dot.animate({ opacity: [0, .17] }, { duration: 140, easing: "ease-out", fill: "forwards" });
+      let done = false;
+      const release = ev => {
+        if (done || ev.pointerId !== e.pointerId) return;
+        done = true;
+        ["pointerup", "pointercancel"].forEach(t => removeEventListener(t, release));
+        const scroll = ev.type === "pointercancel"; // the finger was scrolling, not tapping
+        dot.animate({ opacity: 0 }, { duration: scroll ? 200 : 520, delay: scroll ? 0 : Math.max(0, 260 - (performance.now() - born)), easing: "ease-in-out", fill: "forwards" }).finished.then(() => clip.remove(), () => clip.remove());
+      };
+      ["pointerup", "pointercancel"].forEach(t => addEventListener(t, release));
+    });
+    // links: same short wait before leaving the page
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a");
+      if (!a || !a.matches(hosts) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !e.detail || still.matches) return;
+      e.preventDefault();
+      after(e, () => location.href = a.href);
+    });
+  };
+  return { ripple, after, RATES, CURS, LANGS, DATA_DATE, YIELDS, pref, pickers, track() {} };
 })();
 /* Visitor + click counts (GoatCounter, no cookies). Off until GC_CODE is set. Never sends the email address. */
 (() => {
