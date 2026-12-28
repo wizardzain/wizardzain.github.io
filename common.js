@@ -72,7 +72,7 @@ const WZ = (() => {
 /* Visitor + click counts (GoatCounter, no cookies). Off until GC_CODE is set. Never sends the email address. */
 (() => {
   const GC_CODE = "wizardzain";
-  if (!GC_CODE) return;
+  if (!GC_CODE || /[?&]ref=setup-test\b/.test(location.search)) return; // test visits are not counted
   // Work out which app the visitor came from: its in-app browser first, then the referring site.
   const source = () => {
     const ua = navigator.userAgent;
