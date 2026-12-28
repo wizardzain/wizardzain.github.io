@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>WizardZain: the road to $10M</title>
-<meta name="description" content="Come along on WizardZain's road to $10M. Free findings by email, or $7/month for a weekly email with every portfolio move.">
+<meta name="description" content="Come along on WizardZain's road to $10M. Get my dividend and ETF findings, and the math behind my videos, free by email.">
 <meta property="og:title" content="WizardZain: the road to $10M">
-<meta property="og:description" content="Come along for the journey. Free, or $7/month for weekly portfolio moves.">
+<meta property="og:description" content="Get my dividend and ETF findings, and the math behind my videos, free by email.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,600;8..144,800&display=swap" rel="stylesheet">
 <style>
@@ -72,6 +72,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :is([lang=es],[lang=fr],[lang=pt],[lang=ru],[lang=de]) .value,:is([lang=es],[lang=fr],[lang=pt],[lang=ru],[lang=de]) .soon{font-size:12.5px}
 :is([lang=es],[lang=fr],[lang=pt],[lang=ru],[lang=de]) ul{font-size:13.5px}
 :is([lang=es],[lang=fr],[lang=pt],[lang=ru],[lang=de]) .btn{font-size:14px}
+[lang=he] .acts .btn{font-size:13.5px;padding:0 4px}
 
 /* hero */
 .hero{position:relative;padding-bottom:28px}
@@ -93,19 +94,23 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,155,255,.45)}80%,100%{box-shadow:0 0 0 10px rgba(91,155,255,0)}}
 
 /* cards */
-main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:12px}
+main{flex:1;display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
 .card{position:relative;overflow:hidden;border-radius:28px;padding:20px;display:flex;flex-direction:column}
-.paid{background:var(--primary-c);color:var(--on-primary-c);order:2}
-.free{background:var(--surface-1);order:1;border:1px solid var(--outline)}
+.free{color:#fff;background:radial-gradient(120% 90% at 100% 0,#3f86f5 0,transparent 60%),linear-gradient(160deg,#0b57d0,#083f9c)}
+.paid{background:var(--surface-1);border:1px solid var(--outline)}
+.free h2{margin:0;font:800 25px/1.15 "Roboto Flex",Roboto;letter-spacing:-.2px;text-wrap:balance}
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:8px;font:500 13px Roboto;background:var(--surface);color:var(--on-surface)}
-.paid .chip{background:var(--primary);color:var(--on-primary)}
-.price{font:800 38px/1 "Roboto Flex",Roboto}
+.paid .chip{background:var(--primary-c);color:var(--on-primary-c)}
+.price{font:800 30px/1 "Roboto Flex",Roboto}
 .price small{font:500 15px Roboto;opacity:.75}
 ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.35}
 li{display:flex;gap:10px;align-items:flex-start}
 li i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary)}
-.free li i{background:var(--on-surface);color:var(--surface)}
+.free li i{background:rgba(255,255,255,.2);color:#fff}
+.free ul{margin-top:12px}
+.paid .line{margin:10px 0 0;font-size:15px;line-height:1.35}
+.paid .line b{font-weight:600}
 li i svg{width:13px;height:13px}
 li b{font-weight:600}
 .value{margin:8px 0 0;font-size:13.5px;line-height:1.35;opacity:.85}
@@ -115,9 +120,28 @@ li b{font-weight:600}
 .btn{position:relative;overflow:hidden;height:48px;border-radius:99px;font:500 15px Roboto;letter-spacing:.1px;width:100%;transition:box-shadow .2s var(--ease)}
 .filled{background:var(--primary);color:var(--on-primary)}
 .filled:hover{box-shadow:var(--e1)}
-.tonal{background:var(--on-surface);color:var(--surface)}
+.white{background:#fff;color:#0842a0;font-size:16px;font-weight:700}
+.white:hover{box-shadow:var(--e1)}
+.tonal{background:var(--primary-c);color:var(--on-primary-c)}
 .acts{display:flex;gap:8px}.acts .btn:first-child{flex:1.7}.acts .btn:last-child{flex:1}
-.outline{border:1px solid currentColor;color:var(--primary)}.paid .outline{color:var(--on-primary-c);border-color:rgba(6,39,95,.4)}
+.outline{border:1px solid currentColor;color:var(--primary)}.paid .outline{border-color:var(--outline)}
+/* sample email on the free card */
+.peek{position:relative;overflow:hidden;display:block;width:100%;margin-top:14px;padding:12px 14px;border-radius:18px;background:#fff;color:#0b1c3a;text-align:start;box-shadow:0 8px 20px rgba(3,20,60,.28);transition:transform .2s var(--ease)}
+.peek:hover{transform:translateY(-2px)}
+.peek .ph{display:flex;align-items:center;gap:10px;direction:ltr;text-align:left}
+.peek .ph b{display:block;font:700 14.5px/1.25 Roboto}
+.peek .ph small{display:block;font-size:12px;line-height:1.3;color:#5f6368}
+.peek .see{display:flex;align-items:center;gap:2px;margin-top:8px;font:500 13.5px Roboto;color:var(--primary)}
+.peek .see svg{width:18px;height:18px}
+[dir=rtl] .peek .see svg{transform:scaleX(-1)}
+.bars{display:grid;gap:6px;direction:ltr;text-align:left}
+.peek .bars{margin-top:10px}
+.bar{display:grid;grid-template-columns:44px 1fr 62px;align-items:center;gap:8px;font:500 13px Roboto}
+.bar span{height:14px}
+.bar span i{display:block;height:100%;border-radius:0 4px 4px 0;background:#b9cdf0}
+.bar.on span i{background:#0b57d0}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.bar.on{font-weight:700}
 footer{padding:4px 16px 12px;text-align:center;font-size:12px;color:var(--on-var)}
 footer a{color:inherit}
 
@@ -135,86 +159,81 @@ footer a{color:inherit}
 @keyframes skoff{to{opacity:0;visibility:hidden}}
 .js .card>:not(.sk){opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .loaded .card>:not(.sk){opacity:1;transform:none}
-.loaded .free>:not(.sk){transition-delay:.08s}
+.loaded .paid>:not(.sk){transition-delay:.08s}
+.free .sk{--sk:#2f6fd8;--sk2:#5a92ea}
 
-/* phones: stack, paid first, fill the screen */
+/* phones: stack, free first, fill the screen */
 @media (max-width:640px){
+  .wide{display:none}
   main{display:flex;flex-direction:column}
-  .card{flex:1 0 auto;padding:18px 18px 10px}
-  .paid{order:1}.free{order:2}
+  .card{padding:18px}
+  .free{flex:1 0 auto}
+  .paid{flex:none;padding:14px 18px}
   .sk{padding:18px}
 }
 /* phones: fit() in the script adds f1, f2... one at a time until everything fits on one screen */
 :where(.f1) .top{height:46px}
-:where(.f1) .hero{padding-bottom:22px}
-:where(.f2) .hero h1{font-size:32px}
-:where(.f2) .tag{font-size:15.5px;margin-bottom:14px}
-:where(.f2) ul{margin-top:12px;gap:6px;font-size:14.5px}
-:where(.f2) .price{font-size:34px}
-:where(.f1) .spacer{min-height:10px}
-:where(.f1) .hero{padding-bottom:18px}
-:where(.f1) .value{margin-top:6px;font-size:13px}
-:where(.f1) .soon{margin-top:10px;padding:8px 12px;font-size:12.5px}
-:where(.f2) ul{gap:4px}
-:where(.f1) .hero{padding-bottom:14px}
-:where(.f1) .lab{margin-bottom:12px}
-:where(.f3) .lab{padding:9px 14px}
+:where(.f1) .hero{padding-bottom:16px}
+:where(.f1) .hero .sk{bottom:16px}
+:where(.f1) .tag{margin-bottom:12px;font-size:16px}
+:where(.f1) .spacer{min-height:12px}
+:where(.f2) .hero h1{font-size:31px}
+:where(.f2) .card{padding:15px 16px}
+:where(.f2) .paid{padding:11px 16px}
+:where(.f2) .free h2{font-size:23px}
+:where(.f2) main{gap:10px}
+:where(.f2) .paid .line{margin-top:6px;font-size:14px}
+:where(.f2) .paid .spacer{min-height:10px}
+:where(.f2) .paid .btn{height:42px}
+:where(.f2) .lab{padding:8px 14px;margin:10px 0 6px}
+:where(.f3) .peek .bars{display:none}
+:where(.f3) .free ul{margin-top:10px;gap:5px;font-size:14px}
+:where(.f3) .top{height:40px}
+:where(.f3) .tag{font-size:15px;margin-bottom:10px}
+:where(.f3) .hero{padding-bottom:12px}
+:where(.f3) .hero .sk{bottom:12px}
+:where(.f4) .peek{margin-top:10px;padding:10px 12px}
 :where(.f4) .lab{padding:6px 14px;border-radius:16px}
 :where(.f4) .lab b{font-size:16px}
 :where(.f4) .lab small{font-size:12px}
-:where(.f6) .lab{margin-bottom:8px;padding:4px 12px}
-:where(.f6) .lab .fl{width:28px;height:32px}
-:where(.f6) .lab .go{width:30px;height:30px;padding:4px}
-:where(.f7) .lab small{display:none}
-:where(.f1) .hero .sk{bottom:14px}
-:where(.f4) .top{height:40px}
-:where(.f4) .hero{padding-bottom:18px}
-:where(.f4) .hero h1{font-size:28px;margin-bottom:2px}
-:where(.f4) .tag{font-size:14.5px;margin-bottom:12px}
-:where(.f4) main{gap:10px;padding-bottom:6px}
-:where(.f4) .card{padding:14px 16px 6px}
-:where(.f4) .head{margin:0}
-:where(.f4) .chip{height:26px}
-:where(.f4) .price{font-size:30px}
-:where(.f4) ul{margin-top:10px;gap:5px;font-size:14px}
-:where(.f4) li i{width:18px;height:18px}
-:where(.f4) .btn{height:44px}
-:where(.f4) .spacer{min-height:8px}
-:where(.f4) footer{padding:2px 16px 6px}
-:where(.f4) .hero{padding-bottom:14px}
-:where(.f4) .tag{margin-bottom:10px}
-:where(.f4) .value{font-size:12.5px;margin-top:4px}
-:where(.f4) ul{margin-top:8px;gap:3px;font-size:13.5px}
-:where(.f4) .soon{margin-top:8px;padding:7px 10px;font-size:12px}
-:where(.f4) .hero{padding-bottom:12px}
-:where(.f4) .hero .sk{bottom:12px}
-:where(.f5) .tag{display:none}
-:where(.f5) .hero h1{margin-bottom:10px}
-:where(.f5) .top{height:36px}
-:where(.f6) .btn{height:40px}
-:where(.f6) .hero{padding-bottom:8px}
-:where(.f6) .card{padding:10px 14px 8px}
-:where(.f6) .spacer{min-height:6px}
+:where(.f4) .lab .fl{width:28px;height:32px}
+:where(.f4) .lab .go{width:30px;height:30px;padding:4px}
+:where(.f4) footer{padding:0 16px 6px}
+:where(.f5) .hero h1{font-size:27px;margin-bottom:2px}
+:where(.f5) .tag{font-size:14px;margin-bottom:8px}
+:where(.f5) .free h2{font-size:20px}
+:where(.f5) .btn{height:44px}
+:where(.f5) .paid .btn{height:38px}
+:where(.f5) .spacer,:where(.f5) .paid .spacer{min-height:8px}
+:where(.f5) .price{font-size:25px}
+:where(.f5) .chip{height:24px}
+:where(.f6) .tag{display:none}
+:where(.f6) .hero h1{margin-bottom:8px}
+:where(.f6) .lab small{display:none}
+:where(.f6) .free ul{gap:3px;font-size:13.5px}
+:where(.f6) .card{padding:12px 14px}
+:where(.f6) .paid{padding:8px 14px}
 :where(.f6) main{gap:8px}
-:where(.f6) .price{font-size:26px}
-:where(.f6) .chip{height:24px}
-:where(.f6) ul{margin-top:6px;gap:2px;font-size:13px}
-:where(.f6) .soon{margin-top:6px;padding:6px 10px;font-size:11.5px;line-height:1.3}
-:where(.f7) .value{display:none}
-:where(.f7) .hero h1{font-size:25px;margin-bottom:6px}
-:where(.f7) .top{height:34px}
-:where(.f7) ul{margin-top:4px;line-height:1.25}
-:where(.f7) .card{padding:8px 14px 6px}
-:where(.f7) .btn{height:38px}
-:where(.f7) footer{padding:0 16px 4px;font-size:11px}
+:where(.f7) .f-x{display:none}
+:where(.f7) .top{height:36px}
+:where(.f7) .paid .line{font-size:13px;line-height:1.25;margin-top:4px}
+:where(.f7) footer{font-size:11px;padding:0 16px 3px}
+:where(.f8) .free ul{display:none}
+:where(.f8) .free h2{font-size:18px}
+:where(.f8) .peek{padding:8px 12px}
+:where(.f8) .peek .see{margin-top:4px}
+:where(.f8) .spacer,:where(.f8) .paid .spacer{min-height:6px}
+:where(.f8) .lab{padding:3px 14px;margin:8px 0 4px}
 @media (min-width:641px){
   body{justify-content:center}
-  main{flex:none;min-height:400px}
+  main{flex:none}
+  .free h2{font-size:32px}
+  .paid .line{font-size:16px;margin-top:16px}
   .card{padding:28px}
 }
 
 /* Wiz Labs bar */
-.lab{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:12px 16px;border-radius:20px;color:#fff;text-decoration:none;
+.lab{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin:12px 0 10px;padding:12px 16px;border-radius:20px;color:#fff;text-decoration:none;
   background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(100deg,#0b1c3a,#0b57d0)}
 .lab .fl{flex:none;width:36px;height:40px}
 .lab circle{animation:bub 2.6s ease-in infinite}.lab circle:nth-of-type(2){animation-delay:.9s}.lab circle:nth-of-type(3){animation-delay:1.7s}
@@ -251,26 +270,50 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .db iframe{width:100%;height:150px;border:0;border-radius:12px;background:#fff}
 
 /* email preview */
-.mail{background:#fff;color:#202124;margin:8px 16px 8px;border-radius:16px;overflow:hidden;box-shadow:var(--e1)}
-.mhead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;font-size:13px;color:#5f6368}
-.av{width:36px;height:36px;border-radius:50%;background:#0b57d0;color:#fff;display:grid;place-items:center;font:800 12px "Roboto Flex",Roboto;flex:none}
-.mhead b{color:#202124;font-weight:500}
-.mbody{padding:20px 18px 22px;font:15px/1.65 Georgia,serif}
-.mbody h3{font:800 22px/1.2 "Roboto Flex",Roboto;margin:0 0 4px}
-.mbody .sub{color:#5f6368;margin:0 0 14px;font:14px Roboto}
-.mbody h4{font:500 16px Roboto;margin:18px 0 4px}
-.mbody p{margin:0 0 10px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;font-family:Roboto}
-.stats div{background:#eef4ff;border-radius:12px;padding:10px}
-.stats b{display:block;font:800 17px "Roboto Flex",Roboto}
-.stats small{color:#5f6368;font-size:12px}
-.up{color:#137333}.down{color:#c5221f}
-table{width:100%;border-collapse:collapse;font:14px Roboto;margin:6px 0}
-td,th{padding:7px 4px;border-bottom:1px solid #eee;text-align:left}
-th{color:#5f6368;font-weight:500;font-size:12px}
-td:last-child,th:last-child{text-align:right}
-.blur{filter:blur(4px);user-select:none}
-.mail .btn{margin-top:14px;font-family:Roboto}
+.mail{background:#fff;color:#1b2a44;margin:4px 16px 8px;border-radius:20px;overflow:hidden;box-shadow:var(--e1);font:15.5px/1.6 Roboto,system-ui,sans-serif;direction:ltr;text-align:left}
+.mhead{display:flex;gap:12px;align-items:center;padding:12px 16px;font-size:13px;line-height:1.4;color:#5f6368}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#5b9bff,#0b57d0);color:#fff;display:grid;place-items:center;font:800 12px "Roboto Flex",Roboto;flex:none}
+.mhead b{display:block;color:#202124;font-weight:500;font-size:14px}
+.mhead time{margin-left:auto;align-self:flex-start;white-space:nowrap}
+.cover{position:relative;overflow:hidden;padding:22px 20px 24px;color:#fff;
+  background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(135deg,#0b1c3a,#0b57d0)}
+.cover svg{position:absolute;color:#9cc2ff}
+.cover .c1{top:16px;right:18px;width:26px}.cover .c2{top:46px;right:48px;width:12px}
+.cover small{display:block;font:500 13px Roboto;color:#bcd4ff}
+.cover h3{margin:6px 0 0;padding-right:34px;font:800 26px/1.15 "Roboto Flex",Roboto;letter-spacing:-.2px;text-wrap:balance}
+.mbody{padding:20px 20px 22px}
+.mbody p{margin:0 0 12px}
+.db .mbody p,.mbody p{color:#33425c}
+.mbody h4{font:700 17px/1.3 Roboto;margin:24px 0 8px;color:#0b1c3a}
+.answer{margin:16px 0 4px;padding:16px 18px;border-radius:16px;background:#e8f0ff}
+.answer b{display:block;font:800 38px/1.05 "Roboto Flex",Roboto;letter-spacing:-.5px;color:#0842a0}
+.answer span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:#33425c}
+.mbody .bars{gap:9px;margin:4px 0 8px}
+.mbody .bar{grid-template-columns:48px 1fr 70px;font-size:14px}
+.mbody .bar span{height:20px}
+.fine{font-size:12.5px;line-height:1.45;color:#5f6368!important}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.tiles div{border-radius:14px;padding:12px 10px;background:#f1f5fd}
+.tiles b{display:block;font:800 20px/1.15 "Roboto Flex",Roboto;color:#0b1c3a}
+.tiles small{display:block;margin-top:2px;color:#5f6368;font-size:12.5px;line-height:1.35}
+.tiles .up{color:#137333}
+.tip{margin:18px 0;padding:14px 16px;border-radius:14px;background:#0b1c3a;color:#dbe7ff;font-size:14.5px;line-height:1.5}
+.tip b{color:#fff}
+.sign{display:flex;align-items:center;gap:10px;margin-top:20px;font-weight:500;color:#0b1c3a}
+.moves{display:grid;gap:8px}
+.moves div{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#f1f5fd}
+.moves b{font:700 13px Roboto;padding:5px 0;border-radius:8px;text-align:center;background:#fff;color:#0842a0}
+.moves span{font-size:14px;color:#33425c}
+.moves em{font:500 13.5px Roboto;color:#137333}.moves em.down{color:#b3261e}
+.locked{position:relative;margin-top:4px}
+.blur{filter:blur(5px);user-select:none}
+.locked svg{position:absolute;inset:0;margin:auto;width:44px;height:44px;padding:11px;border-radius:50%;background:#0b57d0;color:#fff}
+.cta{position:sticky;bottom:0;z-index:1;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--surface-1);border-top:1px solid var(--surface-2)}
+.cta .btn{font-size:16px;font-weight:700}
+.cta .note{margin-top:8px}
+.db ul{margin:0 0 16px}
+.db .soon{margin:0 0 20px}
+.db .value{margin:0 0 14px;font-size:15px;opacity:1}
 .sample{font-size:12px;color:var(--on-var);text-align:center;margin:8px 16px 20px}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.fill{transform:none}.dot{opacity:1}.name svg{display:none}.sk{display:none}.js .card>:not(.sk){opacity:1;transform:none}}
 </style>
@@ -301,38 +344,45 @@ td:last-child,th:last-child{text-align:right}
     </div>
     <div class="sk" aria-hidden="true"><span style="height:38px;width:72%"></span><span style="height:18px;width:58%"></span><span style="height:12px;width:100%;margin-top:6px"></span></div>
   </section>
+</header>
+
+<main class="wrap">
+  <section class="card free">
+    <h2 data-i18n="ft">Get my findings free, in your inbox</h2>
+    <ul>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="f1">The math behind my videos, step by step</span></li>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="f2">What I'm finding in dividends and ETFs</span></li>
+      <li class="f-x"><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="f3">No card needed, unsubscribe anytime</span></li>
+    </ul>
+    <button class="peek" type="button" data-open="m-free">
+      <span class="ph"><span class="av">WZ</span><span><small>WizardZain</small><b>How much you need for $1,000 a month in dividends</b></span></span>
+      <span class="bars" data-bars="SCHD,VYM,JEPI"></span>
+      <span class="see"><span data-i18n="see">See a sample email</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9.300 6.700 1.400-1.400 6.700 6.700-6.700 6.700-1.400-1.400 5.300-5.300z"/></svg></span>
+    </button>
+    <div class="spacer"></div>
+    <button class="btn white" data-open="j-free" type="button" data-i18n="jf_title">Get free emails</button>
+    <div class="sk" aria-hidden="true"><span style="height:26px;width:80%"></span><span style="height:14px;width:70%;margin-top:4px"></span><span style="height:14px;width:62%"></span><span style="height:90px;border-radius:18px"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span></div>
+  </section>
+
+  <section class="card paid">
+    <div class="head"><span class="chip" data-i18n="insider">Insider</span><span class="price"><span data-price>$7</span><small data-i18n="mo">/mo</small></span></div>
+    <p class="line" data-i18n="p1"><b>Weekly email</b> with every portfolio move and why</p>
+    <div class="wide">
+      <ul><li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="p2"></span></li><li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="p3"></span></li></ul>
+      <div class="soon" data-i18n="soon"></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="acts"><button class="btn tonal" data-open="j-paid" type="button" data-i18n="join">Join the journey</button><button class="btn outline" data-open="m-paid" type="button" data-i18n="preview">Preview</button></div>
+    <div class="sk" aria-hidden="true"><span style="height:24px;width:30%"></span><span style="height:14px;width:80%"></span><span class="grow"></span><span style="height:40px;border-radius:99px"></span></div>
+  </section>
+</main>
+<div class="wrap">
   <a class="lab" id="lab" href="labs/">
     <svg class="fl" viewBox="0 0 36 40" aria-hidden="true"><path d="M9 26h18l5 8a3 3 0 0 1-2.600 4.500H6.600A3 3 0 0 1 4 34z" fill="#5b9bff"/><g fill="#fff"><circle cx="14" cy="33" r="2"/><circle cx="21" cy="34" r="1.500"/><circle cx="18" cy="30" r="1.300"/></g><path d="M12 2h12M14 2v13L4 33a4 4 0 0 0 3.500 5.500h21A4 4 0 0 0 32 33L22 15V2" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span><b data-i18n="lab_go">Go to Wiz Labs</b><small data-i18n="lab_sub">Experiment with stocks and dividends</small></span>
     <svg class="go" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11h12.200l-5.600-5.600L12 4l8 8-8 8-1.400-1.400 5.600-5.600H4z"/></svg>
   </a>
-</header>
-
-<main class="wrap">
-  <section class="card paid">
-    <div class="head"><span class="chip" data-i18n="insider">Insider</span><span class="price"><span data-price>$7</span><small data-i18n="mo">/mo</small></span></div>
-    <p class="value"><span data-i18n="value">Cheaper than a coffee. Cheaper than most courses on Skool, delivered right to your inbox.</span></p>
-    <ul>
-      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="p1"><b>Weekly email</b> with every portfolio move and why</span></li>
-      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="p2"><b>My latest findings</b>, before my videos</span></li>
-      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="p3"><b>$7 locked in</b>, safe from future price increases</span></li>
-    </ul>
-    <div class="soon" data-i18n="soon"><b>Coming soon, included in your $7:</b> long-form educational content made by me on valuable financial topics.</div>
-    <div class="spacer"></div>
-    <div class="acts"><button class="btn filled" data-open="j-paid" type="button" data-i18n="join">Join the journey</button><button class="btn outline" data-open="m-paid" type="button" data-i18n="preview">Preview</button></div>
-    <div class="sk" aria-hidden="true"><span style="height:28px;width:30%"></span><span style="height:14px;width:88%;margin-top:8px"></span><span style="height:14px;width:70%"></span><span style="height:14px;width:80%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span></div>
-  </section>
-
-  <section class="card free">
-    <div class="head"><span class="chip" data-i18n="free">Free</span><span class="price">$0</span></div>
-    <ul>
-      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="f1"><b>Free email</b> with my findings and the math behind my videos</span></li>
-    </ul>
-    <div class="spacer"></div>
-    <div class="acts"><button class="btn tonal" data-open="j-free" type="button" data-i18n="getfree">Get free emails</button><button class="btn outline" data-open="m-free" type="button" data-i18n="preview">Preview</button></div>
-    <div class="sk" aria-hidden="true"><span style="height:28px;width:24%"></span><span style="height:14px;width:70%;margin-top:8px"></span><span style="height:14px;width:60%"></span><span class="grow"></span><span style="height:48px;border-radius:99px"></span></div>
-  </section>
-</main>
+</div>
 
 <footer><span data-i18n="nfa">Not financial advice</span> · <a href="https://instagram.com/wizardzain">@WizardZain</a></footer>
 
@@ -352,7 +402,13 @@ td:last-child,th:last-child{text-align:right}
   <div class="handle"></div>
   <div class="dh"><h2 id="t1" data-i18n="jp_title">Join the journey</h2><button class="x" type="button" aria-label="Close">×</button></div>
   <form class="db" id="paid">
-    <p data-i18n="jp_text">A weekly email with every portfolio move, plus my latest findings, for $7/month. Your price is locked in.</p>
+    <p class="value" data-i18n="value">Cheaper than a coffee. Cheaper than most courses on Skool, delivered right to your inbox.</p>
+    <ul>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="p1"></span></li>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="p2"></span></li>
+      <li><i><svg aria-hidden="true"><use href="#check"/></svg></i><span data-i18n="p3"></span></li>
+    </ul>
+    <div class="soon" data-i18n="soon"></div>
     <div class="field"><input id="paid-email" type="email" required placeholder=" " autocomplete="email"><label for="paid-email" data-i18n="email">Email</label></div>
     <button class="btn filled" type="submit" data-i18n="checkout">Continue to checkout</button>
     <span class="note"><span data-i18n="note">Secure checkout on Substack · Cancel anytime</span> <span data-i18n="billed" class="billed"></span></span>
@@ -373,54 +429,56 @@ td:last-child,th:last-child{text-align:right}
 <dialog id="m-free" aria-labelledby="t3">
   <div class="handle"></div>
   <div class="dh"><h2 id="t3" data-i18n="pf_title">Free email preview</h2><button class="x" type="button" aria-label="Close">×</button></div>
-  <div class="mail">
-    <div class="mhead"><span class="av">WZ</span><div><b>WizardZain</b><br>How much you need for $1,000/month in dividends</div></div>
+  <div class="mail" lang="en">
+    <div class="mhead"><span class="av">WZ</span><div><b>WizardZain</b>to you</div><time>8:00 AM</time></div>
+    <div class="cover"><svg class="c1" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg><svg class="c2" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg><small>The math, done for you</small><h3>How much you need for $1,000 a month in dividends</h3></div>
     <div class="mbody">
-      <h3>How much you need for $1,000/month in dividends</h3>
-      <p class="sub">The math, done for you.</p>
       <p>Hey, it's Zain.</p>
-      <p>The question I get most: <em>how much do I need to earn $1,000 a month without selling a single share?</em> Let's do the math.</p>
-      <h4>Step 1: turn it into a yearly number</h4>
-      <p>$1,000 a month is $12,000 a year.</p>
-      <h4>Step 2: divide by the yield</h4>
-      <p>Yield is what a fund pays per year as a % of its price. At around 3.5%, $12,000 ÷ 0.035 ≈ <b>$343,000</b>.</p>
-      <h4>Step 3: let DRIP do the heavy lifting</h4>
-      <p>You don't need it all at once. Reinvested dividends buy more shares, which pay bigger dividends…</p>
-      <p>— Zain</p>
-      <button class="btn tonal" data-swap="j-free" type="button" style="background:#0b1c3a;color:#fff">Get emails like this, free</button>
+      <p>This is the question I get most: how much do I need invested to get paid $1,000 a month, without selling a single share?</p>
+      <div class="answer"><b id="ans"></b><span id="ans-how"></span></div>
+      <h4>It depends on what you own</h4>
+      <p>Same $1,000 a month, different funds:</p>
+      <div class="bars" data-bars="VYM,HDV,SCHD,JEPI"></div>
+      <p class="fine" id="asof"></p>
+      <div class="tip"><b>Don't just pick the shortest bar.</b> JEPI pays more today because it sells options for income, so it can miss out when the market runs. SCHD pays less now, but its dividend has room to grow.</div>
+      <h4>You don't need it all today</h4>
+      <p>Here's about how long it takes to get there from zero, reinvesting every dividend:</p>
+      <div class="tiles" id="years"></div>
+      <p class="fine">Assumes an 8% average yearly return, dividends included. Real returns go up and down.</p>
+      <div class="sign"><span class="av">WZ</span>Zain</div>
     </div>
   </div>
   <p class="sample">Example of a free email. Not financial advice.</p>
+  <div class="cta"><button class="btn filled" data-swap="j-free" type="button" data-i18n="jf_title">Get free emails</button><span class="note" data-i18n="f3">No card needed, unsubscribe anytime</span></div>
 </dialog>
 
 <!-- PREVIEW: PAID -->
 <dialog id="m-paid" aria-labelledby="t4">
   <div class="handle"></div>
   <div class="dh"><h2 id="t4" data-i18n="pp_title">Weekly email preview</h2><button class="x" type="button" aria-label="Close">×</button></div>
-  <div class="mail">
-    <div class="mhead"><span class="av">WZ</span><div><b>WizardZain</b><br>🔒 Week 12 on the road to $10M</div></div>
+  <div class="mail" lang="en">
+    <div class="mhead"><span class="av">WZ</span><div><b>WizardZain</b>to Insiders</div><time>Sunday</time></div>
+    <div class="cover"><svg class="c1" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg><svg class="c2" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg><small>Insider weekly</small><h3>Week 12 on the road to $10M</h3></div>
     <div class="mbody">
-      <h3>Week 12 on the road to $10M</h3>
-      <p class="sub">Every move I made this week, and why.</p>
-      <div class="stats">
+      <p>Every move I made this week, and why.</p>
+      <div class="tiles">
         <div><b class="up">+1.4%</b><small>This week</small></div>
         <div><b>3</b><small>Moves made</small></div>
         <div><b>1</b><small>New finding</small></div>
       </div>
-      <h4>What I bought</h4>
-      <table>
-        <tr><th>Ticker</th><th>Action</th><th>Why</th></tr>
-        <tr><td>SCHD</td><td>Bought 120</td><td>DRIP + cash</td></tr>
-        <tr><td>VOO</td><td>Bought 15</td><td>Dip day</td></tr>
-        <tr><td>NVDA</td><td class="down">Trimmed</td><td>Took profit</td></tr>
-      </table>
+      <h4>What I bought and sold</h4>
+      <div class="moves">
+        <div><b>SCHD</b><span>Dividends plus new cash</span><em>Bought 120</em></div>
+        <div><b>VOO</b><span>Added on a red day</span><em>Bought 15</em></div>
+        <div><b>NVDA</b><span>Took some profit</span><em class="down">Trimmed</em></div>
+      </div>
       <h4>This week's finding</h4>
-      <p>The one setting I changed that will add an extra few hundred shares a year without putting in another dollar…</p>
-      <p class="blur">Here is exactly how it works and the numbers behind it, step by step, so you can copy it in your own brokerage account this weekend.</p>
-      <button class="btn filled" data-swap="j-paid" type="button" style="background:#0b57d0;color:#fff">Unlock for $7/month</button>
+      <p>One setting I changed that gets me more shares every year without adding another dollar…</p>
+      <div class="locked"><p class="blur" aria-hidden="true">Here is how it works and the numbers behind it, step by step, so you can check it against your own brokerage account this weekend.</p><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg></div>
     </div>
   </div>
   <p class="sample">Example layout. Numbers and trades shown are illustrative. Not financial advice.</p>
+  <div class="cta"><button class="btn filled" data-swap="j-paid" type="button" data-i18n="join">Join the journey</button><span class="note" data-i18n="note">Secure checkout on Substack · Cancel anytime</span></div>
 </dialog>
 
 <script src="common.js?v=1"></script>
@@ -436,7 +494,7 @@ td:last-child,th:last-child{text-align:right}
 
   // ripple on every button
   document.addEventListener("pointerdown", e => {
-    const b = e.target.closest(".btn,.x,.lab");
+    const b = e.target.closest(".btn,.x,.lab,.peek");
     if (!b) return;
     const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
     const el = document.createElement("span");
@@ -445,6 +503,9 @@ td:last-child,th:last-child{text-align:right}
     b.appendChild(el);
     el.addEventListener("animationend", () => el.remove());
   });
+
+  // load the sign-up form quietly in the background so its popup opens at once
+  addEventListener("load", () => setTimeout(() => { const f = $("#j-free iframe"); if (!f.src) f.src = f.dataset.src; }, 1500));
 
   // dialogs
   const open = id => {
@@ -463,18 +524,19 @@ td:last-child,th:last-child{text-align:right}
   // ---------- language & currency ----------
   const { RATES, pref } = WZ, USD_PRICE = 7;
   const T = {
-en:{h1:"Road to <span>$10M</span>",tag:"Come along for the journey.",value:"Cheaper than a coffee. Cheaper than most courses on Skool, delivered right to your inbox.",p1:"<b>Weekly email</b> with every portfolio move and why",p2:"<b>My latest findings</b>, before my videos",p3:"<b>{price} locked in</b>, safe from future price increases",soon:"<b>Coming soon, included in your {price}:</b> long-form educational content made by me on valuable financial topics.",join:"Join the journey",preview:"Preview",getfree:"Get free emails",insider:"Insider",free:"Free",mo:"/mo",f1:"<b>Free email</b> with my findings and the math behind my videos",nfa:"Not financial advice",jp_title:"Join the journey",jp_text:"A weekly email with every portfolio move, plus my latest findings, for {price}/month. Your price is locked in.",email:"Email",checkout:"Continue to checkout",note:"Secure checkout on Substack · Cancel anytime",jf_title:"Get free emails",jf_text:"My findings and the math behind my videos. Unsubscribe anytime.",pf_title:"Free email preview",pp_title:"Weekly email preview",billed:"Billed as $7 USD.",lang:"Language",cur:"Currency",done:"Done",settings:"Language and currency"},
-es:{h1:"Camino a los <span>$10M</span>",tag:"Acompáñame en el viaje.",value:"Más barato que un café y que la mayoría de cursos en Skool, directo a tu email.",p1:"<b>Email semanal</b>: cada movimiento de mi portafolio y por qué",p2:"<b>Mis últimos hallazgos</b>, antes que en mis videos",p3:"<b>{price} garantizados</b>, sin subidas futuras",soon:"<b>Próximamente, incluido:</b> contenido educativo extenso hecho por mí sobre finanzas.",join:"Únete al viaje",preview:"Vista previa",getfree:"Emails gratis",insider:"Insider",free:"Gratis",mo:"/mes",f1:"<b>Email gratis</b> con mis hallazgos y las cuentas de mis videos",nfa:"No es asesoría financiera",jp_title:"Únete al viaje",jp_text:"Un email semanal con cada movimiento de mi portafolio, más mis últimos hallazgos, por {price}/mes. Tu precio queda garantizado.",email:"Email",checkout:"Continuar al pago",note:"Pago seguro en Substack · Cancela cuando quieras",jf_title:"Recibir emails gratis",jf_text:"Mis hallazgos y las cuentas detrás de mis videos. Date de baja cuando quieras.",pf_title:"Vista previa del email gratis",pp_title:"Vista previa del email semanal",billed:"Se cobra en USD: $7.",lang:"Idioma",cur:"Moneda",done:"Listo",settings:"Idioma y moneda"},
-zh:{h1:"通往 <span>$10M</span> 之路",tag:"和我一起踏上旅程。",value:"比一杯咖啡还便宜。比 Skool 上大多数课程都便宜，直接送到你的邮箱。",p1:"<b>每周邮件</b>：我每一笔持仓变动及原因",p2:"<b>我的最新发现</b>，比视频更早",p3:"<b>锁定 {price}</b>，不受未来涨价影响",soon:"<b>即将推出，已包含在 {price} 内：</b>由我亲自制作的深度理财教育内容。",join:"加入旅程",preview:"预览",getfree:"免费订阅",insider:"Insider",free:"免费",mo:"/月",f1:"<b>免费邮件</b>：我的发现和视频背后的计算",nfa:"不构成投资建议",jp_title:"加入旅程",jp_text:"每周一封邮件，包含我每一笔持仓变动和最新发现，每月 {price}。价格永久锁定。",email:"邮箱",checkout:"前往付款",note:"通过 Substack 安全付款 · 随时取消",jf_title:"免费订阅邮件",jf_text:"我的发现和视频背后的计算。可随时退订。",pf_title:"免费邮件预览",pp_title:"每周邮件预览",billed:"以美元计费：$7。",lang:"语言",cur:"货币",done:"完成",settings:"语言和货币"},
-hi:{h1:"<span>$10M</span> की ओर सफ़र",tag:"इस सफ़र में मेरे साथ चलिए।",value:"एक कॉफ़ी से भी सस्ता। Skool के ज़्यादातर कोर्स से सस्ता, सीधे आपके इनबॉक्स में।",p1:"<b>साप्ताहिक ईमेल</b>: मेरे पोर्टफ़ोलियो का हर बदलाव और उसकी वजह",p2:"<b>मेरी नई खोजें</b>, मेरे वीडियो से पहले",p3:"<b>{price} लॉक</b>, आगे की कीमत बढ़ोतरी से सुरक्षित",soon:"<b>जल्द आ रहा है, आपके {price} में शामिल:</b> अहम वित्तीय विषयों पर मेरा बनाया विस्तृत शैक्षिक कंटेंट।",join:"सफ़र में जुड़ें",preview:"झलक",getfree:"मुफ़्त ईमेल",insider:"Insider",free:"मुफ़्त",mo:"/माह",f1:"<b>मुफ़्त ईमेल</b>: मेरी खोजें और मेरे वीडियो के पीछे का हिसाब",nfa:"यह वित्तीय सलाह नहीं है",jp_title:"सफ़र में जुड़ें",jp_text:"हर हफ़्ते एक ईमेल, जिसमें मेरे पोर्टफ़ोलियो का हर बदलाव और मेरी नई खोजें, {price}/माह में। आपकी कीमत लॉक रहेगी।",email:"ईमेल",checkout:"पेमेंट पर जाएं",note:"Substack पर सुरक्षित पेमेंट · कभी भी रद्द करें",jf_title:"मुफ़्त ईमेल पाएं",jf_text:"मेरी खोजें और मेरे वीडियो के पीछे का हिसाब। कभी भी अनसब्सक्राइब करें।",pf_title:"मुफ़्त ईमेल की झलक",pp_title:"साप्ताहिक ईमेल की झलक",billed:"USD में बिलिंग: $7.",lang:"भाषा",cur:"मुद्रा",done:"हो गया",settings:"भाषा और मुद्रा"},
-ar:{h1:"الطريق إلى <span>$10M</span>",tag:"انضم إليّ في الرحلة.",value:"أرخص من فنجان قهوة. أرخص من معظم الدورات على Skool، ويصلك مباشرة إلى بريدك.",p1:"<b>رسالة أسبوعية</b> بكل تحرّك في محفظتي وسببه",p2:"<b>أحدث اكتشافاتي</b>، قبل فيديوهاتي",p3:"<b>سعر {price} ثابت</b>، محمي من أي زيادات مستقبلية",soon:"<b>قريبًا، ضمن اشتراكك بـ {price}:</b> محتوى تعليمي مطوّل أعدّه بنفسي حول مواضيع مالية قيّمة.",join:"انضم إلى الرحلة",preview:"معاينة",getfree:"رسائل مجانية",insider:"Insider",free:"مجاني",mo:"/شهريًا",f1:"<b>رسالة مجانية</b> باكتشافاتي والحسابات وراء فيديوهاتي",nfa:"ليست نصيحة مالية",jp_title:"انضم إلى الرحلة",jp_text:"رسالة أسبوعية بكل تحرّك في محفظتي وأحدث اكتشافاتي مقابل {price} شهريًا. سعرك ثابت.",email:"البريد الإلكتروني",checkout:"المتابعة إلى الدفع",note:"دفع آمن عبر Substack · إلغاء في أي وقت",jf_title:"رسائل مجانية",jf_text:"اكتشافاتي والحسابات وراء فيديوهاتي. يمكنك إلغاء الاشتراك في أي وقت.",pf_title:"معاينة الرسالة المجانية",pp_title:"معاينة الرسالة الأسبوعية",billed:"يُحتسب بالدولار: 7 $.",lang:"اللغة",cur:"العملة",done:"تم",settings:"اللغة والعملة"},
-fr:{h1:"En route vers <span>$10M</span>",tag:"Rejoignez l'aventure.",value:"Moins cher qu'un café et que la plupart des formations Skool, direct dans votre boîte mail.",p1:"<b>E-mail hebdo</b> avec chaque mouvement de mon portefeuille, et pourquoi",p2:"<b>Mes dernières découvertes</b>, avant mes vidéos",p3:"<b>{price} bloqués</b>, à l'abri des futures hausses de prix",soon:"<b>Bientôt, inclus :</b> du contenu éducatif approfondi, créé par moi, sur la finance.",join:"Rejoindre l'aventure",preview:"Aperçu",getfree:"E-mails gratuits",insider:"Insider",free:"Gratuit",mo:"/mois",f1:"<b>E-mail gratuit</b> avec mes découvertes et les calculs derrière mes vidéos",nfa:"Ceci n'est pas un conseil financier",jp_title:"Rejoindre l'aventure",jp_text:"Un e-mail chaque semaine avec chaque mouvement de mon portefeuille, plus mes dernières découvertes, pour {price}/mois. Votre prix est bloqué.",email:"E-mail",checkout:"Continuer vers le paiement",note:"Paiement sécurisé sur Substack · Résiliable à tout moment",jf_title:"Recevoir les e-mails gratuits",jf_text:"Mes découvertes et les calculs derrière mes vidéos. Désinscription à tout moment.",pf_title:"Aperçu de l'e-mail gratuit",pp_title:"Aperçu de l'e-mail hebdo",billed:"Facturé 7 $ US.",lang:"Langue",cur:"Devise",done:"OK",settings:"Langue et devise"},
-pt:{h1:"Rumo aos <span>$10M</span>",tag:"Venha comigo nessa jornada.",value:"Mais barato que um café e que a maioria dos cursos no Skool, direto no seu e-mail.",p1:"<b>E-mail semanal</b>: cada movimento da carteira e o porquê",p2:"<b>Minhas últimas descobertas</b>, antes dos meus vídeos",p3:"<b>{price} garantidos</b>, sem aumentos futuros",soon:"<b>Em breve, incluído:</b> conteúdo educativo aprofundado feito por mim sobre finanças.",join:"Entrar na jornada",preview:"Prévia",getfree:"E-mails grátis",insider:"Insider",free:"Grátis",mo:"/mês",f1:"<b>E-mail grátis</b> com descobertas e as contas dos meus vídeos",nfa:"Não é recomendação financeira",jp_title:"Entrar na jornada",jp_text:"Um e-mail semanal com cada movimento da minha carteira, mais minhas últimas descobertas, por {price}/mês. Seu preço fica garantido.",email:"E-mail",checkout:"Continuar para o pagamento",note:"Pagamento seguro no Substack · Cancele quando quiser",jf_title:"Receber e-mails grátis",jf_text:"Minhas descobertas e as contas por trás dos meus vídeos. Cancele quando quiser.",pf_title:"Prévia do e-mail grátis",pp_title:"Prévia do e-mail semanal",billed:"Cobrado em USD: US$ 7.",lang:"Idioma",cur:"Moeda",done:"Pronto",settings:"Idioma e moeda"},
-ru:{h1:"Путь к <span>$10M</span>",tag:"Присоединяйтесь к путешествию.",value:"Дешевле кофе и большинства курсов на Skool — прямо на почту.",p1:"<b>Письмо каждую неделю</b>: все сделки и причины",p2:"<b>Мои последние находки</b> — раньше, чем в видео",p3:"<b>{price} навсегда</b> — без повышения цены",soon:"<b>Скоро, уже включено:</b> подробные обучающие материалы от меня о финансах.",join:"Присоединиться",preview:"Пример",getfree:"Бесплатно",insider:"Insider",free:"Бесплатно",mo:"/мес",f1:"<b>Бесплатное письмо</b> с находками и расчётами из видео",nfa:"Не является финансовой рекомендацией",jp_title:"Присоединяйтесь к путешествию",jp_text:"Еженедельное письмо со всеми движениями моего портфеля и моими последними находками за {price}/мес. Ваша цена закреплена.",email:"Email",checkout:"Перейти к оплате",note:"Безопасная оплата через Substack · Отмена в любой момент",jf_title:"Бесплатные письма",jf_text:"Мои находки и расчёты из моих видео. Отписаться можно в любой момент.",pf_title:"Пример бесплатного письма",pp_title:"Пример еженедельного письма",billed:"Оплата в USD: $7.",lang:"Язык",cur:"Валюта",done:"Готово",settings:"Язык и валюта"},
-ja:{h1:"<span>$10M</span>への道",tag:"この旅に一緒に行こう。",value:"コーヒー1杯より安い。Skoolのほとんどの講座より安く、あなたの受信箱に直接届きます。",p1:"<b>毎週のメール</b>：ポートフォリオの全売買とその理由",p2:"<b>最新の発見</b>を動画より先に",p3:"<b>{price}で固定</b>、今後の値上げなし",soon:"<b>近日公開・{price}に含まれます：</b>私が作る、役立つお金のテーマの本格的な学習コンテンツ。",join:"旅に参加する",preview:"プレビュー",getfree:"無料メール",insider:"Insider",free:"無料",mo:"/月",f1:"<b>無料メール</b>：私の発見と動画の裏にある計算",nfa:"投資助言ではありません",jp_title:"旅に参加する",jp_text:"ポートフォリオの全売買と最新の発見を毎週メールでお届け。月額{price}。価格はずっと固定です。",email:"メールアドレス",checkout:"お支払いへ進む",note:"Substackで安全に決済 · いつでも解約可能",jf_title:"無料メールを受け取る",jf_text:"私の発見と動画の裏にある計算。いつでも配信停止できます。",pf_title:"無料メールのプレビュー",pp_title:"週刊メールのプレビュー",billed:"米ドルで請求：$7。",lang:"言語",cur:"通貨",done:"完了",settings:"言語と通貨"},
-de:{h1:"Der Weg zu <span>$10M</span>",tag:"Komm mit auf die Reise.",value:"Günstiger als ein Kaffee und die meisten Skool-Kurse – direkt in dein Postfach.",p1:"<b>Wöchentliche E-Mail</b>: jede Depotbewegung und warum",p2:"<b>Meine neuesten Erkenntnisse</b>, noch vor meinen Videos",p3:"<b>{price} garantiert</b>, ohne künftige Preiserhöhung",soon:"<b>Bald inklusive:</b> ausführliche Lerninhalte von mir zu Finanzthemen.",join:"Jetzt mitreisen",preview:"Vorschau",getfree:"Gratis-E-Mails",insider:"Insider",free:"Gratis",mo:"/Monat",f1:"<b>Gratis-E-Mail</b> mit Erkenntnissen und der Mathe hinter meinen Videos",nfa:"Keine Finanzberatung",jp_title:"Komm mit auf die Reise",jp_text:"Eine wöchentliche E-Mail mit jeder Depotbewegung plus meinen neuesten Erkenntnissen für {price}/Monat. Dein Preis bleibt garantiert.",email:"E-Mail",checkout:"Weiter zur Zahlung",note:"Sichere Zahlung über Substack · Jederzeit kündbar",jf_title:"Gratis-E-Mails erhalten",jf_text:"Meine Erkenntnisse und die Mathematik hinter meinen Videos. Jederzeit abbestellbar.",pf_title:"Vorschau: Gratis-E-Mail",pp_title:"Vorschau: Wöchentliche E-Mail",billed:"Abrechnung in USD: 7 $.",lang:"Sprache",cur:"Währung",done:"Fertig",settings:"Sprache und Währung"},
-he:{h1:"הדרך ל-<span>$10M</span>",tag:"בואו איתי למסע.",value:"זול יותר מכוס קפה. זול יותר מרוב הקורסים ב-Skool, ישירות לתיבת המייל.",p1:"<b>מייל שבועי</b> עם כל מהלך בתיק שלי והסיבה לו",p2:"<b>הממצאים האחרונים שלי</b>, לפני הסרטונים",p3:"<b>{price} מובטחים</b>, ללא העלאות מחיר בעתיד",soon:"<b>בקרוב, כלול ב-{price} שלכם:</b> תוכן לימודי מעמיק שאני יוצר בנושאים פיננסיים חשובים.",join:"הצטרפו למסע",preview:"תצוגה מקדימה",getfree:"מיילים בחינם",insider:"Insider",free:"חינם",mo:"/חודש",f1:"<b>מייל חינם</b> עם הממצאים שלי והחישובים מאחורי הסרטונים",nfa:"אין לראות בכך ייעוץ פיננסי",jp_title:"הצטרפו למסע",jp_text:"מייל שבועי עם כל מהלך בתיק שלי והממצאים האחרונים שלי, ב-{price} לחודש. המחיר שלכם מובטח.",email:"אימייל",checkout:"המשך לתשלום",note:"תשלום מאובטח ב-Substack · ביטול בכל עת",jf_title:"קבלת מיילים בחינם",jf_text:"הממצאים שלי והחישובים מאחורי הסרטונים. אפשר לבטל את ההרשמה בכל עת.",pf_title:"תצוגה מקדימה: מייל חינם",pp_title:"תצוגה מקדימה: מייל שבועי",billed:"החיוב בדולרים: $7.",lang:"שפה",cur:"מטבע",done:"סיום",settings:"שפה ומטבע"}
-  };  const LAB = {
+en:{h1:"Road to <span>$10M</span>",tag:"Come along for the journey.",value:"Cheaper than a coffee. Cheaper than most courses on Skool, delivered right to your inbox.",p1:"<b>Weekly email</b> with every portfolio move and why",p2:"<b>My latest findings</b>, before my videos",p3:"<b>{price} locked in</b>, safe from future price increases",soon:"<b>Coming soon, included in your {price}:</b> long-form educational content made by me on valuable financial topics.",join:"Join the journey",preview:"Preview",insider:"Insider",mo:"/mo",nfa:"Not financial advice",jp_title:"Join the journey",email:"Email",checkout:"Continue to checkout",note:"Secure checkout on Substack · Cancel anytime",jf_title:"Get free emails",jf_text:"My findings and the math behind my videos. Unsubscribe anytime.",pf_title:"Free email preview",pp_title:"Weekly email preview",billed:"Billed as $7 USD.",lang:"Language",cur:"Currency",done:"Done",settings:"Language and currency"},
+es:{h1:"Camino a los <span>$10M</span>",tag:"Acompáñame en el viaje.",value:"Más barato que un café y que la mayoría de cursos en Skool, directo a tu email.",p1:"<b>Email semanal</b>: cada movimiento de mi portafolio y por qué",p2:"<b>Mis últimos hallazgos</b>, antes que en mis videos",p3:"<b>{price} garantizados</b>, sin subidas futuras",soon:"<b>Próximamente, incluido:</b> contenido educativo extenso hecho por mí sobre finanzas.",join:"Únete al viaje",preview:"Vista previa",insider:"Insider",mo:"/mes",nfa:"No es asesoría financiera",jp_title:"Únete al viaje",email:"Email",checkout:"Continuar al pago",note:"Pago seguro en Substack · Cancela cuando quieras",jf_title:"Recibir emails gratis",jf_text:"Mis hallazgos y las cuentas detrás de mis videos. Date de baja cuando quieras.",pf_title:"Vista previa del email gratis",pp_title:"Vista previa del email semanal",billed:"Se cobra en USD: $7.",lang:"Idioma",cur:"Moneda",done:"Listo",settings:"Idioma y moneda"},
+zh:{h1:"通往 <span>$10M</span> 之路",tag:"和我一起踏上旅程。",value:"比一杯咖啡还便宜。比 Skool 上大多数课程都便宜，直接送到你的邮箱。",p1:"<b>每周邮件</b>：我每一笔持仓变动及原因",p2:"<b>我的最新发现</b>，比视频更早",p3:"<b>锁定 {price}</b>，不受未来涨价影响",soon:"<b>即将推出，已包含在 {price} 内：</b>由我亲自制作的深度理财教育内容。",join:"加入旅程",preview:"预览",insider:"Insider",mo:"/月",nfa:"不构成投资建议",jp_title:"加入旅程",email:"邮箱",checkout:"前往付款",note:"通过 Substack 安全付款 · 随时取消",jf_title:"免费订阅邮件",jf_text:"我的发现和视频背后的计算。可随时退订。",pf_title:"免费邮件预览",pp_title:"每周邮件预览",billed:"以美元计费：$7。",lang:"语言",cur:"货币",done:"完成",settings:"语言和货币"},
+hi:{h1:"<span>$10M</span> की ओर सफ़र",tag:"इस सफ़र में मेरे साथ चलिए।",value:"एक कॉफ़ी से भी सस्ता। Skool के ज़्यादातर कोर्स से सस्ता, सीधे आपके इनबॉक्स में।",p1:"<b>साप्ताहिक ईमेल</b>: मेरे पोर्टफ़ोलियो का हर बदलाव और उसकी वजह",p2:"<b>मेरी नई खोजें</b>, मेरे वीडियो से पहले",p3:"<b>{price} लॉक</b>, आगे की कीमत बढ़ोतरी से सुरक्षित",soon:"<b>जल्द आ रहा है, आपके {price} में शामिल:</b> अहम वित्तीय विषयों पर मेरा बनाया विस्तृत शैक्षिक कंटेंट।",join:"सफ़र में जुड़ें",preview:"झलक",insider:"Insider",mo:"/माह",nfa:"यह वित्तीय सलाह नहीं है",jp_title:"सफ़र में जुड़ें",email:"ईमेल",checkout:"पेमेंट पर जाएं",note:"Substack पर सुरक्षित पेमेंट · कभी भी रद्द करें",jf_title:"मुफ़्त ईमेल पाएं",jf_text:"मेरी खोजें और मेरे वीडियो के पीछे का हिसाब। कभी भी अनसब्सक्राइब करें।",pf_title:"मुफ़्त ईमेल की झलक",pp_title:"साप्ताहिक ईमेल की झलक",billed:"USD में बिलिंग: $7.",lang:"भाषा",cur:"मुद्रा",done:"हो गया",settings:"भाषा और मुद्रा"},
+ar:{h1:"الطريق إلى <span>$10M</span>",tag:"انضم إليّ في الرحلة.",value:"أرخص من فنجان قهوة. أرخص من معظم الدورات على Skool، ويصلك مباشرة إلى بريدك.",p1:"<b>رسالة أسبوعية</b> بكل تحرّك في محفظتي وسببه",p2:"<b>أحدث اكتشافاتي</b>، قبل فيديوهاتي",p3:"<b>سعر {price} ثابت</b>، محمي من أي زيادات مستقبلية",soon:"<b>قريبًا، ضمن اشتراكك بـ {price}:</b> محتوى تعليمي مطوّل أعدّه بنفسي حول مواضيع مالية قيّمة.",join:"انضم إلى الرحلة",preview:"معاينة",insider:"Insider",mo:"/شهريًا",nfa:"ليست نصيحة مالية",jp_title:"انضم إلى الرحلة",email:"البريد الإلكتروني",checkout:"المتابعة إلى الدفع",note:"دفع آمن عبر Substack · إلغاء في أي وقت",jf_title:"رسائل مجانية",jf_text:"اكتشافاتي والحسابات وراء فيديوهاتي. يمكنك إلغاء الاشتراك في أي وقت.",pf_title:"معاينة الرسالة المجانية",pp_title:"معاينة الرسالة الأسبوعية",billed:"يُحتسب بالدولار: 7 $.",lang:"اللغة",cur:"العملة",done:"تم",settings:"اللغة والعملة"},
+fr:{h1:"En route vers <span>$10M</span>",tag:"Rejoignez l'aventure.",value:"Moins cher qu'un café et que la plupart des formations Skool, direct dans votre boîte mail.",p1:"<b>E-mail hebdo</b> avec chaque mouvement de mon portefeuille, et pourquoi",p2:"<b>Mes dernières découvertes</b>, avant mes vidéos",p3:"<b>{price} bloqués</b>, à l'abri des futures hausses de prix",soon:"<b>Bientôt, inclus :</b> du contenu éducatif approfondi, créé par moi, sur la finance.",join:"Rejoindre l'aventure",preview:"Aperçu",insider:"Insider",mo:"/mois",nfa:"Ceci n'est pas un conseil financier",jp_title:"Rejoindre l'aventure",email:"E-mail",checkout:"Continuer vers le paiement",note:"Paiement sécurisé sur Substack · Résiliable à tout moment",jf_title:"Recevoir les e-mails gratuits",jf_text:"Mes découvertes et les calculs derrière mes vidéos. Désinscription à tout moment.",pf_title:"Aperçu de l'e-mail gratuit",pp_title:"Aperçu de l'e-mail hebdo",billed:"Facturé 7 $ US.",lang:"Langue",cur:"Devise",done:"OK",settings:"Langue et devise"},
+pt:{h1:"Rumo aos <span>$10M</span>",tag:"Venha comigo nessa jornada.",value:"Mais barato que um café e que a maioria dos cursos no Skool, direto no seu e-mail.",p1:"<b>E-mail semanal</b>: cada movimento da carteira e o porquê",p2:"<b>Minhas últimas descobertas</b>, antes dos meus vídeos",p3:"<b>{price} garantidos</b>, sem aumentos futuros",soon:"<b>Em breve, incluído:</b> conteúdo educativo aprofundado feito por mim sobre finanças.",join:"Entrar na jornada",preview:"Prévia",insider:"Insider",mo:"/mês",nfa:"Não é recomendação financeira",jp_title:"Entrar na jornada",email:"E-mail",checkout:"Continuar para o pagamento",note:"Pagamento seguro no Substack · Cancele quando quiser",jf_title:"Receber e-mails grátis",jf_text:"Minhas descobertas e as contas por trás dos meus vídeos. Cancele quando quiser.",pf_title:"Prévia do e-mail grátis",pp_title:"Prévia do e-mail semanal",billed:"Cobrado em USD: US$ 7.",lang:"Idioma",cur:"Moeda",done:"Pronto",settings:"Idioma e moeda"},
+ru:{h1:"Путь к <span>$10M</span>",tag:"Присоединяйтесь к путешествию.",value:"Дешевле кофе и большинства курсов на Skool — прямо на почту.",p1:"<b>Письмо каждую неделю</b>: все сделки и причины",p2:"<b>Мои последние находки</b> — раньше, чем в видео",p3:"<b>{price} навсегда</b> — без повышения цены",soon:"<b>Скоро, уже включено:</b> подробные обучающие материалы от меня о финансах.",join:"Присоединиться",preview:"Пример",insider:"Insider",mo:"/мес",nfa:"Не является финансовой рекомендацией",jp_title:"Присоединяйтесь к путешествию",email:"Email",checkout:"Перейти к оплате",note:"Безопасная оплата через Substack · Отмена в любой момент",jf_title:"Бесплатные письма",jf_text:"Мои находки и расчёты из моих видео. Отписаться можно в любой момент.",pf_title:"Пример бесплатного письма",pp_title:"Пример еженедельного письма",billed:"Оплата в USD: $7.",lang:"Язык",cur:"Валюта",done:"Готово",settings:"Язык и валюта"},
+ja:{h1:"<span>$10M</span>への道",tag:"この旅に一緒に行こう。",value:"コーヒー1杯より安い。Skoolのほとんどの講座より安く、あなたの受信箱に直接届きます。",p1:"<b>毎週のメール</b>：ポートフォリオの全売買とその理由",p2:"<b>最新の発見</b>を動画より先に",p3:"<b>{price}で固定</b>、今後の値上げなし",soon:"<b>近日公開・{price}に含まれます：</b>私が作る、役立つお金のテーマの本格的な学習コンテンツ。",join:"旅に参加する",preview:"プレビュー",insider:"Insider",mo:"/月",nfa:"投資助言ではありません",jp_title:"旅に参加する",email:"メールアドレス",checkout:"お支払いへ進む",note:"Substackで安全に決済 · いつでも解約可能",jf_title:"無料メールを受け取る",jf_text:"私の発見と動画の裏にある計算。いつでも配信停止できます。",pf_title:"無料メールのプレビュー",pp_title:"週刊メールのプレビュー",billed:"米ドルで請求：$7。",lang:"言語",cur:"通貨",done:"完了",settings:"言語と通貨"},
+de:{h1:"Der Weg zu <span>$10M</span>",tag:"Komm mit auf die Reise.",value:"Günstiger als ein Kaffee und die meisten Skool-Kurse – direkt in dein Postfach.",p1:"<b>Wöchentliche E-Mail</b>: jede Depotbewegung und warum",p2:"<b>Meine neuesten Erkenntnisse</b>, noch vor meinen Videos",p3:"<b>{price} garantiert</b>, ohne künftige Preiserhöhung",soon:"<b>Bald inklusive:</b> ausführliche Lerninhalte von mir zu Finanzthemen.",join:"Jetzt mitreisen",preview:"Vorschau",insider:"Insider",mo:"/Monat",nfa:"Keine Finanzberatung",jp_title:"Komm mit auf die Reise",email:"E-Mail",checkout:"Weiter zur Zahlung",note:"Sichere Zahlung über Substack · Jederzeit kündbar",jf_title:"Gratis-E-Mails erhalten",jf_text:"Meine Erkenntnisse und die Mathematik hinter meinen Videos. Jederzeit abbestellbar.",pf_title:"Vorschau: Gratis-E-Mail",pp_title:"Vorschau: Wöchentliche E-Mail",billed:"Abrechnung in USD: 7 $.",lang:"Sprache",cur:"Währung",done:"Fertig",settings:"Sprache und Währung"},
+he:{h1:"הדרך ל-<span>$10M</span>",tag:"בואו איתי למסע.",value:"זול יותר מכוס קפה. זול יותר מרוב הקורסים ב-Skool, ישירות לתיבת המייל.",p1:"<b>מייל שבועי</b> עם כל מהלך בתיק שלי והסיבה לו",p2:"<b>הממצאים האחרונים שלי</b>, לפני הסרטונים",p3:"<b>{price} מובטחים</b>, ללא העלאות מחיר בעתיד",soon:"<b>בקרוב, כלול ב-{price} שלכם:</b> תוכן לימודי מעמיק שאני יוצר בנושאים פיננסיים חשובים.",join:"הצטרפו למסע",preview:"תצוגה מקדימה",insider:"Insider",mo:"/חודש",nfa:"אין לראות בכך ייעוץ פיננסי",jp_title:"הצטרפו למסע",email:"אימייל",checkout:"המשך לתשלום",note:"תשלום מאובטח ב-Substack · ביטול בכל עת",jf_title:"קבלת מיילים בחינם",jf_text:"הממצאים שלי והחישובים מאחורי הסרטונים. אפשר לבטל את ההרשמה בכל עת.",pf_title:"תצוגה מקדימה: מייל חינם",pp_title:"תצוגה מקדימה: מייל שבועי",billed:"החיוב בדולרים: $7.",lang:"שפה",cur:"מטבע",done:"סיום",settings:"שפה ומטבע"}
+  };
+  const LAB = {
 en:["Go to Wiz Labs","Experiment with stocks and dividends"],
 es:["Ir a Wiz Labs","Experimenta con acciones y dividendos"],
 zh:["前往 Wiz Labs","用股票和股息做实验"],
@@ -488,6 +550,36 @@ de:["Zu den Wiz Labs","Experimentiere mit Aktien und Dividenden"],
 he:["מעבר ל-Wiz Labs","התנסו במניות ובדיבידנדים"]
   };
   for (const l in LAB) [T[l].lab_go, T[l].lab_sub] = LAB[l];
+  // free card: headline, three points, sample link
+  const FREE = {
+en:["Get my findings free, in your inbox", "The math behind my videos, step by step", "What I'm finding in dividends and ETFs", "No card needed, unsubscribe anytime", "See a sample email"],
+es:["Recibe mis hallazgos gratis en tu email", "Las cuentas de mis videos, paso a paso", "Lo que voy descubriendo en dividendos y ETF", "Sin tarjeta, date de baja cuando quieras", "Ver un email de ejemplo"],
+zh:["免费把我的发现送到你的邮箱", "视频背后的计算，一步一步讲清楚", "我在股息和 ETF 上的发现", "无需绑卡，随时退订", "查看邮件示例"],
+hi:["मेरी खोजें मुफ़्त, सीधे आपके इनबॉक्स में", "मेरे वीडियो के पीछे का हिसाब, कदम दर कदम", "डिविडेंड और ETF में मेरी खोजें", "कार्ड की ज़रूरत नहीं, कभी भी अनसब्सक्राइब करें", "ईमेल का नमूना देखें"],
+ar:["احصل على اكتشافاتي مجانًا في بريدك", "الحسابات وراء فيديوهاتي خطوة بخطوة", "ما أكتشفه في التوزيعات وصناديق ETF", "بلا بطاقة، وألغِ الاشتراك في أي وقت", "شاهد نموذجًا لرسالة"],
+fr:["Mes découvertes, gratuites, dans votre boîte mail", "Les calculs de mes vidéos, étape par étape", "Mes découvertes sur les dividendes et les ETF", "Sans carte, désinscription à tout moment", "Voir un exemple d'e-mail"],
+pt:["Receba minhas descobertas grátis no e-mail", "As contas dos meus vídeos, passo a passo", "O que descubro sobre dividendos e ETFs", "Sem cartão, cancele quando quiser", "Ver um e-mail de exemplo"],
+ru:["Мои находки — бесплатно на вашу почту", "Расчёты из моих видео, шаг за шагом", "Что я нахожу в дивидендах и ETF", "Карта не нужна, отписка в любой момент", "Посмотреть пример письма"],
+ja:["私の発見を無料でメールにお届け", "動画の裏にある計算をステップごとに", "配当とETFについての発見", "カード不要、いつでも配信停止できます", "メールの見本を見る"],
+de:["Meine Erkenntnisse gratis in dein Postfach", "Die Mathe hinter meinen Videos, Schritt für Schritt", "Was ich über Dividenden und ETFs herausfinde", "Keine Karte nötig, jederzeit abbestellbar", "Beispiel-E-Mail ansehen"],
+he:["הממצאים שלי בחינם, ישר למייל", "החישובים מאחורי הסרטונים, צעד אחר צעד", "מה אני מגלה על דיבידנדים וקרנות סל", "בלי כרטיס אשראי, ביטול בכל עת", "לצפייה במייל לדוגמה"]
+  };
+  for (const l in FREE) [T[l].ft, T[l].f1, T[l].f2, T[l].f3, T[l].see] = FREE[l];
+
+  // sample email: worked out from the same yields as the Wiz Labs calculator
+  {
+    const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+    const need = t => 12000 / (WZ.YIELDS[t] / 100), near = n => Math.round(n / 1000) * 1000;
+    document.querySelectorAll("[data-bars]").forEach(el => {
+      const list = el.dataset.bars.split(","), max = Math.max(...list.map(need));
+      el.innerHTML = list.map(t => `<span class="bar${t === "SCHD" ? " on" : ""}">${t}<span><i style="width:${need(t) / max * 100}%"></i></span><em>${usd(near(need(t)))}</em></span>`).join("");
+    });
+    $("#ans").textContent = usd(near(need("SCHD")));
+    $("#ans-how").textContent = `in SCHD. That's $12,000 a year ÷ its ${WZ.YIELDS.SCHD.toFixed(2)}% yield.`;
+    $("#asof").textContent = "Based on dividends paid over the last 12 months, as of " + WZ.DATA_DATE.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) + ".";
+    const r = .08 / 12;
+    $("#years").innerHTML = [500, 1000, 2000].map(m => `<div><b>${Math.round(Math.log(1 + need("SCHD") * r / m) / Math.log(1 + r) / 12)} years</b><small>at ${usd(m)} a month</small></div>`).join("");
+  }
   const fmt = (cur, lang) => {
     const v = USD_PRICE * RATES[cur];
     const nice = v >= 100 ? Math.round(v / 10) * 10 : v >= 20 ? Math.round(v) : Math.round(v * 2) / 2;
@@ -497,9 +589,9 @@ he:["מעבר ל-Wiz Labs","התנסו במניות ובדיבידנדים"]
   // phones: tighten the layout one step at a time until it fits the screen
   const root = document.documentElement;
   const fit = () => {
-    root.classList.remove("f1", "f2", "f3", "f4", "f5", "f6", "f7");
+    root.classList.remove("f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8");
     if (innerWidth > 640) return;
-    for (let n = 1; n <= 7 && root.scrollHeight > root.clientHeight; n++) root.classList.add("f" + n);
+    for (let n = 1; n <= 8 && root.scrollHeight > root.clientHeight; n++) root.classList.add("f" + n);
   };
   addEventListener("resize", fit);
   ready.then(fit);
@@ -536,7 +628,7 @@ he:["מעבר ל-Wiz Labs","התנסו במניות ובדיבידנדים"]
     "j-paid": ["join-paid", "Clicked: Join the journey"],
     "j-free": ["join-free", "Clicked: Get free emails"],
     "m-paid": ["preview-paid", "Clicked: Preview (paid)"],
-    "m-free": ["preview-free", "Clicked: Preview (free)"]
+    "m-free": ["preview-free", "Clicked: See a sample email (free)"]
   };
   const SWAP = {
     "j-paid": ["join-paid-from-preview", "Clicked: Unlock, inside paid preview"],
